@@ -1,0 +1,64 @@
+// index.module.scss
+
+.item {
+  border-bottom: 1px solid #eee;
+}
+
+/* 整行：可点展开 */
+.link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  user-select: none;
+}
+
+/* 文字链接：只占文字宽度，点它跳转 */
+.text {
+  padding: 14px 16px;
+  text-decoration: none;
+  &:hover{
+    color: var(--primary-color);
+  }
+}
+
+/* 箭头 */
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex:1;
+
+
+  svg {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.25s ease;
+  }
+}
+.arrowOpen {
+  svg {
+    transform: rotate(180deg);
+  }
+}
+
+/* 向下展开 */
+.dropdown {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.25s ease;
+}
+.open {
+  grid-template-rows: 1fr;
+}
+
+.inner {
+  overflow: hidden;
+  
+}
+
+/* 每层缩进 */
+.inner .text {
+  padding-left: 32px;
+  font-size: 15px;
+}

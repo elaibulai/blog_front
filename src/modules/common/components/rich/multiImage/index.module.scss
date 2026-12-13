@@ -1,0 +1,41 @@
+// components/common/RichImgList/index.module.scss
+.mediaContainer {
+  display: flex;
+  justify-content: center;
+//   padding: 20px 0;
+    margin-bottom: 20px;
+}
+
+.centerBox {
+  margin: 0 auto;
+
+  .imgList {
+    display: grid;
+    gap: 10px;
+
+    .imgItem {
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+
+      .imgBox {
+        // 图片容器，按需补充
+      }
+
+      .title {
+        text-align: center;
+        padding: 10px;
+        color: var(--info-color);
+        background-color: var(--back-color);
+      }
+
+      img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+      }
+    }
+  }
+}

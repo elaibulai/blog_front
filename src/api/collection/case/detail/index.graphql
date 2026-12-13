@@ -1,0 +1,59 @@
+query Cases($locale: I18NLocaleCode, $filters: CaseFiltersInput, $pagination: PaginationArg, $sort: [String]) {
+  cases(locale: $locale, filters: $filters, pagination: $pagination, sort: $sort) {
+    afImg {
+      alternativeText
+      name
+      url
+      width
+    }
+    beImg {
+      alternativeText
+      name
+      url
+      width
+    }
+    desc
+    imgs {
+      alternativeText
+      name
+      url
+      width
+    }
+    sku {
+      tag
+      attribute
+    }
+    seo {
+      description
+      title
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+        others {
+      title
+      afImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      beImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      desc
+      slug
+    }
+    title
+    subtitle
+    subDesc
+    slug
+    publishedAt
+  }
+}

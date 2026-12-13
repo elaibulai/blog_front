@@ -1,0 +1,82 @@
+.container {
+  min-height: 400px;
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  padding: 0 20px;
+
+  .content {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    min-height: 400px;
+    justify-content: space-between;
+
+    @include md {
+      flex-direction: row;
+
+    }
+
+    .title {
+      flex: 1;
+      font-weight: bold;
+      font-size: 48px;
+      color: #fff;
+      display: flex;
+      align-items: end;
+      justify-content: center;
+      padding-bottom: 100px;
+
+      @include md {
+        justify-content: flex-start;
+      }
+    }
+
+    .linkListContainer {
+      display: flex;
+      justify-content: end;
+      align-items: end;
+    }
+
+    .linkList {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      padding-bottom: 20px;
+      flex-wrap: wrap;
+
+      .box {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+      }
+
+      .link {
+        color: #fff;
+        transition: all 0.3s ease-in-out;
+        white-space: nowrap;
+
+        &:hover {
+          color: var(--primary-color);
+        }
+
+        svg {
+          color: #fff;
+          transition: all 0.3s ease-in-out;
+
+          &:hover {
+            color: var(--primary-color);
+          }
+        }
+      }
+
+      .noLink {
+        white-space: nowrap;
+        color: #fff;
+      }
+    }
+  }
+}

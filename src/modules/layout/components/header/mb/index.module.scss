@@ -1,0 +1,127 @@
+.header {
+  height: 80px;
+
+  border-bottom: 1px solid #eee;
+}
+
+.container {
+  
+  height: 100%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  .top{
+    width: 100%;
+    border:1px solid red;
+    display: flex;
+    justify-content: flex-end;
+  }
+}
+
+.logo {
+  font-size: 24px;
+
+  font-weight: bold;
+}
+
+.nav {
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 35px;
+}
+
+.item {
+  position: relative;
+
+  height: 100%;
+
+  display: flex;
+
+  align-items: center;
+
+  &:hover > .dropdown {
+    opacity: 1;
+
+    visibility: visible;
+  }
+}
+
+.link {
+  display: flex;
+
+  align-items: center;
+
+  gap: 6px;
+
+  text-decoration: none;
+
+  color: #333;
+}
+
+.arrow {
+  font-size: 12px;
+}
+
+/* 二级、三级菜单 */
+
+.dropdown {
+  position: absolute;
+
+  top: 100%;
+
+  left: 0;
+
+  padding-top: 10px;
+
+  opacity: 0;
+
+  visibility: hidden;
+}
+
+.dropdownInner {
+  width: 240px;
+
+  padding: 10px 0;
+
+  background: #fff;
+
+  border: 1px solid #eee;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+/* 子菜单 */
+
+.dropdown .item {
+  height: auto;
+
+  width: 100%;
+
+  padding: 0 20px;
+}
+
+.dropdown .link {
+  width: 100%;
+
+  padding: 12px 0;
+
+  justify-content: space-between;
+}
+
+/* 第三级向右展开 */
+
+.dropdown .dropdown {
+  top: 0;
+
+  left: 100%;
+
+  padding-top: 0;
+
+  padding-left: 10px;
+}

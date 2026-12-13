@@ -1,0 +1,21 @@
+.container {
+  padding: 40px 20px;
+
+  .content {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+
+    .title {
+      font-size: var(--font-2xl);
+      font-weight: 700;
+      margin-bottom: 20px;
+    }
+
+    .desc {
+      white-space: pre-line;
+      font-size: var(--font-base);
+      line-height: 1.6;
+    }
+  }
+}

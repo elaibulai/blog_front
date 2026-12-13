@@ -1,0 +1,28 @@
+query Cases_connection($locale: I18NLocaleCode, $pagination: PaginationArg, $filters: CaseFiltersInput, $sort: [String]) {
+  cases_connection(locale: $locale, pagination: $pagination, filters: $filters, sort: $sort) {
+    pageInfo {
+      page
+      pageCount
+      pageSize
+      total
+    }
+    nodes {
+      afImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      beImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      desc
+      title
+      slug
+      publishedAt
+    }
+  }
+}

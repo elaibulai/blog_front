@@ -1,0 +1,18 @@
+.content {
+  padding: 10px 20px;
+  color: #000;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.2s;
+  cursor: pointer;
+  background-color: var(--primary-color);
+  border-radius: 20px;
+
+  &:hover {
+    transform: scale(1.1);
+  }
+
+  &:global(.cor) {
+    background-color: #E1D2BB;
+  }
+}

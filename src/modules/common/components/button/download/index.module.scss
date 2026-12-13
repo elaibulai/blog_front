@@ -1,0 +1,15 @@
+.content{
+    background-color: var(--primary-color);
+    padding: 10px 20px;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 10px;
+    gap: 10px;
+    // font-size: var(--font-lg);
+    transition: all .2s;
+    cursor: pointer;
+    &:hover{
+        transform: scale(1.1);
+    }
+}

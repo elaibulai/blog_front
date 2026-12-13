@@ -1,0 +1,89 @@
+@import "./reset.css";
+
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+HTML,
+body {
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+  font-family: Manrope, serif;
+}
+
+html {
+  line-height: 160%;
+  font-size: 16px;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+p {
+  line-height: 160%;
+}
+
+:root {
+
+  --card-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  //手机端顶部空间
+  --mobile-top-padding: 50px;
+  //手机端左右留白
+  --mobile-left-padding: 10px;
+  //pc端顶部空间
+  --pc-top-padding: 80px;
+
+  //内容区域宽度
+  --max-width: 1200px;
+
+  @media screen and (max-width: 1440px) {
+    --max-width: 1200px;
+  }
+
+  //颜色
+  --primary-color: #D88F58;
+  --secondary-color: #78634F;
+  --third-color: #010202;
+
+  //文字颜色
+  --text-color: #262626;
+  --info-color: #6B6B6B;
+  --warning-color: rgb(200, 16, 46);
+
+  --back-color: #FAF5F3;
+  --border-color: rgb(230, 230, 230);
+
+  // 基于 16px 的 rem 单位字体大小
+  --font-xs: 0.75rem; // 12px
+  --font-sm: 0.875rem; // 14px
+  --font-base: 1rem; // 16px
+  --font-lg: 1.125rem; // 18px
+  --font-xl: 1.25rem; // 20px
+  --font-2xl: 1.5rem; // 24px
+  --font-3xl: 2.5rem; // 40px
+
+  @include md {
+    // 设定中等屏幕（例如平板）的字体大小
+    --font-2xl: 2rem; // 32px
+    --font-3xl: 2.25rem; // 36px
+  }
+
+  @include lg {
+    // 设定大屏幕（例如桌面）的字体大小
+    --font-lg: 1.25rem; //20px
+    --font-xl: 1.5rem; // 34px
+    --font-2xl: 2.25rem; // 36px
+    --font-3xl: 2.5rem; // 40px
+  }
+}

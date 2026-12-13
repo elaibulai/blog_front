@@ -1,0 +1,157 @@
+query Products($locale: I18NLocaleCode, $filters: ProductFiltersInput, $pagination: PaginationArg, $sort: [String]) {
+  products(locale: $locale, filters: $filters, pagination: $pagination, sort: $sort) {
+    banner {
+      video {
+        alternativeText
+        name
+        url
+        width
+      }
+      title
+      cover {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    cases {
+      afImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      beImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      desc
+      title
+      slug
+    }
+    colorList {
+      color
+      afImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      beImg {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    cover {
+      alternativeText
+      name
+      url
+      width
+    }
+    desc
+    highlight
+    imgs {
+      alternativeText
+      name
+      url
+      width
+    }
+    install {
+      title
+      tip
+      list {
+        text
+        img {
+          alternativeText
+          name
+          url
+          width
+        }
+      }
+      desc
+    }
+    intro {
+      title
+      desc
+      img {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    list {
+      title
+      desc
+      img {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    live {
+      title
+      desc
+      imgs {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    name
+    price
+    sku
+    slug
+    subSku
+    tags {
+      text
+    }
+    system {
+      title
+      tip
+      info
+      desc
+      mainImg {
+        alternativeText
+        name
+        url
+        width
+      }
+      list {
+        text
+        img {
+          alternativeText
+          name
+          url
+          width
+        }
+      }
+      imgList {
+        text
+        img {
+          alternativeText
+          name
+          url
+          width
+        }
+      }
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

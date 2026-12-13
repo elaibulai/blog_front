@@ -1,0 +1,23 @@
+query Visualizer($locale: I18NLocaleCode) {
+  visualizer(locale: $locale) {
+    desc
+    subDesc
+    subtitle
+    title
+    life {
+      title
+      tip
+      desc
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

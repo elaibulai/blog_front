@@ -1,0 +1,58 @@
+    .top {
+      padding: 50px 20px;
+      width: 100%;
+      background: linear-gradient(180deg, #E1D2BB 0 40%, transparent 40% 100%);
+
+      .content {
+        width: 100%;
+        margin: 0 auto;
+        max-width: var(--max-width);
+
+        .tip {
+          text-align: center;
+          font-size: var(--font-base);
+          line-height: 1.6;
+          margin-bottom: 10px;
+        }
+
+        .title {
+          text-align: center;
+          font-size: var(--font-3xl);
+          font-weight: 700;
+          margin-bottom: 30px;
+        }
+
+        .container {
+          width: 100%;
+          border-radius: 20px;
+          overflow: hidden;
+          margin-bottom: 80px;
+
+          :global([data-testid="container"]) {
+            height: 536px !important;
+          }
+
+          :global([data-testid="container"] > div:last-child > div) {
+            background-color: #fff !important;
+            top: 10% !important;
+            color: var(--text-color) !important;
+            border-radius: 20px !important;
+            font-size: var(--font-sm);
+          }
+
+          :global([data-testid="container"] > div:nth-last-child(2) > div) {
+            background-color: #fff !important;
+            top: 10% !important;
+            color: var(--text-color) !important;
+            border-radius: 20px !important;
+            font-size: var(--font-sm);
+          }
+        }
+
+        .desc {
+          font-size: var(--font-base);
+          line-height: 1.6;
+          white-space: pre-line;
+        }
+      }
+    }

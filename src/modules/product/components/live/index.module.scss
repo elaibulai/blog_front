@@ -1,0 +1,48 @@
+.container {
+  padding: 60px 20px;
+
+  .content {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+
+    .title {
+      font-size: 36px;
+      color: #1B2820;
+      font-weight: 600;
+      margin-bottom: 30px;
+      font-family: "Playfair Display";
+
+      @include md {
+        font-size: 46px;
+      }
+    }
+
+    .desc {
+      font-size: 14px;
+      color: #6E7568;
+      line-height: 24px;
+      margin-bottom: 30px;
+    }
+
+    .imgs {
+      display: grid;
+      gap: 10px;
+
+      @include md {
+        grid-template-columns: repeat(3, 1fr);
+        grid-template-rows: repeat(2, 1fr);
+      }
+
+      .img {
+        border-radius: 20px;
+        overflow: hidden;
+
+        &:first-child {
+          grid-column: 1 / span 2;
+          grid-row: 1 / -1;
+        }
+      }
+    }
+  }
+}

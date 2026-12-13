@@ -1,0 +1,12 @@
+.pc{
+    display: none;
+    @include lg{
+        display: block;
+    }
+}
+
+.mb{
+    @include lg{
+        display: none;
+    }
+}

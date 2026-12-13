@@ -1,0 +1,22 @@
+query BlogCenter($locale: I18NLocaleCode) {
+  blogCenter(locale: $locale) {
+    banner {
+      background {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

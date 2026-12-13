@@ -1,0 +1,33 @@
+.content {
+  svg {
+    // color: red;
+    cursor: pointer;
+    &:hover{
+      
+        color: var(--primary-color);
+      
+    }
+  }
+
+  .overlay {
+    position: fixed;
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100vw;
+    height: 100vh;
+  }
+
+  
+}
+
+.top {
+    width: 100%;
+    border: 1px solid red;
+    display: flex;
+    justify-content: flex-end;
+    .close {
+      cursor: pointer;
+      &:hover {
+        color: var(--primary-color);
+      }
+    }
+  }

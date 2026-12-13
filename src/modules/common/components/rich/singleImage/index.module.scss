@@ -1,0 +1,13 @@
+// components/common/Image/index.module.scss
+.mediaContainer {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.imageBox {
+  img {
+    width: 100%;
+    height: auto;
+  }
+}

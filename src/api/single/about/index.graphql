@@ -1,0 +1,37 @@
+query About($locale: I18NLocaleCode) {
+  about(locale: $locale) {
+    banner {
+      background {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    content {
+      title
+      desc
+      list{
+        title
+        desc
+              img {
+        alternativeText
+        name
+        url
+        width
+      }
+      }
+
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

@@ -1,0 +1,133 @@
+.container {
+  padding: 50px 20px;
+
+  .content {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+
+    .title {
+      font-size: var(--font-3xl);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .desc {
+      font-size: var(--font-lg);
+      white-space: pre-line;
+      margin-bottom: 40px;
+    }
+
+    .box {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      margin-bottom: 20px;
+
+      :global([data-testid="container"]) {
+        height: 536px !important;
+      }
+
+      :global([data-testid="container"] > div:last-child > div) {
+        background-color: #fff !important;
+        top: 10% !important;
+        color: var(--text-color) !important;
+        border-radius: 20px !important;
+        font-size: var(--font-sm);
+      }
+
+      :global([data-testid="container"] > div:nth-last-child(2) > div) {
+        background-color: #fff !important;
+        top: 10% !important;
+        color: var(--text-color) !important;
+        border-radius: 20px !important;
+        font-size: var(--font-sm);
+      }
+    }
+
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 80px;
+
+      span {
+        &:first-child {
+          color: var(--text-color);
+          font-size: var(--font-lg);
+        }
+
+        font-size: var(--font-sm);
+        color: var(--secondary-color);
+      }
+    }
+
+    .list {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 20px;
+
+      @include md {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .item {
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid #000000;
+        padding: 20px;
+        cursor: pointer;
+
+        &:hover {
+          .img {
+            transform: scale(1.1);
+          }
+        }
+
+        .trans {
+          overflow: hidden;
+        }
+
+        .img {
+          width: 100%;
+          transition: all 0.2s ease-in-out;
+          aspect-ratio: 405 / 242;
+        }
+
+        .name {
+          color: var(--text-color);
+          font-weight: 700;
+          font-size: var(--font-2xl);
+          margin-bottom: 20px;
+        }
+
+        .desc {
+          color: var(--text-color);
+          font-size: var(--font-base);
+          white-space: pre-line;
+          line-height: 1.6;
+        }
+
+        .colorList {
+          display: flex;
+          gap: 10px;
+          margin-top: 20px;
+
+          .colorItem {
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+
+            &:hover {
+              transform: scale(1.1);
+            }
+
+            &.active {
+              border: 4px solid #000000;
+            }
+          }
+        }
+      }
+    }
+  }
+}

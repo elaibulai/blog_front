@@ -1,0 +1,84 @@
+query Resources($locale: I18NLocaleCode, $filters: ResourceFiltersInput, $pagination: PaginationArg, $sort: [String]) {
+  resources(locale: $locale, filters: $filters, pagination: $pagination, sort: $sort) {
+    banner {
+      background {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    slug
+    name
+    content {
+      ... on ComponentSharedRichText {
+        Text
+      }
+      ... on ComponentSharedRichTable {
+        thead {
+          tr {
+            th {
+              text
+            }
+          }
+        }
+        tbody {
+          tr {
+            td {
+              text
+            }
+          }
+        }
+      }
+      ... on ComponentSharedRichSingleImage {
+        width
+        maxWidth
+        image {
+          alternativeText
+          name
+          url
+          width
+        }
+      }
+      ... on ComponentSharedRichRel {
+        body
+        author
+      }
+      ... on ComponentSharedRichImageText {
+        text {
+          Text
+        }
+        image {
+          width
+          maxWidth
+          image {
+            alternativeText
+            name
+            url
+            width
+          }
+        }
+      }
+      ... on Error {
+        message
+        code
+      }
+      ... on ComponentSharedRichFaq {
+        list {
+          title
+          desc
+        }
+      }
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

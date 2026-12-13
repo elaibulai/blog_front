@@ -1,0 +1,56 @@
+query Contact($locale: I18NLocaleCode) {
+  contact(locale: $locale) {
+    banner {
+      background {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    title
+    bottomList {
+      title
+      desc
+      img {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    info {
+      title
+      list {
+        text
+        img {
+          alternativeText
+          name
+          url
+          width
+        }
+      }
+    }
+    conList {
+      title
+      link
+      desc
+      img {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

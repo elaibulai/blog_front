@@ -1,0 +1,49 @@
+query Global($locale: I18NLocaleCode) {
+  global(locale: $locale) {
+    footer {
+      copyright
+      media {
+        svg
+        link
+      }
+      list {
+        title
+        list {
+          text
+          link
+        }
+      }
+    }
+    logo {
+      alternativeText
+      name
+      url
+      width
+    }
+    company {
+      phone
+      address
+      email
+      whatsapp
+    }
+    step{
+      tip
+      title
+      img{
+        alternativeText
+        name
+        url
+        width 
+      }
+      list{
+        text
+        img{
+        alternativeText
+        name
+        url
+        width 
+      }
+      }
+    }
+  }
+}

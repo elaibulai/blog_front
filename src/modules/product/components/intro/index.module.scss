@@ -1,0 +1,47 @@
+.container {
+  padding: 35px 20px;
+  background: #F7F3E9;
+
+  .content {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(1, 1fr);
+
+    gap: 20px;
+
+    @include sm {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include md {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+
+      .img {
+        width: 28px;
+        height: 28px;
+      }
+
+      .title {
+        font-size: 13px;
+        color: #1B2820;
+        font-weight: 600;
+        margin-bottom: 5px;
+      }
+
+      .desc {
+        color: #7A8276;
+        font-size: 11px;
+        line-height: 16px;
+        max-width: 200px;
+      }
+    }
+  }
+}

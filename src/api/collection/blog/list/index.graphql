@@ -1,0 +1,27 @@
+query Blogs_connection($locale: I18NLocaleCode, $pagination: PaginationArg, $filters: BlogFiltersInput, $sort: [String]) {
+  blogs_connection(locale: $locale, pagination: $pagination, filters: $filters, sort: $sort) {
+    nodes {
+      createdAt
+      category {
+        name
+        slug
+      }
+      desc
+      img {
+        alternativeText
+        name
+        url
+        width
+      }
+      slug
+      title
+      publishTime
+    }
+        pageInfo {
+      total
+      pageSize
+      pageCount
+      page
+    }
+  }
+}

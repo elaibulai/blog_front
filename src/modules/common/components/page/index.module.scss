@@ -1,0 +1,48 @@
+.page-list {
+   
+
+    display: flex;
+    gap: 5px;
+    justify-content: center;
+    align-items: center;
+
+    .page-item {
+      font-size: var(--font-base);
+      color: var(--info-color);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 2px solid var(--border-color);
+      
+      border-radius: 8px;
+      width: 32px;
+      height: 32px;
+      svg{
+        width: 20px;
+        height: 20px;
+        color:var(--info-color);
+      }
+
+      &:hover{
+         border-color:  var(--primary-color);
+        
+        background-color: var(--primary-color);
+        color: #fff;
+        svg{
+            color: #fff;
+        }
+      }
+
+      &.active{
+        border-color:  var(--primary-color);
+        background-color: var(--primary-color);
+        color: #fff;
+        svg{
+            color: #fff;
+        }
+      }
+    }
+  }
+

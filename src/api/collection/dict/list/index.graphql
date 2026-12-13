@@ -1,0 +1,6 @@
+query DictList($locale: I18NLocaleCode, $filters: DictFiltersInput, $pagination: PaginationArg, $sort: [String]) {
+  dicts(locale: $locale, filters: $filters, pagination: $pagination, sort: $sort) {
+    key
+    value
+  }
+}

@@ -1,0 +1,50 @@
+.container {
+  padding: 80px 20px;
+  border-bottom: 1px solid #D9D9D9;
+
+  .content {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+
+    @include md {
+      flex-direction: row;
+    }
+
+    .left {
+      flex: 1;
+
+      display: flex;
+      align-items: center;
+
+      .img {
+        aspect-ratio: 616 / 412;
+        width: 100%;
+      }
+    }
+
+    .text {
+      flex: 1;
+
+      .desc {
+        font-size: var(--font-base);
+        color: var(--text-color);
+        line-height: 1.2;
+        margin: 40px 0;
+        white-space: pre-wrap;
+      }
+    }
+  }
+
+  .bottom {
+    width: 100%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    font-size: 16px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+  }
+}

@@ -1,0 +1,26 @@
+.content {
+    display: flex;
+    gap: 10px;
+
+    .left {
+        height: 46px;
+        width: 8px;
+        min-width: 8px;
+        background-color: var(--primary-color);
+    }
+
+    .right {
+        .title {
+            font-size: 46px;
+            font-weight: 500;
+        }
+
+        .desc {
+            margin-top: 10px;
+            line-height: 29px;
+            color: var(--text-color);
+            font-size: var(--font-base);
+        }
+    }
+
+}

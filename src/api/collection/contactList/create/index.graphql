@@ -1,0 +1,9 @@
+mutation Mutation($data: ContactListInput!, $locale: I18NLocaleCode) {
+  createContactList(data: $data, locale: $locale) {
+    message
+    subject
+    phone
+    name
+    email
+  }
+}
