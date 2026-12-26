@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "home": "Home",
+    "about": "About",
+    "blog": "Blog",
+    "projects": "Works",
+    "life": "Life",
+    "contact": "Contact",
+    "products": "Works",
+    "visualizer": "Life",
+    "case": "Works",
+    "service": "Services",
+    "resume": "Résumé"
+  },
+  "common": {
+    "discover": "Discover more",
+    "readMore": "Read more",
+    "all": "All",
+    "backToTop": "Back to top",
+    "loading": "Loading"
+  }
+}

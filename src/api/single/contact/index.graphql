@@ -1,46 +1,15 @@
 query Contact($locale: I18NLocaleCode) {
   contact(locale: $locale) {
-    banner {
-      background {
-        alternativeText
-        name
-        url
-        width
-      }
-    }
+    desc
+    eyebrow
     title
-    bottomList {
-      title
-      desc
-      img {
-        alternativeText
-        name
-        url
-        width
-      }
+    rows {
+      value
+      label
     }
-    info {
-      title
-      list {
-        text
-        img {
-          alternativeText
-          name
-          url
-          width
-        }
-      }
-    }
-    conList {
-      title
-      link
-      desc
-      img {
-        alternativeText
-        name
-        url
-        width
-      }
+    socials {
+      label
+      href
     }
     seo {
       title
@@ -50,6 +19,28 @@ query Contact($locale: I18NLocaleCode) {
         name
         url
         width
+      }
+    }
+    form {
+      again
+      doneDesc
+      doneMail
+      doneTitle
+      email
+      emailPlaceholder
+      errEmail
+      errMessage
+      errName
+      message
+      messagePlaceholder
+      name
+      namePlaceholder
+      note
+      sending
+      submit
+      topic
+      topics {
+        text
       }
     }
   }

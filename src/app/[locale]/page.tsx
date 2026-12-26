@@ -1,32 +1,14 @@
-import requestApi from "@/lib/utils/request";
-import { HomeDocument, ProductsDocument } from "@/types/gpl/graphql";
-import type { Home, Product } from "@/types/gpl/graphql";
+import type { Metadata } from "next";
 import Template from "@/modules/home/templates/index";
-import { ResolvingMetadata, Metadata } from "next";
-export async function generateMetadata(parent: ResolvingMetadata): Promise<Metadata> {
-  const res = await requestApi({ query: HomeDocument })
-  const service = res?.data?.home as Home
-  return {
-    title: service?.seo?.title,
-    description: service?.seo?.description,
-    openGraph: {
-      images: [
-        {
-          url: service?.seo?.social?.url || ""
-        }
-      ]
-    }
-  }
-}
-export default async function Home() {
-  const res = await requestApi({ query: HomeDocument })
-  const strapi = res?.data?.home as Home
-  const products = await requestApi({ query: ProductsDocument, variables: { pagination: { limit: 100 } } });
-  const productList = products?.data?.products as Product[];
-  return (
 
-    <>
-      <Template strapi={strapi} productList={productList} />
-    </>
-  );
+export const metadata: Metadata = {
+  title: {
+    absolute: "林一舟 · 前端开发 / 个人博客",
+  },
+  description:
+    "林一舟的个人博客：数字媒体技术在读，关注前端、交互与 3D 视觉。这里有我的文章、作品和日常。",
+};
+
+export default function Home() {
+  return <Template />;
 }

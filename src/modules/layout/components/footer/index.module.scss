@@ -1,94 +1,261 @@
-.footerContainer {
-  color: #fff;
-  background: #2e2e30;
-  padding: 0 20px;
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: 40px;
+  padding: 0 18px 34px;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 23, 34, 0) 0%,
+    rgba(5, 20, 30, 0.86) 18%,
+    var(--paper) 42%
+  );
 
-  .footerBox {
-    max-width: var(--max-width);
-    width: 100%;
-    margin: 0 auto;
+  @include md {
+    padding: 0 40px 40px;
+  }
+}
 
-    .top {
-      padding: 50px 0;
-      width: 100%;
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+.glow {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: min(680px, 90%);
+  height: 1px;
+  transform: translateX(-50%);
+  background: var(--line);
+}
 
-      @include md {
-        grid-template-columns: repeat(4, 1fr);
-      }
+.inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding-top: 72px;
 
-      .item {
-        height: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: start;
+  @include md {
+    padding-top: 96px;
+  }
+}
 
-        .title {
-          font-size: clamp(14px, 2vw, 16px);
-          font-weight: Bold;
-          color: #FFFFFF;
-        }
+/* ── 大字 CTA ── */
+.cta {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  padding-bottom: 56px;
+  border-bottom: 1px solid var(--line);
 
-        .intro {
-          line-height: 15px;
-          font-size: clamp(12px, 2vw, 14px);
-          font-weight: 400;
-          color: #FFFFFF;
-          opacity: 0.8;
-          padding: 10px 0;
-          transition: all 0.3s ease-in-out;
-        }
+  @include md {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 40px;
+    padding-bottom: 64px;
+  }
+}
 
-        .intro:hover {
-          color: yellow;
-        }
-      }
+.ctaText {
+  max-width: 720px;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.bigLink {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 14px;
+  margin-top: 18px;
+  font-size: clamp(1.8rem, 5.6vw, 3.4rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+
+  svg {
+    flex-shrink: 0;
+    transform: translateY(-2px);
+    opacity: 0.5;
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
+  }
+
+  span {
+    background-image: linear-gradient(var(--ink), var(--ink));
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    svg {
+      transform: translate(3px, -3px);
+      opacity: 1;
     }
 
-    .bottom {
-      padding: 20px 0;
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-top: 1px solid #ffffff;
-      flex-direction: column;
-      gap: 10px;
-
-      @include md {
-        flex-direction: row;
-      }
-
-      .Copyright {
-        font-size: clamp(12px, 2vw, 16px);
-        font-weight: 400;
-        color: #FFFFFF;
-        opacity: 0.8;
-      }
-
-      .right {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        gap: 10px;
-
-        .svg {
-          width: 100%;
-          height: 100%;
-
-          svg {
-            width: 100%;
-            height: 100%;
-            transition: all 0.2s ease-in-out;
-
-            &:hover {
-              color: var(--primary-color);
-            }
-          }
-        }
-      }
+    span {
+      background-size: 100% 1px;
     }
+  }
+}
+
+.ctaDesc {
+  margin-top: 16px;
+  font-size: 13px;
+  line-height: 1.9;
+  color: var(--ink-muted);
+}
+
+.mail {
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--line-strong);
+  transition: color 0.3s ease, border-color 0.3s ease;
+  align-self: flex-start;
+
+  &:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+}
+
+/* ── 四栏 ── */
+.cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 40px;
+  padding: 48px 0 44px;
+
+  @include sm {
+    grid-template-columns: 1.4fr 1fr;
+  }
+
+  @include md {
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 32px;
+    padding: 56px 0 52px;
+  }
+}
+
+.brandCol {
+  max-width: 320px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.mark {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-size: 12px;
+  color: var(--ink);
+}
+
+.brandName {
+  font-size: 14px;
+  letter-spacing: 0.04em;
+}
+
+.desc {
+  margin-top: 16px;
+  font-size: 12px;
+  line-height: 1.95;
+  color: var(--ink-muted);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 22px;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    height: 28px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    transition: color 0.3s ease, border-color 0.3s ease,
+      background 0.3s ease;
+
+    &:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+      background: rgba(238, 248, 252, 0.1);
+    }
+  }
+}
+
+.col {
+  ul {
+    margin-top: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  a {
+    font-size: 12px;
+    letter-spacing: 0.02em;
+    color: var(--ink-muted);
+    transition: color 0.3s ease;
+
+    &:hover {
+      color: var(--ink);
+    }
+  }
+}
+
+.colTitle {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+/* ── 底栏 ── */
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+}
+
+.built {
+  @include md {
+    margin-left: auto;
+  }
+}
+
+.top {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ink-muted);
+  transition: color 0.3s ease, gap 0.3s ease;
+
+  &:hover {
+    color: var(--ink);
+    gap: 10px;
   }
 }

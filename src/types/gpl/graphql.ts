@@ -6,132 +6,29 @@ export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' |
 import { TypedDocumentNode as DocumentNode } from '@graphql-typed-document-node/core';
 export type Maybe<T> = T | null;
 export type InputMaybe<T> = Maybe<T>;
-export type BlogCategoryFiltersInput = {
-  and?: Array<BlogCategoryFiltersInput | null | undefined> | null | undefined;
-  banner?: ComponentSharedBannerFiltersInput | null | undefined;
-  createdAt?: DateTimeFilterInput | null | undefined;
-  documentId?: IdFilterInput | null | undefined;
-  locale?: StringFilterInput | null | undefined;
-  localizations?: BlogCategoryFiltersInput | null | undefined;
-  name?: StringFilterInput | null | undefined;
-  not?: BlogCategoryFiltersInput | null | undefined;
-  or?: Array<BlogCategoryFiltersInput | null | undefined> | null | undefined;
-  publishedAt?: DateTimeFilterInput | null | undefined;
-  seo?: ComponentSharedSeoFiltersInput | null | undefined;
-  slug?: StringFilterInput | null | undefined;
-  updatedAt?: DateTimeFilterInput | null | undefined;
+export type ComponentProductDetailFiltersInput = {
+  and?: Array<ComponentProductDetailFiltersInput | null | undefined> | null | undefined;
+  lead?: StringFilterInput | null | undefined;
+  not?: ComponentProductDetailFiltersInput | null | undefined;
+  or?: Array<ComponentProductDetailFiltersInput | null | undefined> | null | undefined;
+  sections?: ComponentProductSectionsFiltersInput | null | undefined;
+  stats?: ComponentSharedListFiltersInput | null | undefined;
 };
 
-export type BlogFiltersInput = {
-  and?: Array<BlogFiltersInput | null | undefined> | null | undefined;
-  banner?: ComponentSharedBannerFiltersInput | null | undefined;
-  category?: BlogCategoryFiltersInput | null | undefined;
-  createdAt?: DateTimeFilterInput | null | undefined;
-  desc?: StringFilterInput | null | undefined;
-  documentId?: IdFilterInput | null | undefined;
-  locale?: StringFilterInput | null | undefined;
-  localizations?: BlogFiltersInput | null | undefined;
-  not?: BlogFiltersInput | null | undefined;
-  or?: Array<BlogFiltersInput | null | undefined> | null | undefined;
-  publishTime?: DateTimeFilterInput | null | undefined;
-  publishedAt?: DateTimeFilterInput | null | undefined;
-  seo?: ComponentSharedSeoFiltersInput | null | undefined;
-  slug?: StringFilterInput | null | undefined;
-  title?: StringFilterInput | null | undefined;
-  updatedAt?: DateTimeFilterInput | null | undefined;
-};
-
-export type CaseFiltersInput = {
-  and?: Array<CaseFiltersInput | null | undefined> | null | undefined;
-  createdAt?: DateTimeFilterInput | null | undefined;
-  desc?: StringFilterInput | null | undefined;
-  documentId?: IdFilterInput | null | undefined;
-  locale?: StringFilterInput | null | undefined;
-  localizations?: CaseFiltersInput | null | undefined;
-  not?: CaseFiltersInput | null | undefined;
-  or?: Array<CaseFiltersInput | null | undefined> | null | undefined;
-  others?: CaseFiltersInput | null | undefined;
-  publishedAt?: DateTimeFilterInput | null | undefined;
-  seo?: ComponentSharedSeoFiltersInput | null | undefined;
-  sku?: ComponentProductSkuFiltersInput | null | undefined;
-  slug?: StringFilterInput | null | undefined;
-  subDesc?: StringFilterInput | null | undefined;
-  subtitle?: StringFilterInput | null | undefined;
-  title?: StringFilterInput | null | undefined;
-  updatedAt?: DateTimeFilterInput | null | undefined;
-};
-
-export type ComponentProductBannerFiltersInput = {
-  and?: Array<ComponentProductBannerFiltersInput | null | undefined> | null | undefined;
-  not?: ComponentProductBannerFiltersInput | null | undefined;
-  or?: Array<ComponentProductBannerFiltersInput | null | undefined> | null | undefined;
+export type ComponentProductSectionsFiltersInput = {
+  and?: Array<ComponentProductSectionsFiltersInput | null | undefined> | null | undefined;
+  body?: ComponentSharedTextListFiltersInput | null | undefined;
+  not?: ComponentProductSectionsFiltersInput | null | undefined;
+  or?: Array<ComponentProductSectionsFiltersInput | null | undefined> | null | undefined;
   title?: StringFilterInput | null | undefined;
 };
 
-export type ComponentProductColorListFiltersInput = {
-  and?: Array<ComponentProductColorListFiltersInput | null | undefined> | null | undefined;
-  color?: StringFilterInput | null | undefined;
-  not?: ComponentProductColorListFiltersInput | null | undefined;
-  or?: Array<ComponentProductColorListFiltersInput | null | undefined> | null | undefined;
-};
-
-export type ComponentProductInstallFiltersInput = {
-  and?: Array<ComponentProductInstallFiltersInput | null | undefined> | null | undefined;
-  desc?: StringFilterInput | null | undefined;
-  list?: ComponentProductSysListFiltersInput | null | undefined;
-  not?: ComponentProductInstallFiltersInput | null | undefined;
-  or?: Array<ComponentProductInstallFiltersInput | null | undefined> | null | undefined;
-  tip?: StringFilterInput | null | undefined;
-  title?: StringFilterInput | null | undefined;
-};
-
-export type ComponentProductLiveFiltersInput = {
-  and?: Array<ComponentProductLiveFiltersInput | null | undefined> | null | undefined;
-  desc?: StringFilterInput | null | undefined;
-  not?: ComponentProductLiveFiltersInput | null | undefined;
-  or?: Array<ComponentProductLiveFiltersInput | null | undefined> | null | undefined;
-  title?: StringFilterInput | null | undefined;
-};
-
-export type ComponentProductSkuFiltersInput = {
-  and?: Array<ComponentProductSkuFiltersInput | null | undefined> | null | undefined;
-  attribute?: StringFilterInput | null | undefined;
-  not?: ComponentProductSkuFiltersInput | null | undefined;
-  or?: Array<ComponentProductSkuFiltersInput | null | undefined> | null | undefined;
-  tag?: StringFilterInput | null | undefined;
-};
-
-export type ComponentProductSysListFiltersInput = {
-  and?: Array<ComponentProductSysListFiltersInput | null | undefined> | null | undefined;
-  not?: ComponentProductSysListFiltersInput | null | undefined;
-  or?: Array<ComponentProductSysListFiltersInput | null | undefined> | null | undefined;
-  text?: StringFilterInput | null | undefined;
-};
-
-export type ComponentProductSystemFiltersInput = {
-  and?: Array<ComponentProductSystemFiltersInput | null | undefined> | null | undefined;
-  desc?: StringFilterInput | null | undefined;
-  imgList?: ComponentProductSysListFiltersInput | null | undefined;
-  info?: StringFilterInput | null | undefined;
-  list?: ComponentProductSysListFiltersInput | null | undefined;
-  not?: ComponentProductSystemFiltersInput | null | undefined;
-  or?: Array<ComponentProductSystemFiltersInput | null | undefined> | null | undefined;
-  tip?: StringFilterInput | null | undefined;
-  title?: StringFilterInput | null | undefined;
-};
-
-export type ComponentSharedBannerFiltersInput = {
-  and?: Array<ComponentSharedBannerFiltersInput | null | undefined> | null | undefined;
-  not?: ComponentSharedBannerFiltersInput | null | undefined;
-  or?: Array<ComponentSharedBannerFiltersInput | null | undefined> | null | undefined;
-};
-
-export type ComponentSharedImgListFiltersInput = {
-  and?: Array<ComponentSharedImgListFiltersInput | null | undefined> | null | undefined;
-  desc?: StringFilterInput | null | undefined;
-  not?: ComponentSharedImgListFiltersInput | null | undefined;
-  or?: Array<ComponentSharedImgListFiltersInput | null | undefined> | null | undefined;
-  title?: StringFilterInput | null | undefined;
+export type ComponentSharedListFiltersInput = {
+  and?: Array<ComponentSharedListFiltersInput | null | undefined> | null | undefined;
+  label?: StringFilterInput | null | undefined;
+  not?: ComponentSharedListFiltersInput | null | undefined;
+  or?: Array<ComponentSharedListFiltersInput | null | undefined> | null | undefined;
+  value?: StringFilterInput | null | undefined;
 };
 
 export type ComponentSharedSeoFiltersInput = {
@@ -153,9 +50,8 @@ export type ContactListInput = {
   email?: string | null | undefined;
   message?: string | null | undefined;
   name?: string | null | undefined;
-  phone?: string | null | undefined;
   publishedAt?: unknown;
-  subject?: string | null | undefined;
+  topic?: string | null | undefined;
 };
 
 export type DateTimeFilterInput = {
@@ -197,7 +93,7 @@ export type DictFiltersInput = {
   value?: StringFilterInput | null | undefined;
 };
 
-export type Enum_Componentglobalmedia_Svg =
+export type Enum_Componentglobalmedia_Label =
   | 'Facebook'
   | 'Instagram'
   | 'Messenger'
@@ -242,47 +138,28 @@ export type PaginationArg = {
 
 export type ProductFiltersInput = {
   and?: Array<ProductFiltersInput | null | undefined> | null | undefined;
-  banner?: ComponentProductBannerFiltersInput | null | undefined;
-  cases?: CaseFiltersInput | null | undefined;
-  colorList?: ComponentProductColorListFiltersInput | null | undefined;
   createdAt?: DateTimeFilterInput | null | undefined;
-  desc?: StringFilterInput | null | undefined;
+  detail?: ComponentProductDetailFiltersInput | null | undefined;
   documentId?: IdFilterInput | null | undefined;
-  highlight?: StringFilterInput | null | undefined;
-  install?: ComponentProductInstallFiltersInput | null | undefined;
-  intro?: ComponentSharedImgListFiltersInput | null | undefined;
-  list?: ComponentSharedImgListFiltersInput | null | undefined;
-  live?: ComponentProductLiveFiltersInput | null | undefined;
+  facts?: ComponentSharedListFiltersInput | null | undefined;
+  kicker?: StringFilterInput | null | undefined;
+  link?: StringFilterInput | null | undefined;
   locale?: StringFilterInput | null | undefined;
   localizations?: ProductFiltersInput | null | undefined;
-  name?: StringFilterInput | null | undefined;
   not?: ProductFiltersInput | null | undefined;
+  now?: StringFilterInput | null | undefined;
   or?: Array<ProductFiltersInput | null | undefined> | null | undefined;
-  price?: StringFilterInput | null | undefined;
+  period?: StringFilterInput | null | undefined;
   publishedAt?: DateTimeFilterInput | null | undefined;
+  role?: StringFilterInput | null | undefined;
   seo?: ComponentSharedSeoFiltersInput | null | undefined;
-  sku?: StringFilterInput | null | undefined;
   slug?: StringFilterInput | null | undefined;
-  subSku?: StringFilterInput | null | undefined;
-  system?: ComponentProductSystemFiltersInput | null | undefined;
+  stack?: ComponentSharedTextListFiltersInput | null | undefined;
+  summary?: StringFilterInput | null | undefined;
   tags?: ComponentSharedTextListFiltersInput | null | undefined;
+  title?: StringFilterInput | null | undefined;
   updatedAt?: DateTimeFilterInput | null | undefined;
-};
-
-export type ResourceFiltersInput = {
-  and?: Array<ResourceFiltersInput | null | undefined> | null | undefined;
-  banner?: ComponentSharedBannerFiltersInput | null | undefined;
-  createdAt?: DateTimeFilterInput | null | undefined;
-  documentId?: IdFilterInput | null | undefined;
-  locale?: StringFilterInput | null | undefined;
-  localizations?: ResourceFiltersInput | null | undefined;
-  name?: StringFilterInput | null | undefined;
-  not?: ResourceFiltersInput | null | undefined;
-  or?: Array<ResourceFiltersInput | null | undefined> | null | undefined;
-  publishedAt?: DateTimeFilterInput | null | undefined;
-  seo?: ComponentSharedSeoFiltersInput | null | undefined;
-  slug?: StringFilterInput | null | undefined;
-  updatedAt?: DateTimeFilterInput | null | undefined;
+  year?: StringFilterInput | null | undefined;
 };
 
 export type StringFilterInput = {
@@ -310,72 +187,13 @@ export type StringFilterInput = {
   startsWith?: string | null | undefined;
 };
 
-export type BlogsQueryVariables = Exact<{
-  locale?: unknown;
-  filters?: BlogFiltersInput | null | undefined;
-  sort?: Array<string | null | undefined> | string | null | undefined;
-  pagination?: PaginationArg | null | undefined;
-}>;
-
-
-export type BlogsQuery = { blogs: Array<{ desc: string | null, slug: string | null, publishTime: unknown, createdAt: unknown, title: string | null, banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, category: { slug: string | null, name: string | null } | null, content: Array<
-      | { id: string, image: { width: number | null, maxWidth: number | null, image: { alternativeText: string | null, formats: unknown, width: number | null, url: string } | null } | null, text: { Text: unknown } | null }
-      | { id: string, width: number | null, maxWidth: number | null, containerMaxWidth: number | null, list: Array<{ title: string | null, img: { alternativeText: string | null, formats: unknown, width: number | null, url: string } | null } | null> | null }
-      | { body: string | null, author: string | null }
-      | { width: number | null, maxWidth: number | null, image: { alternativeText: string | null, name: string, url: string, width: number | null } | null }
-      | { thead: { tr: Array<{ th: Array<{ text: string | null } | null> | null } | null> | null } | null, tbody: { tr: Array<{ td: Array<{ text: string | null } | null> | null } | null> | null } | null }
-      | { Text: unknown }
-      | { message: string | null, code: string }
-      | Record<PropertyKey, never>
-     | null> | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null, seo: { description: string | null, title: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null> };
-
-export type Blogs_ConnectionQueryVariables = Exact<{
-  locale?: unknown;
-  pagination?: PaginationArg | null | undefined;
-  filters?: BlogFiltersInput | null | undefined;
-  sort?: Array<string | null | undefined> | string | null | undefined;
-}>;
-
-
-export type Blogs_ConnectionQuery = { blogs_connection: { nodes: Array<{ createdAt: unknown, desc: string | null, slug: string | null, title: string | null, publishTime: unknown, category: { name: string | null, slug: string | null } | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null }>, pageInfo: { total: number, pageSize: number, pageCount: number, page: number } } | null };
-
-export type BlogCategoriesQueryVariables = Exact<{
-  locale?: unknown;
-  pagination?: PaginationArg | null | undefined;
-  sort?: Array<string | null | undefined> | string | null | undefined;
-  filters?: BlogCategoryFiltersInput | null | undefined;
-}>;
-
-
-export type BlogCategoriesQuery = { blogCategories: Array<{ name: string | null, slug: string | null, banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null> };
-
-export type CasesQueryVariables = Exact<{
-  locale?: unknown;
-  filters?: CaseFiltersInput | null | undefined;
-  pagination?: PaginationArg | null | undefined;
-  sort?: Array<string | null | undefined> | string | null | undefined;
-}>;
-
-
-export type CasesQuery = { cases: Array<{ desc: string | null, title: string | null, subtitle: string | null, subDesc: string | null, slug: string | null, publishedAt: unknown, afImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null, beImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null, imgs: Array<{ alternativeText: string | null, name: string, url: string, width: number | null } | null>, sku: Array<{ tag: string | null, attribute: string | null } | null> | null, seo: { description: string | null, title: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, others: Array<{ title: string | null, desc: string | null, slug: string | null, afImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null, beImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> } | null> };
-
-export type Cases_ConnectionQueryVariables = Exact<{
-  locale?: unknown;
-  pagination?: PaginationArg | null | undefined;
-  filters?: CaseFiltersInput | null | undefined;
-  sort?: Array<string | null | undefined> | string | null | undefined;
-}>;
-
-
-export type Cases_ConnectionQuery = { cases_connection: { pageInfo: { page: number, pageCount: number, pageSize: number, total: number }, nodes: Array<{ desc: string | null, title: string | null, slug: string | null, publishedAt: unknown, afImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null, beImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null }> } | null };
-
 export type MutationMutationVariables = Exact<{
   data: ContactListInput;
   locale?: unknown;
 }>;
 
 
-export type MutationMutation = { createContactList: { message: string | null, subject: string | null, phone: string | null, name: string | null, email: string | null } | null };
+export type MutationMutation = { createContactList: { message: string | null, topic: string | null, name: string | null, email: string | null } | null };
 
 export type DictListQueryVariables = Exact<{
   locale?: unknown;
@@ -387,108 +205,69 @@ export type DictListQueryVariables = Exact<{
 
 export type DictListQuery = { dicts: Array<{ key: string | null, value: string | null } | null> };
 
-export type ProductsQueryVariables = Exact<{
+export type ProductDetailQueryVariables = Exact<{
   locale?: unknown;
   filters?: ProductFiltersInput | null | undefined;
   pagination?: PaginationArg | null | undefined;
-  sort?: Array<string | null | undefined> | string | null | undefined;
 }>;
 
 
-export type ProductsQuery = { products: Array<{ desc: string | null, highlight: string | null, name: string | null, price: string | null, sku: string | null, slug: string | null, subSku: string | null, banner: Array<{ title: string | null, video: { alternativeText: string | null, name: string, url: string, width: number | null } | null, cover: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, cases: Array<{ desc: string | null, title: string | null, slug: string | null, afImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null, beImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null>, colorList: Array<{ color: string | null, afImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null, beImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, cover: { alternativeText: string | null, name: string, url: string, width: number | null } | null, imgs: Array<{ alternativeText: string | null, name: string, url: string, width: number | null } | null>, install: { title: string | null, tip: string | null, desc: string | null, list: Array<{ text: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null, intro: Array<{ title: string | null, desc: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, list: Array<{ title: string | null, desc: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, live: { title: string | null, desc: string | null, imgs: Array<{ alternativeText: string | null, name: string, url: string, width: number | null } | null> } | null, tags: Array<{ text: string | null } | null> | null, system: { title: string | null, tip: string | null, info: string | null, desc: string | null, mainImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null, list: Array<{ text: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, imgList: Array<{ text: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null> };
+export type ProductDetailQuery = { products: Array<{ kicker: string | null, link: string | null, now: string | null, period: string | null, role: string | null, publishedAt: unknown, slug: string | null, summary: string | null, title: string | null, year: string | null, cover: { alternativeText: string | null, name: string, url: string, width: number | null } | null, detail: { lead: string | null, stats: Array<{ value: string | null, label: string | null } | null> | null, sections: Array<{ title: string | null, body: Array<{ text: string | null } | null> | null } | null> | null } | null, facts: Array<{ value: string | null, label: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, stack: Array<{ text: string | null } | null> | null, tags: Array<{ text: string | null } | null> | null } | null> };
 
-export type ResourcesQueryVariables = Exact<{
+export type ProductListQueryVariables = Exact<{
   locale?: unknown;
-  filters?: ResourceFiltersInput | null | undefined;
+  filters?: ProductFiltersInput | null | undefined;
   pagination?: PaginationArg | null | undefined;
-  sort?: Array<string | null | undefined> | string | null | undefined;
 }>;
 
 
-export type ResourcesQuery = { resources: Array<{ slug: string | null, name: string | null, banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, content: Array<
-      | { list: Array<{ title: string | null, desc: string | null } | null> | null }
-      | { text: { Text: unknown } | null, image: { width: number | null, maxWidth: number | null, image: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null }
-      | { body: string | null, author: string | null }
-      | { width: number | null, maxWidth: number | null, image: { alternativeText: string | null, name: string, url: string, width: number | null } | null }
-      | { thead: { tr: Array<{ th: Array<{ text: string | null } | null> | null } | null> | null } | null, tbody: { tr: Array<{ td: Array<{ text: string | null } | null> | null } | null> | null } | null }
-      | { Text: unknown }
-      | { message: string | null, code: string }
-     | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null> };
+export type ProductListQuery = { products: Array<{ slug: string | null, kicker: string | null, summary: string | null, publishedAt: unknown, title: string | null, cover: { alternativeText: string | null, name: string, url: string, width: number | null } | null, stack: Array<{ text: string | null } | null> | null } | null> };
 
 export type AboutQueryVariables = Exact<{
   locale?: unknown;
 }>;
 
 
-export type AboutQuery = { about: { banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, content: { title: string | null, desc: string | null, list: Array<{ title: string | null, desc: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
-
-export type BlogCenterQueryVariables = Exact<{
-  locale?: unknown;
-}>;
-
-
-export type BlogCenterQuery = { blogCenter: { banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
-
-export type CaseCenterQueryVariables = Exact<{
-  locale?: unknown;
-}>;
-
-
-export type CaseCenterQuery = { caseCenter: { banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
+export type AboutQuery = { about: { eyebrow: string | null, title: string | null, actions: { secondary: string | null, primary: string | null } | null, character: { title: string | null, label: string | null, index: string | null, desc: string | null, items: Array<{ title: string | null, desc: string | null } | null> | null } | null, study: { title: string | null, label: string | null, index: string | null, desc: string | null, items: Array<{ year: string | null, title: string | null, desc: string | null } | null> | null } | null, stack: { title: string | null, label: string | null, index: string | null, desc: string | null, groups: Array<{ title: string | null, level: string | null, desc: string | null, items: Array<{ text: string | null } | null> | null } | null> | null } | null, lead: Array<{ text: string | null } | null> | null, outro: { title: string | null, primary: string | null, desc: string | null } | null, profile: { title: string | null, note: string | null, monogram: string | null, rows: Array<{ value: string | null, label: string | null } | null> | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
 
 export type ContactQueryVariables = Exact<{
   locale?: unknown;
 }>;
 
 
-export type ContactQuery = { contact: { title: string | null, banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, bottomList: Array<{ title: string | null, desc: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, info: { title: string | null, list: Array<{ text: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null, conList: Array<{ title: string | null, link: string | null, desc: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
+export type ContactQuery = { contact: { desc: string | null, eyebrow: string | null, title: string | null, rows: Array<{ value: string | null, label: string | null } | null> | null, socials: Array<{ label: string | null, href: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, form: { again: string | null, doneDesc: string | null, doneMail: string | null, doneTitle: string | null, email: string | null, emailPlaceholder: string | null, errEmail: string | null, errMessage: string | null, errName: string | null, message: string | null, messagePlaceholder: string | null, name: string | null, namePlaceholder: string | null, note: string | null, sending: string | null, submit: string | null, topic: string | null, topics: Array<{ text: string | null } | null> | null } | null } | null };
 
 export type GlobalQueryVariables = Exact<{
   locale?: unknown;
 }>;
 
 
-export type GlobalQuery = { global: { footer: { copyright: string | null, media: Array<{ svg: Enum_Componentglobalmedia_Svg | null, link: string | null } | null> | null, list: Array<{ title: string | null, list: Array<{ text: string | null, link: string | null } | null> | null } | null> | null } | null, logo: { alternativeText: string | null, name: string, url: string, width: number | null } | null, company: { phone: string | null, address: string | null, email: string | null, whatsapp: string | null } | null, step: { tip: string | null, title: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null, list: Array<{ text: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null } | null };
+export type GlobalQuery = { global: { site: { phone: string | null, name: string | null, monogram: string | null, email: string | null, address: string | null } | null, footer: { built: string | null, cta: string | null, ctaDesc: string | null, ctaEyebrow: string | null, desc: string | null, rights: string | null, socials: Array<{ href: string | null, label: Enum_Componentglobalmedia_Label | null } | null> | null, links: Array<{ title: string | null, items: Array<{ label: string | null, href: string | null } | null> | null } | null> | null } | null } | null };
 
 export type HomeQueryVariables = Exact<{
   locale?: unknown;
 }>;
 
 
-export type HomeQuery = { home: { about: { title: string | null, desc: string | null, video: { alternativeText: string | null, name: string, url: string, width: number | null } | null, back: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, banner: { list: Array<{ desc: string | null, title: string | null, cover: { alternativeText: string | null, name: string, url: string, width: number | null } | null, video: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null, products: { title: string | null, desc: string | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, deck: { title: string | null, tip: string | null, info: string | null, desc: string | null, bottomInfo: string | null, bottomDesc: string | null, list: Array<{ title: string | null, desc: string | null } | null> | null, imgs: Array<{ alternativeText: string | null, name: string, url: string, width: number | null } | null> } | null, case: { title: string | null, desc: string | null, cases: Array<{ title: string | null, slug: string | null, afImg: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> } | null } | null };
+export type HomeQuery = { home: { hero: { desc: string | null, eyebrow: string | null, greeting: string | null, name: string | null, primary: string | null, role: string | null, scroll: string | null, secondary: string | null, card: { location: string | null, monogram: string | null, name: string | null, nameEn: string | null, period: string | null, role: string | null, tags: Array<{ text: string | null } | null> | null } | null, stats: Array<{ value: string | null, label: string | null } | null> | null } | null, intro: { currentlyTitle: string | null, desc: string | null, index: string | null, label: string | null, lead: string | null, more: string | null, skillsTitle: string | null, title: string | null, currently: Array<{ text: string | null } | null> | null, facts: Array<{ value: string | null, label: string | null } | null> | null, skills: Array<{ text: string | null } | null> | null } | null, life: { all: string | null, desc: string | null, index: string | null, label: string | null, title: string | null, entries: Array<{ title: string | null, icon: string | null, href: string | null, desc: string | null } | null> | null } | null, marquee: Array<{ text: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, work: { title: string | null, label: string | null, index: string | null, desc: string | null, all: string | null } | null } | null };
 
 export type ProductCenterQueryVariables = Exact<{
   locale?: unknown;
 }>;
 
 
-export type ProductCenterQuery = { productCenter: { banner: { background: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
-
-export type VisualizerQueryVariables = Exact<{
-  locale?: unknown;
-}>;
+export type ProductCenterQuery = { productCenter: { detail: string | null, eyebrow: string | null, featuredLabel: string | null, listLabel: string | null, title: string | null, smallTitle: string | null, smallDesc: string | null, lead: Array<{ text: string | null } | null> | null, outro: { title: string | null, secondary: string | null, primary: string | null, desc: string | null } | null, stats: Array<{ value: string | null, label: string | null } | null> | null, small: Array<{ title: string | null, note: string | null, info: string | null, href: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
 
 
-export type VisualizerQuery = { visualizer: { desc: string | null, subDesc: string | null, subtitle: string | null, title: string | null, life: { title: string | null, tip: string | null, desc: string | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
-
-
-export const BlogsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Blogs"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"BlogFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"blogs"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"category"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"name"}}]}},{"kind":"Field","name":{"kind":"Name","value":"content"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichText"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Text"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichTable"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"thead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tr"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"th"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"tbody"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tr"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"td"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichSingleImage"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"maxWidth"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichRel"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"body"}},{"kind":"Field","name":{"kind":"Name","value":"author"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Error"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"code"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichMultiImage"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"url"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"maxWidth"}},{"kind":"Field","name":{"kind":"Name","value":"containerMaxWidth"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichImageText"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"id"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"formats"}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"url"}}]}},{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"maxWidth"}}]}},{"kind":"Field","name":{"kind":"Name","value":"text"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Text"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"publishTime"}},{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<BlogsQuery, BlogsQueryVariables>;
-export const Blogs_ConnectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Blogs_connection"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"BlogFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"blogs_connection"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"nodes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createdAt"}},{"kind":"Field","name":{"kind":"Name","value":"category"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"publishTime"}}]}},{"kind":"Field","name":{"kind":"Name","value":"pageInfo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"total"}},{"kind":"Field","name":{"kind":"Name","value":"pageSize"}},{"kind":"Field","name":{"kind":"Name","value":"pageCount"}},{"kind":"Field","name":{"kind":"Name","value":"page"}}]}}]}}]}}]} as unknown as DocumentNode<Blogs_ConnectionQuery, Blogs_ConnectionQueryVariables>;
-export const BlogCategoriesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"BlogCategories"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"BlogCategoryFiltersInput"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"blogCategories"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<BlogCategoriesQuery, BlogCategoriesQueryVariables>;
-export const CasesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Cases"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"CaseFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cases"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"afImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"beImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"imgs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sku"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tag"}},{"kind":"Field","name":{"kind":"Name","value":"attribute"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"others"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"afImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"beImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"subtitle"}},{"kind":"Field","name":{"kind":"Name","value":"subDesc"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"publishedAt"}}]}}]}}]} as unknown as DocumentNode<CasesQuery, CasesQueryVariables>;
-export const Cases_ConnectionDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Cases_connection"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"CaseFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cases_connection"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"pageInfo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"page"}},{"kind":"Field","name":{"kind":"Name","value":"pageCount"}},{"kind":"Field","name":{"kind":"Name","value":"pageSize"}},{"kind":"Field","name":{"kind":"Name","value":"total"}}]}},{"kind":"Field","name":{"kind":"Name","value":"nodes"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"afImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"beImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"publishedAt"}}]}}]}}]}}]} as unknown as DocumentNode<Cases_ConnectionQuery, Cases_ConnectionQueryVariables>;
-export const MutationDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"Mutation"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ContactListInput"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createContactList"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}},{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"subject"}},{"kind":"Field","name":{"kind":"Name","value":"phone"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"email"}}]}}]}}]} as unknown as DocumentNode<MutationMutation, MutationMutationVariables>;
+export const MutationDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"mutation","name":{"kind":"Name","value":"Mutation"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"data"}},"type":{"kind":"NonNullType","type":{"kind":"NamedType","name":{"kind":"Name","value":"ContactListInput"}}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"createContactList"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"data"},"value":{"kind":"Variable","name":{"kind":"Name","value":"data"}}},{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"topic"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"email"}}]}}]}}]} as unknown as DocumentNode<MutationMutation, MutationMutationVariables>;
 export const DictListDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"DictList"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"DictFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"dicts"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"key"}},{"kind":"Field","name":{"kind":"Name","value":"value"}}]}}]}}]} as unknown as DocumentNode<DictListQuery, DictListQueryVariables>;
-export const ProductsDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Products"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ProductFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"products"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"video"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"cases"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"afImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"beImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}},{"kind":"Field","name":{"kind":"Name","value":"colorList"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"color"}},{"kind":"Field","name":{"kind":"Name","value":"afImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"beImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"highlight"}},{"kind":"Field","name":{"kind":"Name","value":"imgs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"install"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"tip"}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"intro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"live"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"imgs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"price"}},{"kind":"Field","name":{"kind":"Name","value":"sku"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"subSku"}},{"kind":"Field","name":{"kind":"Name","value":"tags"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"system"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"tip"}},{"kind":"Field","name":{"kind":"Name","value":"info"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"mainImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"imgList"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ProductsQuery, ProductsQueryVariables>;
-export const ResourcesDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Resources"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ResourceFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"sort"}},"type":{"kind":"ListType","type":{"kind":"NamedType","name":{"kind":"Name","value":"String"}}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"resources"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}},{"kind":"Argument","name":{"kind":"Name","value":"sort"},"value":{"kind":"Variable","name":{"kind":"Name","value":"sort"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"content"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichText"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Text"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichTable"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"thead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tr"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"th"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"tbody"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tr"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"td"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichSingleImage"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"maxWidth"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichRel"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"body"}},{"kind":"Field","name":{"kind":"Name","value":"author"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichImageText"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"Text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"width"}},{"kind":"Field","name":{"kind":"Name","value":"maxWidth"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"Error"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"code"}}]}},{"kind":"InlineFragment","typeCondition":{"kind":"NamedType","name":{"kind":"Name","value":"ComponentSharedRichFaq"}},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ResourcesQuery, ResourcesQueryVariables>;
-export const AboutDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"About"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"about"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"content"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<AboutQuery, AboutQueryVariables>;
-export const BlogCenterDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"BlogCenter"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"blogCenter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<BlogCenterQuery, BlogCenterQueryVariables>;
-export const CaseCenterDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"CaseCenter"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"caseCenter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<CaseCenterQuery, CaseCenterQueryVariables>;
-export const ContactDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Contact"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"contact"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"bottomList"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"info"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"conList"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"link"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ContactQuery, ContactQueryVariables>;
-export const GlobalDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Global"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"global"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"footer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"copyright"}},{"kind":"Field","name":{"kind":"Name","value":"media"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"svg"}},{"kind":"Field","name":{"kind":"Name","value":"link"}}]}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"link"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"logo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"company"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"phone"}},{"kind":"Field","name":{"kind":"Name","value":"address"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"whatsapp"}}]}},{"kind":"Field","name":{"kind":"Name","value":"step"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"tip"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GlobalQuery, GlobalQueryVariables>;
-export const HomeDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Home"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"home"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"about"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"video"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"back"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"video"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"products"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"deck"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"tip"}},{"kind":"Field","name":{"kind":"Name","value":"info"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"bottomInfo"}},{"kind":"Field","name":{"kind":"Name","value":"bottomDesc"}},{"kind":"Field","name":{"kind":"Name","value":"list"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"imgs"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"case"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"cases"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"afImg"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"slug"}}]}}]}}]}}]}}]} as unknown as DocumentNode<HomeQuery, HomeQueryVariables>;
-export const ProductCenterDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ProductCenter"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"productCenter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"banner"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"background"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ProductCenterQuery, ProductCenterQueryVariables>;
-export const VisualizerDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Visualizer"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"visualizer"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"subDesc"}},{"kind":"Field","name":{"kind":"Name","value":"subtitle"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"life"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"tip"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<VisualizerQuery, VisualizerQueryVariables>;
+export const ProductDetailDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ProductDetail"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ProductFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"products"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"detail"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"stats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sections"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"body"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"}}]}},{"kind":"Field","name":{"kind":"Name","value":"facts"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"kicker"}},{"kind":"Field","name":{"kind":"Name","value":"link"}},{"kind":"Field","name":{"kind":"Name","value":"now"}},{"kind":"Field","name":{"kind":"Name","value":"period"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"publishedAt"}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"stack"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"year"}},{"kind":"Field","name":{"kind":"Name","value":"tags"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}}]} as unknown as DocumentNode<ProductDetailQuery, ProductDetailQueryVariables>;
+export const ProductListDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ProductList"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ProductFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"products"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"stack"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"kicker"}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"publishedAt"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}}]}}]} as unknown as DocumentNode<ProductListQuery, ProductListQueryVariables>;
+export const AboutDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"About"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"about"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"actions"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"secondary"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}}]}},{"kind":"Field","name":{"kind":"Name","value":"character"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"study"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"year"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"stack"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"groups"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"level"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"outro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"profile"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"monogram"}},{"kind":"Field","name":{"kind":"Name","value":"rows"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<AboutQuery, AboutQueryVariables>;
+export const ContactDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Contact"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"contact"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"rows"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"socials"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"form"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"again"}},{"kind":"Field","name":{"kind":"Name","value":"doneDesc"}},{"kind":"Field","name":{"kind":"Name","value":"doneMail"}},{"kind":"Field","name":{"kind":"Name","value":"doneTitle"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"emailPlaceholder"}},{"kind":"Field","name":{"kind":"Name","value":"errEmail"}},{"kind":"Field","name":{"kind":"Name","value":"errMessage"}},{"kind":"Field","name":{"kind":"Name","value":"errName"}},{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"messagePlaceholder"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"namePlaceholder"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"sending"}},{"kind":"Field","name":{"kind":"Name","value":"submit"}},{"kind":"Field","name":{"kind":"Name","value":"topic"}},{"kind":"Field","name":{"kind":"Name","value":"topics"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ContactQuery, ContactQueryVariables>;
+export const GlobalDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Global"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"global"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"site"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"phone"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"monogram"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"address"}}]}},{"kind":"Field","name":{"kind":"Name","value":"footer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"built"}},{"kind":"Field","name":{"kind":"Name","value":"cta"}},{"kind":"Field","name":{"kind":"Name","value":"ctaDesc"}},{"kind":"Field","name":{"kind":"Name","value":"ctaEyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"rights"}},{"kind":"Field","name":{"kind":"Name","value":"socials"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"href"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"links"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GlobalQuery, GlobalQueryVariables>;
+export const HomeDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Home"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"home"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"hero"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"card"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"location"}},{"kind":"Field","name":{"kind":"Name","value":"monogram"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"nameEn"}},{"kind":"Field","name":{"kind":"Name","value":"period"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"tags"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"greeting"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"scroll"}},{"kind":"Field","name":{"kind":"Name","value":"secondary"}},{"kind":"Field","name":{"kind":"Name","value":"stats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"intro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"currently"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"currentlyTitle"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"facts"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"more"}},{"kind":"Field","name":{"kind":"Name","value":"skills"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"skillsTitle"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"life"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"all"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"entries"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"icon"}},{"kind":"Field","name":{"kind":"Name","value":"href"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"marquee"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"work"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"all"}}]}}]}}]}}]} as unknown as DocumentNode<HomeQuery, HomeQueryVariables>;
+export const ProductCenterDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ProductCenter"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"productCenter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"detail"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"featuredLabel"}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"listLabel"}},{"kind":"Field","name":{"kind":"Name","value":"outro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"secondary"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"smallTitle"}},{"kind":"Field","name":{"kind":"Name","value":"smallDesc"}},{"kind":"Field","name":{"kind":"Name","value":"stats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"small"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"info"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ProductCenterQuery, ProductCenterQueryVariables>;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -496,207 +275,59 @@ export type Scalars = {
   Boolean: { input: boolean; output: boolean; }
   Int: { input: number; output: number; }
   Float: { input: number; output: number; }
-  BlogContentDynamicZoneInput: { input: unknown; output: unknown; }
   /** A date-time string at UTC, such as 2007-12-03T10:15:30Z, compliant with the `date-time` format outlined in section 5.6 of the RFC 3339 profile of the ISO 8601 standard for representation of dates and times using the Gregorian calendar. */
   DateTime: { input: unknown; output: unknown; }
   /** A string used to identify an i18n locale */
   I18NLocaleCode: { input: unknown; output: unknown; }
   /** The `JSON` scalar type represents JSON values as specified by [ECMA-404](http://www.ecma-international.org/publications/files/ECMA-ST/ECMA-404.pdf). */
   JSON: { input: unknown; output: unknown; }
-  ResourceContentDynamicZoneInput: { input: unknown; output: unknown; }
 };
 
 export type About = {
   __typename?: 'About';
-  banner?: Maybe<ComponentSharedBanner>;
-  content?: Maybe<ComponentAboutContent>;
+  actions?: Maybe<ComponentAboutActions>;
+  character?: Maybe<ComponentAboutCharacter>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   documentId: Scalars['ID']['output'];
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
   locale?: Maybe<Scalars['String']['output']>;
   localizations: Array<Maybe<About>>;
   localizations_connection?: Maybe<AboutRelationResponseCollection>;
+  outro?: Maybe<ComponentAboutOutro>;
+  profile?: Maybe<ComponentAboutProfile>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
   seo?: Maybe<ComponentSharedSeo>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
-};
-
-export type AboutInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
-  content?: InputMaybe<ComponentAboutContentInput>;
-  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  seo?: InputMaybe<ComponentSharedSeoInput>;
-};
-
-export type AboutRelationResponseCollection = {
-  __typename?: 'AboutRelationResponseCollection';
-  nodes: Array<About>;
-};
-
-export type Blog = {
-  __typename?: 'Blog';
-  banner?: Maybe<ComponentSharedBanner>;
-  category?: Maybe<BlogCategory>;
-  content?: Maybe<Array<Maybe<BlogContentDynamicZone>>>;
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  desc?: Maybe<Scalars['String']['output']>;
-  documentId: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  locale?: Maybe<Scalars['String']['output']>;
-  localizations: Array<Maybe<Blog>>;
-  localizations_connection?: Maybe<BlogRelationResponseCollection>;
-  publishTime?: Maybe<Scalars['DateTime']['output']>;
-  publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  seo?: Maybe<ComponentSharedSeo>;
-  slug?: Maybe<Scalars['String']['output']>;
+  stack?: Maybe<ComponentAboutStack>;
+  study?: Maybe<ComponentAboutStudy>;
   title?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
 
-export type BlogLocalizationsArgs = {
-  filters?: InputMaybe<BlogFiltersInput>;
+export type AboutLeadArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-
-export type BlogLocalizations_ConnectionArgs = {
-  filters?: InputMaybe<BlogFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type BlogCategory = {
-  __typename?: 'BlogCategory';
-  banner?: Maybe<ComponentSharedBanner>;
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  documentId: Scalars['ID']['output'];
-  locale?: Maybe<Scalars['String']['output']>;
-  localizations: Array<Maybe<BlogCategory>>;
-  localizations_connection?: Maybe<BlogCategoryRelationResponseCollection>;
-  name?: Maybe<Scalars['String']['output']>;
-  publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  seo?: Maybe<ComponentSharedSeo>;
-  slug?: Maybe<Scalars['String']['output']>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
-};
-
-
-export type BlogCategoryLocalizationsArgs = {
-  filters?: InputMaybe<BlogCategoryFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type BlogCategoryLocalizations_ConnectionArgs = {
-  filters?: InputMaybe<BlogCategoryFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type BlogCategoryEntityResponseCollection = {
-  __typename?: 'BlogCategoryEntityResponseCollection';
-  nodes: Array<BlogCategory>;
-  pageInfo: Pagination;
-};
-
-export type BlogCategoryFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<BlogCategoryFiltersInput>>>;
-  banner?: InputMaybe<ComponentSharedBannerFiltersInput>;
-  createdAt?: InputMaybe<DateTimeFilterInput>;
-  documentId?: InputMaybe<IdFilterInput>;
-  locale?: InputMaybe<StringFilterInput>;
-  localizations?: InputMaybe<BlogCategoryFiltersInput>;
-  name?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<BlogCategoryFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<BlogCategoryFiltersInput>>>;
-  publishedAt?: InputMaybe<DateTimeFilterInput>;
-  seo?: InputMaybe<ComponentSharedSeoFiltersInput>;
-  slug?: InputMaybe<StringFilterInput>;
-  updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type BlogCategoryInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
-  name?: InputMaybe<Scalars['String']['input']>;
+export type AboutInput = {
+  actions?: InputMaybe<ComponentAboutActionsInput>;
+  character?: InputMaybe<ComponentAboutCharacterInput>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  outro?: InputMaybe<ComponentAboutOutroInput>;
+  profile?: InputMaybe<ComponentAboutProfileInput>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
   seo?: InputMaybe<ComponentSharedSeoInput>;
-  slug?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type BlogCategoryRelationResponseCollection = {
-  __typename?: 'BlogCategoryRelationResponseCollection';
-  nodes: Array<BlogCategory>;
-};
-
-export type BlogCenter = {
-  __typename?: 'BlogCenter';
-  banner?: Maybe<ComponentSharedBanner>;
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  documentId: Scalars['ID']['output'];
-  locale?: Maybe<Scalars['String']['output']>;
-  localizations: Array<Maybe<BlogCenter>>;
-  localizations_connection?: Maybe<BlogCenterRelationResponseCollection>;
-  publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  seo?: Maybe<ComponentSharedSeo>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
-};
-
-export type BlogCenterInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
-  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  seo?: InputMaybe<ComponentSharedSeoInput>;
-};
-
-export type BlogCenterRelationResponseCollection = {
-  __typename?: 'BlogCenterRelationResponseCollection';
-  nodes: Array<BlogCenter>;
-};
-
-export type BlogContentDynamicZone = ComponentSharedRichFaq | ComponentSharedRichImageText | ComponentSharedRichMultiImage | ComponentSharedRichRel | ComponentSharedRichSingleImage | ComponentSharedRichTable | ComponentSharedRichText | Error;
-
-export type BlogEntityResponseCollection = {
-  __typename?: 'BlogEntityResponseCollection';
-  nodes: Array<Blog>;
-  pageInfo: Pagination;
-};
-
-export type BlogFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<BlogFiltersInput>>>;
-  banner?: InputMaybe<ComponentSharedBannerFiltersInput>;
-  category?: InputMaybe<BlogCategoryFiltersInput>;
-  createdAt?: InputMaybe<DateTimeFilterInput>;
-  desc?: InputMaybe<StringFilterInput>;
-  documentId?: InputMaybe<IdFilterInput>;
-  locale?: InputMaybe<StringFilterInput>;
-  localizations?: InputMaybe<BlogFiltersInput>;
-  not?: InputMaybe<BlogFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<BlogFiltersInput>>>;
-  publishTime?: InputMaybe<DateTimeFilterInput>;
-  publishedAt?: InputMaybe<DateTimeFilterInput>;
-  seo?: InputMaybe<ComponentSharedSeoFiltersInput>;
-  slug?: InputMaybe<StringFilterInput>;
-  title?: InputMaybe<StringFilterInput>;
-  updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type BlogInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
-  category?: InputMaybe<Scalars['ID']['input']>;
-  content?: InputMaybe<Array<Scalars['BlogContentDynamicZoneInput']['input']>>;
-  desc?: InputMaybe<Scalars['String']['input']>;
-  img?: InputMaybe<Scalars['ID']['input']>;
-  publishTime?: InputMaybe<Scalars['DateTime']['input']>;
-  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  seo?: InputMaybe<ComponentSharedSeoInput>;
-  slug?: InputMaybe<Scalars['String']['input']>;
+  stack?: InputMaybe<ComponentAboutStackInput>;
+  study?: InputMaybe<ComponentAboutStudyInput>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type BlogRelationResponseCollection = {
-  __typename?: 'BlogRelationResponseCollection';
-  nodes: Array<Blog>;
+export type AboutRelationResponseCollection = {
+  __typename?: 'AboutRelationResponseCollection';
+  nodes: Array<About>;
 };
 
 export type BooleanFilterInput = {
@@ -724,334 +355,265 @@ export type BooleanFilterInput = {
   startsWith?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
-export type Case = {
-  __typename?: 'Case';
-  afImg?: Maybe<UploadFile>;
-  beImg?: Maybe<UploadFile>;
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  desc?: Maybe<Scalars['String']['output']>;
-  documentId: Scalars['ID']['output'];
-  imgs: Array<Maybe<UploadFile>>;
-  imgs_connection?: Maybe<UploadFileRelationResponseCollection>;
-  locale?: Maybe<Scalars['String']['output']>;
-  localizations: Array<Maybe<Case>>;
-  localizations_connection?: Maybe<CaseRelationResponseCollection>;
-  others: Array<Maybe<Case>>;
-  others_connection?: Maybe<CaseRelationResponseCollection>;
-  publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  seo?: Maybe<ComponentSharedSeo>;
-  sku?: Maybe<Array<Maybe<ComponentProductSku>>>;
-  slug?: Maybe<Scalars['String']['output']>;
-  subDesc?: Maybe<Scalars['String']['output']>;
-  subtitle?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+export type ComponentAboutActions = {
+  __typename?: 'ComponentAboutActions';
+  id: Scalars['ID']['output'];
+  primary?: Maybe<Scalars['String']['output']>;
+  secondary?: Maybe<Scalars['String']['output']>;
 };
 
-
-export type CaseImgsArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+export type ComponentAboutActionsInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  primary?: InputMaybe<Scalars['String']['input']>;
+  secondary?: InputMaybe<Scalars['String']['input']>;
 };
 
-
-export type CaseImgs_ConnectionArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type CaseLocalizationsArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type CaseLocalizations_ConnectionArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type CaseOthersArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type CaseOthers_ConnectionArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type CaseSkuArgs = {
-  filters?: InputMaybe<ComponentProductSkuFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type CaseCenter = {
-  __typename?: 'CaseCenter';
-  banner?: Maybe<ComponentSharedBanner>;
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  documentId: Scalars['ID']['output'];
-  locale?: Maybe<Scalars['String']['output']>;
-  localizations: Array<Maybe<CaseCenter>>;
-  localizations_connection?: Maybe<CaseCenterRelationResponseCollection>;
-  publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  seo?: Maybe<ComponentSharedSeo>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
-};
-
-export type CaseCenterInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
-  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  seo?: InputMaybe<ComponentSharedSeoInput>;
-};
-
-export type CaseCenterRelationResponseCollection = {
-  __typename?: 'CaseCenterRelationResponseCollection';
-  nodes: Array<CaseCenter>;
-};
-
-export type CaseEntityResponseCollection = {
-  __typename?: 'CaseEntityResponseCollection';
-  nodes: Array<Case>;
-  pageInfo: Pagination;
-};
-
-export type CaseFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<CaseFiltersInput>>>;
-  createdAt?: InputMaybe<DateTimeFilterInput>;
-  desc?: InputMaybe<StringFilterInput>;
-  documentId?: InputMaybe<IdFilterInput>;
-  locale?: InputMaybe<StringFilterInput>;
-  localizations?: InputMaybe<CaseFiltersInput>;
-  not?: InputMaybe<CaseFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<CaseFiltersInput>>>;
-  others?: InputMaybe<CaseFiltersInput>;
-  publishedAt?: InputMaybe<DateTimeFilterInput>;
-  seo?: InputMaybe<ComponentSharedSeoFiltersInput>;
-  sku?: InputMaybe<ComponentProductSkuFiltersInput>;
-  slug?: InputMaybe<StringFilterInput>;
-  subDesc?: InputMaybe<StringFilterInput>;
-  subtitle?: InputMaybe<StringFilterInput>;
-  title?: InputMaybe<StringFilterInput>;
-  updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type CaseInput = {
-  afImg?: InputMaybe<Scalars['ID']['input']>;
-  beImg?: InputMaybe<Scalars['ID']['input']>;
-  desc?: InputMaybe<Scalars['String']['input']>;
-  imgs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  others?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  seo?: InputMaybe<ComponentSharedSeoInput>;
-  sku?: InputMaybe<Array<InputMaybe<ComponentProductSkuInput>>>;
-  slug?: InputMaybe<Scalars['String']['input']>;
-  subDesc?: InputMaybe<Scalars['String']['input']>;
-  subtitle?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type CaseRelationResponseCollection = {
-  __typename?: 'CaseRelationResponseCollection';
-  nodes: Array<Case>;
-};
-
-export type ComponentAboutContent = {
-  __typename?: 'ComponentAboutContent';
+export type ComponentAboutChList = {
+  __typename?: 'ComponentAboutChList';
   desc?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentSharedImgList>>>;
   title?: Maybe<Scalars['String']['output']>;
 };
 
-
-export type ComponentAboutContentListArgs = {
-  filters?: InputMaybe<ComponentSharedImgListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+export type ComponentAboutChListFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentAboutChListFiltersInput>>>;
+  desc?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentAboutChListFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentAboutChListFiltersInput>>>;
+  title?: InputMaybe<StringFilterInput>;
 };
 
-export type ComponentAboutContentInput = {
+export type ComponentAboutChListInput = {
   desc?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentSharedImgListInput>>>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type ComponentCaseFour = {
-  __typename?: 'ComponentCaseFour';
+export type ComponentAboutCharacter = {
+  __typename?: 'ComponentAboutCharacter';
+  desc?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentCaseFourList>>>;
+  index?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<ComponentAboutChList>>>;
+  label?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
 };
 
 
-export type ComponentCaseFourListArgs = {
-  filters?: InputMaybe<ComponentCaseFourListFiltersInput>;
+export type ComponentAboutCharacterItemsArgs = {
+  filters?: InputMaybe<ComponentAboutChListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type ComponentCaseFourList = {
-  __typename?: 'ComponentCaseFourList';
-  cover?: Maybe<UploadFile>;
-  id: Scalars['ID']['output'];
-  slug?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentCaseFourListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentCaseFourListFiltersInput>>>;
-  not?: InputMaybe<ComponentCaseFourListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentCaseFourListFiltersInput>>>;
-  slug?: InputMaybe<StringFilterInput>;
-  title?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentCaseOne = {
-  __typename?: 'ComponentCaseOne';
-  id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentCaseOneList>>>;
-};
-
-
-export type ComponentCaseOneListArgs = {
-  filters?: InputMaybe<ComponentCaseOneListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentCaseOneList = {
-  __typename?: 'ComponentCaseOneList';
-  cover?: Maybe<UploadFile>;
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  slug?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentCaseOneListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentCaseOneListFiltersInput>>>;
-  desc?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentCaseOneListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentCaseOneListFiltersInput>>>;
-  slug?: InputMaybe<StringFilterInput>;
-  title?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentCaseThree = {
-  __typename?: 'ComponentCaseThree';
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentCaseThreeList>>>;
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-
-export type ComponentCaseThreeListArgs = {
-  filters?: InputMaybe<ComponentCaseThreeListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentCaseThreeList = {
-  __typename?: 'ComponentCaseThreeList';
-  back?: Maybe<UploadFile>;
-  id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentCaseThreeListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentCaseThreeListFiltersInput>>>;
-  not?: InputMaybe<ComponentCaseThreeListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentCaseThreeListFiltersInput>>>;
-  title?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentContactConList = {
-  __typename?: 'ComponentContactConList';
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  link?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentContactConListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentContactConListFiltersInput>>>;
-  desc?: InputMaybe<StringFilterInput>;
-  link?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentContactConListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentContactConListFiltersInput>>>;
-  title?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentContactConListInput = {
+export type ComponentAboutCharacterInput = {
   desc?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  img?: InputMaybe<Scalars['ID']['input']>;
-  link?: InputMaybe<Scalars['String']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<ComponentAboutChListInput>>>;
+  label?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type ComponentContactInfo = {
-  __typename?: 'ComponentContactInfo';
+export type ComponentAboutOutro = {
+  __typename?: 'ComponentAboutOutro';
+  desc?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentContactInfoList>>>;
+  primary?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentAboutOutroInput = {
+  desc?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  primary?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentAboutProfile = {
+  __typename?: 'ComponentAboutProfile';
+  id: Scalars['ID']['output'];
+  monogram?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  rows?: Maybe<Array<Maybe<ComponentSharedList>>>;
   title?: Maybe<Scalars['String']['output']>;
 };
 
 
-export type ComponentContactInfoListArgs = {
-  filters?: InputMaybe<ComponentContactInfoListFiltersInput>;
+export type ComponentAboutProfileRowsArgs = {
+  filters?: InputMaybe<ComponentSharedListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type ComponentContactInfoInput = {
+export type ComponentAboutProfileInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentContactInfoListInput>>>;
+  monogram?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  rows?: InputMaybe<Array<InputMaybe<ComponentSharedListInput>>>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type ComponentContactInfoList = {
-  __typename?: 'ComponentContactInfoList';
+export type ComponentAboutStack = {
+  __typename?: 'ComponentAboutStack';
+  desc?: Maybe<Scalars['String']['output']>;
+  groups?: Maybe<Array<Maybe<ComponentAboutStackList>>>;
   id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  text?: Maybe<Scalars['String']['output']>;
+  index?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
 };
 
-export type ComponentContactInfoListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentContactInfoListFiltersInput>>>;
-  not?: InputMaybe<ComponentContactInfoListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentContactInfoListFiltersInput>>>;
-  text?: InputMaybe<StringFilterInput>;
+
+export type ComponentAboutStackGroupsArgs = {
+  filters?: InputMaybe<ComponentAboutStackListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type ComponentContactInfoListInput = {
+export type ComponentAboutStackInput = {
+  desc?: InputMaybe<Scalars['String']['input']>;
+  groups?: InputMaybe<Array<InputMaybe<ComponentAboutStackListInput>>>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  img?: InputMaybe<Scalars['ID']['input']>;
-  text?: InputMaybe<Scalars['String']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type ComponentContactList = {
-  __typename?: 'ComponentContactList';
+export type ComponentAboutStackList = {
+  __typename?: 'ComponentAboutStackList';
   desc?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  link?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  level?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type ComponentAboutStackListItemsArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentAboutStackListFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentAboutStackListFiltersInput>>>;
+  desc?: InputMaybe<StringFilterInput>;
+  items?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  level?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentAboutStackListFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentAboutStackListFiltersInput>>>;
+  title?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentAboutStackListInput = {
+  desc?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  items?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  level?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentAboutStudy = {
+  __typename?: 'ComponentAboutStudy';
+  desc?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  index?: Maybe<Scalars['String']['output']>;
+  items?: Maybe<Array<Maybe<ComponentAboutStudyList>>>;
+  label?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type ComponentAboutStudyItemsArgs = {
+  filters?: InputMaybe<ComponentAboutStudyListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentAboutStudyInput = {
+  desc?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  items?: InputMaybe<Array<InputMaybe<ComponentAboutStudyListInput>>>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentAboutStudyList = {
+  __typename?: 'ComponentAboutStudyList';
+  desc?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  title?: Maybe<Scalars['String']['output']>;
+  year?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentAboutStudyListFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentAboutStudyListFiltersInput>>>;
+  desc?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentAboutStudyListFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentAboutStudyListFiltersInput>>>;
+  title?: InputMaybe<StringFilterInput>;
+  year?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentAboutStudyListInput = {
+  desc?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  year?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentContactForm = {
+  __typename?: 'ComponentContactForm';
+  again?: Maybe<Scalars['String']['output']>;
+  doneDesc?: Maybe<Scalars['String']['output']>;
+  doneMail?: Maybe<Scalars['String']['output']>;
+  doneTitle?: Maybe<Scalars['String']['output']>;
+  email?: Maybe<Scalars['String']['output']>;
+  emailPlaceholder?: Maybe<Scalars['String']['output']>;
+  errEmail?: Maybe<Scalars['String']['output']>;
+  errMessage?: Maybe<Scalars['String']['output']>;
+  errName?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  message?: Maybe<Scalars['String']['output']>;
+  messagePlaceholder?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  namePlaceholder?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  sending?: Maybe<Scalars['String']['output']>;
+  submit?: Maybe<Scalars['String']['output']>;
+  topic?: Maybe<Scalars['String']['output']>;
+  topics?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+};
+
+
+export type ComponentContactFormTopicsArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentContactFormInput = {
+  again?: InputMaybe<Scalars['String']['input']>;
+  doneDesc?: InputMaybe<Scalars['String']['input']>;
+  doneMail?: InputMaybe<Scalars['String']['input']>;
+  doneTitle?: InputMaybe<Scalars['String']['input']>;
+  email?: InputMaybe<Scalars['String']['input']>;
+  emailPlaceholder?: InputMaybe<Scalars['String']['input']>;
+  errEmail?: InputMaybe<Scalars['String']['input']>;
+  errMessage?: InputMaybe<Scalars['String']['input']>;
+  errName?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  message?: InputMaybe<Scalars['String']['input']>;
+  messagePlaceholder?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  namePlaceholder?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  sending?: InputMaybe<Scalars['String']['input']>;
+  submit?: InputMaybe<Scalars['String']['input']>;
+  topic?: InputMaybe<Scalars['String']['input']>;
+  topics?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
 };
 
 export type ComponentContactMedia = {
@@ -1061,82 +623,115 @@ export type ComponentContactMedia = {
   media?: Maybe<Enum_Componentcontactmedia_Media>;
 };
 
+export type ComponentContactSocials = {
+  __typename?: 'ComponentContactSocials';
+  href?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  label?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentContactSocialsFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentContactSocialsFiltersInput>>>;
+  href?: InputMaybe<StringFilterInput>;
+  label?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentContactSocialsFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentContactSocialsFiltersInput>>>;
+};
+
+export type ComponentContactSocialsInput = {
+  href?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ComponentGlobalCompany = {
   __typename?: 'ComponentGlobalCompany';
   address?: Maybe<Scalars['String']['output']>;
   email?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
+  monogram?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
   phone?: Maybe<Scalars['String']['output']>;
-  whatsapp?: Maybe<Scalars['String']['output']>;
 };
 
 export type ComponentGlobalCompanyInput = {
   address?: InputMaybe<Scalars['String']['input']>;
   email?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
+  monogram?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
   phone?: InputMaybe<Scalars['String']['input']>;
-  whatsapp?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ComponentGlobalFooter = {
   __typename?: 'ComponentGlobalFooter';
-  copyright?: Maybe<Scalars['String']['output']>;
+  built?: Maybe<Scalars['String']['output']>;
+  cta?: Maybe<Scalars['String']['output']>;
+  ctaDesc?: Maybe<Scalars['String']['output']>;
+  ctaEyebrow?: Maybe<Scalars['String']['output']>;
+  desc?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentGlobalList>>>;
-  media?: Maybe<Array<Maybe<ComponentGlobalMedia>>>;
+  links?: Maybe<Array<Maybe<ComponentGlobalList>>>;
+  rights?: Maybe<Scalars['String']['output']>;
+  socials?: Maybe<Array<Maybe<ComponentGlobalMedia>>>;
 };
 
 
-export type ComponentGlobalFooterListArgs = {
+export type ComponentGlobalFooterLinksArgs = {
   filters?: InputMaybe<ComponentGlobalListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 
-export type ComponentGlobalFooterMediaArgs = {
+export type ComponentGlobalFooterSocialsArgs = {
   filters?: InputMaybe<ComponentGlobalMediaFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type ComponentGlobalFooterInput = {
-  copyright?: InputMaybe<Scalars['String']['input']>;
+  built?: InputMaybe<Scalars['String']['input']>;
+  cta?: InputMaybe<Scalars['String']['input']>;
+  ctaDesc?: InputMaybe<Scalars['String']['input']>;
+  ctaEyebrow?: InputMaybe<Scalars['String']['input']>;
+  desc?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentGlobalListInput>>>;
-  media?: InputMaybe<Array<InputMaybe<ComponentGlobalMediaInput>>>;
+  links?: InputMaybe<Array<InputMaybe<ComponentGlobalListInput>>>;
+  rights?: InputMaybe<Scalars['String']['input']>;
+  socials?: InputMaybe<Array<InputMaybe<ComponentGlobalMediaInput>>>;
 };
 
 export type ComponentGlobalLinkList = {
   __typename?: 'ComponentGlobalLinkList';
+  href?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  link?: Maybe<Scalars['String']['output']>;
-  text?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
 };
 
 export type ComponentGlobalLinkListFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<ComponentGlobalLinkListFiltersInput>>>;
-  link?: InputMaybe<StringFilterInput>;
+  href?: InputMaybe<StringFilterInput>;
+  label?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<ComponentGlobalLinkListFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<ComponentGlobalLinkListFiltersInput>>>;
-  text?: InputMaybe<StringFilterInput>;
 };
 
 export type ComponentGlobalLinkListInput = {
+  href?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  link?: InputMaybe<Scalars['String']['input']>;
-  text?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ComponentGlobalList = {
   __typename?: 'ComponentGlobalList';
   id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentGlobalLinkList>>>;
+  items?: Maybe<Array<Maybe<ComponentGlobalLinkList>>>;
   title?: Maybe<Scalars['String']['output']>;
 };
 
 
-export type ComponentGlobalListListArgs = {
+export type ComponentGlobalListItemsArgs = {
   filters?: InputMaybe<ComponentGlobalLinkListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
@@ -1144,7 +739,7 @@ export type ComponentGlobalListListArgs = {
 
 export type ComponentGlobalListFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<ComponentGlobalListFiltersInput>>>;
-  list?: InputMaybe<ComponentGlobalLinkListFiltersInput>;
+  items?: InputMaybe<ComponentGlobalLinkListFiltersInput>;
   not?: InputMaybe<ComponentGlobalListFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<ComponentGlobalListFiltersInput>>>;
   title?: InputMaybe<StringFilterInput>;
@@ -1152,435 +747,377 @@ export type ComponentGlobalListFiltersInput = {
 
 export type ComponentGlobalListInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentGlobalLinkListInput>>>;
+  items?: InputMaybe<Array<InputMaybe<ComponentGlobalLinkListInput>>>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ComponentGlobalMedia = {
   __typename?: 'ComponentGlobalMedia';
+  href?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  link?: Maybe<Scalars['String']['output']>;
-  svg?: Maybe<Enum_Componentglobalmedia_Svg>;
+  label?: Maybe<Enum_Componentglobalmedia_Label>;
 };
 
 export type ComponentGlobalMediaFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<ComponentGlobalMediaFiltersInput>>>;
-  link?: InputMaybe<StringFilterInput>;
+  href?: InputMaybe<StringFilterInput>;
+  label?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<ComponentGlobalMediaFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<ComponentGlobalMediaFiltersInput>>>;
-  svg?: InputMaybe<StringFilterInput>;
 };
 
 export type ComponentGlobalMediaInput = {
+  href?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  link?: InputMaybe<Scalars['String']['input']>;
-  svg?: InputMaybe<Enum_Componentglobalmedia_Svg>;
+  label?: InputMaybe<Enum_Componentglobalmedia_Label>;
 };
 
-export type ComponentGlobalOneList = {
-  __typename?: 'ComponentGlobalOneList';
-  desc?: Maybe<Scalars['String']['output']>;
+export type ComponentHomeCard = {
+  __typename?: 'ComponentHomeCard';
   id: Scalars['ID']['output'];
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentGlobalStep = {
-  __typename?: 'ComponentGlobalStep';
-  id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  list?: Maybe<Array<Maybe<ComponentGlobalStepList>>>;
-  tip?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
+  location?: Maybe<Scalars['String']['output']>;
+  monogram?: Maybe<Scalars['String']['output']>;
+  name?: Maybe<Scalars['String']['output']>;
+  nameEn?: Maybe<Scalars['String']['output']>;
+  period?: Maybe<Scalars['String']['output']>;
+  role?: Maybe<Scalars['String']['output']>;
+  tags?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
 };
 
 
-export type ComponentGlobalStepListArgs = {
-  filters?: InputMaybe<ComponentGlobalStepListFiltersInput>;
+export type ComponentHomeCardTagsArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type ComponentGlobalStepInput = {
+export type ComponentHomeCardInput = {
   id?: InputMaybe<Scalars['ID']['input']>;
-  img?: InputMaybe<Scalars['ID']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentGlobalStepListInput>>>;
-  tip?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
+  location?: InputMaybe<Scalars['String']['input']>;
+  monogram?: InputMaybe<Scalars['String']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  nameEn?: InputMaybe<Scalars['String']['input']>;
+  period?: InputMaybe<Scalars['String']['input']>;
+  role?: InputMaybe<Scalars['String']['input']>;
+  tags?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
 };
 
-export type ComponentGlobalStepList = {
-  __typename?: 'ComponentGlobalStepList';
-  id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  text?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentGlobalStepListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentGlobalStepListFiltersInput>>>;
-  not?: InputMaybe<ComponentGlobalStepListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentGlobalStepListFiltersInput>>>;
-  text?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentGlobalStepListInput = {
-  id?: InputMaybe<Scalars['ID']['input']>;
-  img?: InputMaybe<Scalars['ID']['input']>;
-  text?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type ComponentHomeAbout = {
-  __typename?: 'ComponentHomeAbout';
-  back?: Maybe<UploadFile>;
+export type ComponentHomeEntries = {
+  __typename?: 'ComponentHomeEntries';
   desc?: Maybe<Scalars['String']['output']>;
+  href?: Maybe<Scalars['String']['output']>;
+  icon?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
   title?: Maybe<Scalars['String']['output']>;
-  video?: Maybe<UploadFile>;
 };
 
-export type ComponentHomeAboutInput = {
-  back?: InputMaybe<Scalars['ID']['input']>;
-  desc?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  video?: InputMaybe<Scalars['ID']['input']>;
-};
-
-export type ComponentHomeBanner = {
-  __typename?: 'ComponentHomeBanner';
-  id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentHomeBannerList>>>;
-};
-
-
-export type ComponentHomeBannerListArgs = {
-  filters?: InputMaybe<ComponentHomeBannerListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentHomeBannerInput = {
-  id?: InputMaybe<Scalars['ID']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentHomeBannerListInput>>>;
-};
-
-export type ComponentHomeBannerList = {
-  __typename?: 'ComponentHomeBannerList';
-  cover?: Maybe<UploadFile>;
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  title?: Maybe<Scalars['String']['output']>;
-  video?: Maybe<UploadFile>;
-};
-
-export type ComponentHomeBannerListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentHomeBannerListFiltersInput>>>;
+export type ComponentHomeEntriesFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentHomeEntriesFiltersInput>>>;
   desc?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentHomeBannerListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentHomeBannerListFiltersInput>>>;
+  href?: InputMaybe<StringFilterInput>;
+  icon?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentHomeEntriesFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentHomeEntriesFiltersInput>>>;
   title?: InputMaybe<StringFilterInput>;
 };
 
-export type ComponentHomeBannerListInput = {
-  cover?: InputMaybe<Scalars['ID']['input']>;
+export type ComponentHomeEntriesInput = {
   desc?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  video?: InputMaybe<Scalars['ID']['input']>;
-};
-
-export type ComponentHomeCase = {
-  __typename?: 'ComponentHomeCase';
-  cases: Array<Maybe<Case>>;
-  cases_connection?: Maybe<CaseRelationResponseCollection>;
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-
-export type ComponentHomeCaseCasesArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ComponentHomeCaseCases_ConnectionArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentHomeCaseInput = {
-  cases?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  desc?: InputMaybe<Scalars['String']['input']>;
+  href?: InputMaybe<Scalars['String']['input']>;
+  icon?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type ComponentHomeDeck = {
-  __typename?: 'ComponentHomeDeck';
-  bottomDesc?: Maybe<Scalars['String']['output']>;
-  bottomInfo?: Maybe<Scalars['String']['output']>;
-  desc?: Maybe<Scalars['String']['output']>;
+export type ComponentHomeFacts = {
+  __typename?: 'ComponentHomeFacts';
   id: Scalars['ID']['output'];
-  imgs: Array<Maybe<UploadFile>>;
-  imgs_connection?: Maybe<UploadFileRelationResponseCollection>;
-  info?: Maybe<Scalars['String']['output']>;
-  list?: Maybe<Array<Maybe<ComponentSharedList>>>;
-  tip?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  value?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentHomeFactsFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentHomeFactsFiltersInput>>>;
+  label?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentHomeFactsFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentHomeFactsFiltersInput>>>;
+  value?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentHomeFactsInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  value?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentHomeHero = {
+  __typename?: 'ComponentHomeHero';
+  card?: Maybe<ComponentHomeCard>;
+  desc?: Maybe<Scalars['String']['output']>;
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  greeting?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  name?: Maybe<Scalars['String']['output']>;
+  primary?: Maybe<Scalars['String']['output']>;
+  role?: Maybe<Scalars['String']['output']>;
+  scroll?: Maybe<Scalars['String']['output']>;
+  secondary?: Maybe<Scalars['String']['output']>;
+  stats?: Maybe<Array<Maybe<ComponentHomeStats>>>;
+};
+
+
+export type ComponentHomeHeroStatsArgs = {
+  filters?: InputMaybe<ComponentHomeStatsFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentHomeHeroInput = {
+  card?: InputMaybe<ComponentHomeCardInput>;
+  desc?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  greeting?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  name?: InputMaybe<Scalars['String']['input']>;
+  primary?: InputMaybe<Scalars['String']['input']>;
+  role?: InputMaybe<Scalars['String']['input']>;
+  scroll?: InputMaybe<Scalars['String']['input']>;
+  secondary?: InputMaybe<Scalars['String']['input']>;
+  stats?: InputMaybe<Array<InputMaybe<ComponentHomeStatsInput>>>;
+};
+
+export type ComponentHomeIntro = {
+  __typename?: 'ComponentHomeIntro';
+  currently?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  currentlyTitle?: Maybe<Scalars['String']['output']>;
+  desc?: Maybe<Scalars['String']['output']>;
+  facts?: Maybe<Array<Maybe<ComponentHomeFacts>>>;
+  id: Scalars['ID']['output'];
+  index?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Scalars['String']['output']>;
+  more?: Maybe<Scalars['String']['output']>;
+  skills?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  skillsTitle?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
 };
 
 
-export type ComponentHomeDeckImgsArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
+export type ComponentHomeIntroCurrentlyArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 
-export type ComponentHomeDeckImgs_ConnectionArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
+export type ComponentHomeIntroFactsArgs = {
+  filters?: InputMaybe<ComponentHomeFactsFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 
-export type ComponentHomeDeckListArgs = {
+export type ComponentHomeIntroSkillsArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentHomeIntroInput = {
+  currently?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  currentlyTitle?: InputMaybe<Scalars['String']['input']>;
+  desc?: InputMaybe<Scalars['String']['input']>;
+  facts?: InputMaybe<Array<InputMaybe<ComponentHomeFactsInput>>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Scalars['String']['input']>;
+  more?: InputMaybe<Scalars['String']['input']>;
+  skills?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  skillsTitle?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentHomeLife = {
+  __typename?: 'ComponentHomeLife';
+  all?: Maybe<Scalars['String']['output']>;
+  desc?: Maybe<Scalars['String']['output']>;
+  entries?: Maybe<Array<Maybe<ComponentHomeEntries>>>;
+  id: Scalars['ID']['output'];
+  index?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type ComponentHomeLifeEntriesArgs = {
+  filters?: InputMaybe<ComponentHomeEntriesFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentHomeLifeInput = {
+  all?: InputMaybe<Scalars['String']['input']>;
+  desc?: InputMaybe<Scalars['String']['input']>;
+  entries?: InputMaybe<Array<InputMaybe<ComponentHomeEntriesInput>>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentHomeMarquee = {
+  __typename?: 'ComponentHomeMarquee';
+  id: Scalars['ID']['output'];
+};
+
+export type ComponentHomeStats = {
+  __typename?: 'ComponentHomeStats';
+  id: Scalars['ID']['output'];
+  label?: Maybe<Scalars['String']['output']>;
+  value?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentHomeStatsFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentHomeStatsFiltersInput>>>;
+  label?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentHomeStatsFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentHomeStatsFiltersInput>>>;
+  value?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentHomeStatsInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  value?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentHomeWork = {
+  __typename?: 'ComponentHomeWork';
+  all?: Maybe<Scalars['String']['output']>;
+  desc?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  index?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentHomeWorkInput = {
+  all?: InputMaybe<Scalars['String']['input']>;
+  desc?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentProductDetail = {
+  __typename?: 'ComponentProductDetail';
+  id: Scalars['ID']['output'];
+  lead?: Maybe<Scalars['String']['output']>;
+  sections?: Maybe<Array<Maybe<ComponentProductSections>>>;
+  stats?: Maybe<Array<Maybe<ComponentSharedList>>>;
+};
+
+
+export type ComponentProductDetailSectionsArgs = {
+  filters?: InputMaybe<ComponentProductSectionsFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ComponentProductDetailStatsArgs = {
   filters?: InputMaybe<ComponentSharedListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type ComponentHomeDeckInput = {
-  bottomDesc?: InputMaybe<Scalars['String']['input']>;
-  bottomInfo?: InputMaybe<Scalars['String']['input']>;
-  desc?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  imgs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  info?: InputMaybe<Scalars['String']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentSharedListInput>>>;
-  tip?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
+export type ComponentProductDetailFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentProductDetailFiltersInput>>>;
+  lead?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentProductDetailFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentProductDetailFiltersInput>>>;
+  sections?: InputMaybe<ComponentProductSectionsFiltersInput>;
+  stats?: InputMaybe<ComponentSharedListFiltersInput>;
 };
 
-export type ComponentHomeProducts = {
-  __typename?: 'ComponentHomeProducts';
+export type ComponentProductDetailInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  lead?: InputMaybe<Scalars['String']['input']>;
+  sections?: InputMaybe<Array<InputMaybe<ComponentProductSectionsInput>>>;
+  stats?: InputMaybe<Array<InputMaybe<ComponentSharedListInput>>>;
+};
+
+export type ComponentProductOutro = {
+  __typename?: 'ComponentProductOutro';
   desc?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
+  primary?: Maybe<Scalars['String']['output']>;
+  secondary?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
 };
 
-export type ComponentHomeProductsInput = {
+export type ComponentProductOutroInput = {
   desc?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
+  primary?: InputMaybe<Scalars['String']['input']>;
+  secondary?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type ComponentProductBanner = {
-  __typename?: 'ComponentProductBanner';
-  cover?: Maybe<UploadFile>;
+export type ComponentProductSections = {
+  __typename?: 'ComponentProductSections';
+  body?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
   id: Scalars['ID']['output'];
-  title?: Maybe<Scalars['String']['output']>;
-  video?: Maybe<UploadFile>;
-};
-
-export type ComponentProductBannerFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentProductBannerFiltersInput>>>;
-  not?: InputMaybe<ComponentProductBannerFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentProductBannerFiltersInput>>>;
-  title?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentProductBannerInput = {
-  cover?: InputMaybe<Scalars['ID']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-  video?: InputMaybe<Scalars['ID']['input']>;
-};
-
-export type ComponentProductColorList = {
-  __typename?: 'ComponentProductColorList';
-  afImg?: Maybe<UploadFile>;
-  beImg?: Maybe<UploadFile>;
-  color?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-};
-
-export type ComponentProductColorListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentProductColorListFiltersInput>>>;
-  color?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentProductColorListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentProductColorListFiltersInput>>>;
-};
-
-export type ComponentProductColorListInput = {
-  afImg?: InputMaybe<Scalars['ID']['input']>;
-  beImg?: InputMaybe<Scalars['ID']['input']>;
-  color?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-};
-
-export type ComponentProductInstall = {
-  __typename?: 'ComponentProductInstall';
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  list?: Maybe<Array<Maybe<ComponentProductSysList>>>;
-  tip?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
 };
 
 
-export type ComponentProductInstallListArgs = {
-  filters?: InputMaybe<ComponentProductSysListFiltersInput>;
+export type ComponentProductSectionsBodyArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
-export type ComponentProductInstallFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentProductInstallFiltersInput>>>;
-  desc?: InputMaybe<StringFilterInput>;
-  list?: InputMaybe<ComponentProductSysListFiltersInput>;
-  not?: InputMaybe<ComponentProductInstallFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentProductInstallFiltersInput>>>;
-  tip?: InputMaybe<StringFilterInput>;
+export type ComponentProductSectionsFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentProductSectionsFiltersInput>>>;
+  body?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  not?: InputMaybe<ComponentProductSectionsFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentProductSectionsFiltersInput>>>;
   title?: InputMaybe<StringFilterInput>;
 };
 
-export type ComponentProductInstallInput = {
-  desc?: InputMaybe<Scalars['String']['input']>;
+export type ComponentProductSectionsInput = {
+  body?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentProductSysListInput>>>;
-  tip?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
-export type ComponentProductLive = {
-  __typename?: 'ComponentProductLive';
-  desc?: Maybe<Scalars['String']['output']>;
+export type ComponentProductSmall = {
+  __typename?: 'ComponentProductSmall';
+  href?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  imgs: Array<Maybe<UploadFile>>;
-  imgs_connection?: Maybe<UploadFileRelationResponseCollection>;
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-
-export type ComponentProductLiveImgsArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ComponentProductLiveImgs_ConnectionArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentProductLiveFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentProductLiveFiltersInput>>>;
-  desc?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentProductLiveFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentProductLiveFiltersInput>>>;
-  title?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentProductLiveInput = {
-  desc?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  imgs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  title?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type ComponentProductSku = {
-  __typename?: 'ComponentProductSku';
-  attribute?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  tag?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentProductSkuFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentProductSkuFiltersInput>>>;
-  attribute?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentProductSkuFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentProductSkuFiltersInput>>>;
-  tag?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentProductSkuInput = {
-  attribute?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  tag?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type ComponentProductSysList = {
-  __typename?: 'ComponentProductSysList';
-  id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  text?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentProductSysListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentProductSysListFiltersInput>>>;
-  not?: InputMaybe<ComponentProductSysListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentProductSysListFiltersInput>>>;
-  text?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentProductSysListInput = {
-  id?: InputMaybe<Scalars['ID']['input']>;
-  img?: InputMaybe<Scalars['ID']['input']>;
-  text?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type ComponentProductSystem = {
-  __typename?: 'ComponentProductSystem';
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  imgList?: Maybe<Array<Maybe<ComponentProductSysList>>>;
   info?: Maybe<Scalars['String']['output']>;
-  list?: Maybe<Array<Maybe<ComponentProductSysList>>>;
-  mainImg?: Maybe<UploadFile>;
-  tip?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
   title?: Maybe<Scalars['String']['output']>;
 };
 
-
-export type ComponentProductSystemImgListArgs = {
-  filters?: InputMaybe<ComponentProductSysListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ComponentProductSystemListArgs = {
-  filters?: InputMaybe<ComponentProductSysListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentProductSystemFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentProductSystemFiltersInput>>>;
-  desc?: InputMaybe<StringFilterInput>;
-  imgList?: InputMaybe<ComponentProductSysListFiltersInput>;
+export type ComponentProductSmallFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentProductSmallFiltersInput>>>;
+  href?: InputMaybe<StringFilterInput>;
   info?: InputMaybe<StringFilterInput>;
-  list?: InputMaybe<ComponentProductSysListFiltersInput>;
-  not?: InputMaybe<ComponentProductSystemFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentProductSystemFiltersInput>>>;
-  tip?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentProductSmallFiltersInput>;
+  note?: InputMaybe<StringFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentProductSmallFiltersInput>>>;
   title?: InputMaybe<StringFilterInput>;
 };
 
-export type ComponentProductSystemInput = {
-  desc?: InputMaybe<Scalars['String']['input']>;
+export type ComponentProductSmallInput = {
+  href?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  imgList?: InputMaybe<Array<InputMaybe<ComponentProductSysListInput>>>;
   info?: InputMaybe<Scalars['String']['input']>;
-  list?: InputMaybe<Array<InputMaybe<ComponentProductSysListInput>>>;
-  mainImg?: InputMaybe<Scalars['ID']['input']>;
-  tip?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -1591,29 +1128,10 @@ export type ComponentSharedAttr = {
   value?: Maybe<Scalars['String']['output']>;
 };
 
-export type ComponentSharedAttrFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentSharedAttrFiltersInput>>>;
-  key?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentSharedAttrFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentSharedAttrFiltersInput>>>;
-  value?: InputMaybe<StringFilterInput>;
-};
-
 export type ComponentSharedBanner = {
   __typename?: 'ComponentSharedBanner';
   background?: Maybe<UploadFile>;
   id: Scalars['ID']['output'];
-};
-
-export type ComponentSharedBannerFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentSharedBannerFiltersInput>>>;
-  not?: InputMaybe<ComponentSharedBannerFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentSharedBannerFiltersInput>>>;
-};
-
-export type ComponentSharedBannerInput = {
-  background?: InputMaybe<Scalars['ID']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
 };
 
 export type ComponentSharedButton = {
@@ -1631,40 +1149,25 @@ export type ComponentSharedImgList = {
   title?: Maybe<Scalars['String']['output']>;
 };
 
-export type ComponentSharedImgListFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentSharedImgListFiltersInput>>>;
-  desc?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentSharedImgListFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentSharedImgListFiltersInput>>>;
-  title?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentSharedImgListInput = {
-  desc?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  img?: InputMaybe<Scalars['ID']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-};
-
 export type ComponentSharedList = {
   __typename?: 'ComponentSharedList';
-  desc?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
-  title?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  value?: Maybe<Scalars['String']['output']>;
 };
 
 export type ComponentSharedListFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<ComponentSharedListFiltersInput>>>;
-  desc?: InputMaybe<StringFilterInput>;
+  label?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<ComponentSharedListFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<ComponentSharedListFiltersInput>>>;
-  title?: InputMaybe<StringFilterInput>;
+  value?: InputMaybe<StringFilterInput>;
 };
 
 export type ComponentSharedListInput = {
-  desc?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  value?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ComponentSharedLongText = {
@@ -1740,8 +1243,6 @@ export type ComponentSharedRichSingleImage = {
 export type ComponentSharedRichTable = {
   __typename?: 'ComponentSharedRichTable';
   id: Scalars['ID']['output'];
-  tbody?: Maybe<ComponentTableTbody>;
-  thead?: Maybe<ComponentTableThead>;
 };
 
 export type ComponentSharedRichText = {
@@ -1800,357 +1301,46 @@ export type ComponentSharedTwo = {
   title?: Maybe<Scalars['String']['output']>;
 };
 
-export type ComponentTableOne = {
-  __typename?: 'ComponentTableOne';
-  id: Scalars['ID']['output'];
-  tbody?: Maybe<ComponentTableOneTbody>;
-  thead?: Maybe<ComponentTableOneThead>;
-};
-
-export type ComponentTableOneTbody = {
-  __typename?: 'ComponentTableOneTbody';
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableTr>>>;
-};
-
-
-export type ComponentTableOneTbodyTrArgs = {
-  filters?: InputMaybe<ComponentTableTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableOneThead = {
-  __typename?: 'ComponentTableOneThead';
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableTr>>>;
-};
-
-
-export type ComponentTableOneTheadTrArgs = {
-  filters?: InputMaybe<ComponentTableTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTbody = {
-  __typename?: 'ComponentTableTbody';
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableTbodyTr>>>;
-};
-
-
-export type ComponentTableTbodyTrArgs = {
-  filters?: InputMaybe<ComponentTableTbodyTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTbodyTr = {
-  __typename?: 'ComponentTableTbodyTr';
-  id: Scalars['ID']['output'];
-  td?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
-};
-
-
-export type ComponentTableTbodyTrTdArgs = {
-  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTbodyTrFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableTbodyTrFiltersInput>>>;
-  not?: InputMaybe<ComponentTableTbodyTrFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableTbodyTrFiltersInput>>>;
-  td?: InputMaybe<ComponentSharedTextListFiltersInput>;
-};
-
-export type ComponentTableTd = {
-  __typename?: 'ComponentTableTd';
-  id: Scalars['ID']['output'];
-  text?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentTableTdFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableTdFiltersInput>>>;
-  not?: InputMaybe<ComponentTableTdFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableTdFiltersInput>>>;
-  text?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentTableThead = {
-  __typename?: 'ComponentTableThead';
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableTheadTr>>>;
-};
-
-
-export type ComponentTableTheadTrArgs = {
-  filters?: InputMaybe<ComponentTableTheadTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTheadTr = {
-  __typename?: 'ComponentTableTheadTr';
-  id: Scalars['ID']['output'];
-  th?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
-};
-
-
-export type ComponentTableTheadTrThArgs = {
-  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTheadTrFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableTheadTrFiltersInput>>>;
-  not?: InputMaybe<ComponentTableTheadTrFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableTheadTrFiltersInput>>>;
-  th?: InputMaybe<ComponentSharedTextListFiltersInput>;
-};
-
-export type ComponentTableThree = {
-  __typename?: 'ComponentTableThree';
-  id: Scalars['ID']['output'];
-  tbody?: Maybe<ComponentTableThreeTbody>;
-  thead?: Maybe<ComponentTableThreeThead>;
-};
-
-export type ComponentTableThreeGroup = {
-  __typename?: 'ComponentTableThreeGroup';
-  description?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableThreeTr>>>;
-};
-
-
-export type ComponentTableThreeGroupTrArgs = {
-  filters?: InputMaybe<ComponentTableThreeTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableThreeGroupFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableThreeGroupFiltersInput>>>;
-  description?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ComponentTableThreeGroupFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableThreeGroupFiltersInput>>>;
-  tr?: InputMaybe<ComponentTableThreeTrFiltersInput>;
-};
-
-export type ComponentTableThreeTbody = {
-  __typename?: 'ComponentTableThreeTbody';
-  group?: Maybe<Array<Maybe<ComponentTableThreeGroup>>>;
-  id: Scalars['ID']['output'];
-};
-
-
-export type ComponentTableThreeTbodyGroupArgs = {
-  filters?: InputMaybe<ComponentTableThreeGroupFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableThreeTd = {
-  __typename?: 'ComponentTableThreeTd';
-  id: Scalars['ID']['output'];
-  text?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentTableThreeTdFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableThreeTdFiltersInput>>>;
-  not?: InputMaybe<ComponentTableThreeTdFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableThreeTdFiltersInput>>>;
-  text?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentTableThreeThead = {
-  __typename?: 'ComponentTableThreeThead';
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableThreeTr>>>;
-};
-
-
-export type ComponentTableThreeTheadTrArgs = {
-  filters?: InputMaybe<ComponentTableThreeTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableThreeTr = {
-  __typename?: 'ComponentTableThreeTr';
-  id: Scalars['ID']['output'];
-  td?: Maybe<Array<Maybe<ComponentTableThreeTd>>>;
-};
-
-
-export type ComponentTableThreeTrTdArgs = {
-  filters?: InputMaybe<ComponentTableThreeTdFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableThreeTrFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableThreeTrFiltersInput>>>;
-  not?: InputMaybe<ComponentTableThreeTrFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableThreeTrFiltersInput>>>;
-  td?: InputMaybe<ComponentTableThreeTdFiltersInput>;
-};
-
-export type ComponentTableTr = {
-  __typename?: 'ComponentTableTr';
-  id: Scalars['ID']['output'];
-  td?: Maybe<Array<Maybe<ComponentTableTd>>>;
-};
-
-
-export type ComponentTableTrTdArgs = {
-  filters?: InputMaybe<ComponentTableTdFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTrFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableTrFiltersInput>>>;
-  not?: InputMaybe<ComponentTableTrFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableTrFiltersInput>>>;
-  td?: InputMaybe<ComponentTableTdFiltersInput>;
-};
-
-export type ComponentTableTwo = {
-  __typename?: 'ComponentTableTwo';
-  id: Scalars['ID']['output'];
-  tbody?: Maybe<ComponentTableTwoTbody>;
-  thead?: Maybe<ComponentTableTwoThead>;
-};
-
-export type ComponentTableTwoTbody = {
-  __typename?: 'ComponentTableTwoTbody';
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableTwoTr>>>;
-};
-
-
-export type ComponentTableTwoTbodyTrArgs = {
-  filters?: InputMaybe<ComponentTableTwoTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTwoTd = {
-  __typename?: 'ComponentTableTwoTd';
-  attr?: Maybe<Array<Maybe<ComponentSharedAttr>>>;
-  id: Scalars['ID']['output'];
-  img?: Maybe<UploadFile>;
-  text?: Maybe<Scalars['String']['output']>;
-  type?: Maybe<Enum_Componenttabletwotd_Type>;
-};
-
-
-export type ComponentTableTwoTdAttrArgs = {
-  filters?: InputMaybe<ComponentSharedAttrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTwoTdFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableTwoTdFiltersInput>>>;
-  attr?: InputMaybe<ComponentSharedAttrFiltersInput>;
-  not?: InputMaybe<ComponentTableTwoTdFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableTwoTdFiltersInput>>>;
-  text?: InputMaybe<StringFilterInput>;
-  type?: InputMaybe<StringFilterInput>;
-};
-
-export type ComponentTableTwoThead = {
-  __typename?: 'ComponentTableTwoThead';
-  id: Scalars['ID']['output'];
-  tr?: Maybe<Array<Maybe<ComponentTableTwoTr>>>;
-};
-
-
-export type ComponentTableTwoTheadTrArgs = {
-  filters?: InputMaybe<ComponentTableTwoTrFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTwoTr = {
-  __typename?: 'ComponentTableTwoTr';
-  id: Scalars['ID']['output'];
-  td?: Maybe<Array<Maybe<ComponentTableTwoTd>>>;
-};
-
-
-export type ComponentTableTwoTrTdArgs = {
-  filters?: InputMaybe<ComponentTableTwoTdFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ComponentTableTwoTrFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ComponentTableTwoTrFiltersInput>>>;
-  not?: InputMaybe<ComponentTableTwoTrFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ComponentTableTwoTrFiltersInput>>>;
-  td?: InputMaybe<ComponentTableTwoTdFiltersInput>;
-};
-
-export type ComponentVisualizerLife = {
-  __typename?: 'ComponentVisualizerLife';
-  desc?: Maybe<Scalars['String']['output']>;
-  id: Scalars['ID']['output'];
-  tip?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
-};
-
-export type ComponentVisualizerLifeInput = {
-  desc?: InputMaybe<Scalars['String']['input']>;
-  id?: InputMaybe<Scalars['ID']['input']>;
-  tip?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-};
-
 export type Contact = {
   __typename?: 'Contact';
-  banner?: Maybe<ComponentSharedBanner>;
-  bottomList?: Maybe<Array<Maybe<ComponentSharedImgList>>>;
-  conList?: Maybe<Array<Maybe<ComponentContactConList>>>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
+  desc?: Maybe<Scalars['String']['output']>;
   documentId: Scalars['ID']['output'];
-  info?: Maybe<ComponentContactInfo>;
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  form?: Maybe<ComponentContactForm>;
   locale?: Maybe<Scalars['String']['output']>;
   localizations: Array<Maybe<Contact>>;
   localizations_connection?: Maybe<ContactRelationResponseCollection>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  rows?: Maybe<Array<Maybe<ComponentSharedList>>>;
   seo?: Maybe<ComponentSharedSeo>;
+  socials?: Maybe<Array<Maybe<ComponentContactSocials>>>;
   title?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
 
-export type ContactBottomListArgs = {
-  filters?: InputMaybe<ComponentSharedImgListFiltersInput>;
+export type ContactRowsArgs = {
+  filters?: InputMaybe<ComponentSharedListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 
-export type ContactConListArgs = {
-  filters?: InputMaybe<ComponentContactConListFiltersInput>;
+export type ContactSocialsArgs = {
+  filters?: InputMaybe<ComponentContactSocialsFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type ContactInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
-  bottomList?: InputMaybe<Array<InputMaybe<ComponentSharedImgListInput>>>;
-  conList?: InputMaybe<Array<InputMaybe<ComponentContactConListInput>>>;
-  info?: InputMaybe<ComponentContactInfoInput>;
+  desc?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  form?: InputMaybe<ComponentContactFormInput>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  rows?: InputMaybe<Array<InputMaybe<ComponentSharedListInput>>>;
   seo?: InputMaybe<ComponentSharedSeoInput>;
+  socials?: InputMaybe<Array<InputMaybe<ComponentContactSocialsInput>>>;
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
@@ -2164,9 +1354,8 @@ export type ContactList = {
   localizations_connection?: Maybe<ContactListRelationResponseCollection>;
   message?: Maybe<Scalars['String']['output']>;
   name?: Maybe<Scalars['String']['output']>;
-  phone?: Maybe<Scalars['String']['output']>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  subject?: Maybe<Scalars['String']['output']>;
+  topic?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
@@ -2201,9 +1390,8 @@ export type ContactListFiltersInput = {
   name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<ContactListFiltersInput>;
   or?: InputMaybe<Array<InputMaybe<ContactListFiltersInput>>>;
-  phone?: InputMaybe<StringFilterInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
-  subject?: InputMaybe<StringFilterInput>;
+  topic?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
 };
 
@@ -2211,9 +1399,8 @@ export type ContactListInput = {
   email?: InputMaybe<Scalars['String']['input']>;
   message?: InputMaybe<Scalars['String']['input']>;
   name?: InputMaybe<Scalars['String']['input']>;
-  phone?: InputMaybe<Scalars['String']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  subject?: InputMaybe<Scalars['String']['input']>;
+  topic?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ContactListRelationResponseCollection = {
@@ -2326,7 +1513,7 @@ export enum Enum_Componentcontactmedia_Media {
   YouTube = 'YouTube'
 }
 
-export enum Enum_Componentglobalmedia_Svg {
+export enum Enum_Componentglobalmedia_Label {
   Facebook = 'Facebook',
   Instagram = 'Instagram',
   Messenger = 'Messenger',
@@ -2337,18 +1524,6 @@ export enum Enum_Componentglobalmedia_Svg {
   Whatsapp = 'Whatsapp',
   Youtobe = 'Youtobe'
 }
-
-export enum Enum_Componenttabletwotd_Type {
-  Attr = 'attr',
-  Image = 'image',
-  Text = 'text'
-}
-
-export type Error = {
-  __typename?: 'Error';
-  code: Scalars['String']['output'];
-  message?: Maybe<Scalars['String']['output']>;
-};
 
 export type FileInfoInput = {
   alternativeText?: InputMaybe<Scalars['String']['input']>;
@@ -2381,11 +1556,10 @@ export type FloatFilterInput = {
   startsWith?: InputMaybe<Scalars['Float']['input']>;
 };
 
-export type GenericMorph = About | Blog | BlogCategory | BlogCenter | Case | CaseCenter | ComponentAboutContent | ComponentCaseFour | ComponentCaseFourList | ComponentCaseOne | ComponentCaseOneList | ComponentCaseThree | ComponentCaseThreeList | ComponentContactConList | ComponentContactInfo | ComponentContactInfoList | ComponentContactList | ComponentContactMedia | ComponentGlobalCompany | ComponentGlobalFooter | ComponentGlobalLinkList | ComponentGlobalList | ComponentGlobalMedia | ComponentGlobalOneList | ComponentGlobalStep | ComponentGlobalStepList | ComponentHomeAbout | ComponentHomeBanner | ComponentHomeBannerList | ComponentHomeCase | ComponentHomeDeck | ComponentHomeProducts | ComponentProductBanner | ComponentProductColorList | ComponentProductInstall | ComponentProductLive | ComponentProductSku | ComponentProductSysList | ComponentProductSystem | ComponentSharedAttr | ComponentSharedBanner | ComponentSharedButton | ComponentSharedImgList | ComponentSharedList | ComponentSharedLongText | ComponentSharedRichFaq | ComponentSharedRichImageText | ComponentSharedRichImgItem | ComponentSharedRichMultiImage | ComponentSharedRichRel | ComponentSharedRichSingleImage | ComponentSharedRichTable | ComponentSharedRichText | ComponentSharedSeo | ComponentSharedTextList | ComponentSharedTwo | ComponentTableOne | ComponentTableOneTbody | ComponentTableOneThead | ComponentTableTbody | ComponentTableTbodyTr | ComponentTableTd | ComponentTableThead | ComponentTableTheadTr | ComponentTableThree | ComponentTableThreeGroup | ComponentTableThreeTbody | ComponentTableThreeTd | ComponentTableThreeThead | ComponentTableThreeTr | ComponentTableTr | ComponentTableTwo | ComponentTableTwoTbody | ComponentTableTwoTd | ComponentTableTwoThead | ComponentTableTwoTr | ComponentVisualizerLife | Contact | ContactList | Dict | Global | Home | I18NLocale | Product | ProductCenter | Resource | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser | Visualizer;
+export type GenericMorph = About | ComponentAboutActions | ComponentAboutChList | ComponentAboutCharacter | ComponentAboutOutro | ComponentAboutProfile | ComponentAboutStack | ComponentAboutStackList | ComponentAboutStudy | ComponentAboutStudyList | ComponentContactForm | ComponentContactMedia | ComponentContactSocials | ComponentGlobalCompany | ComponentGlobalFooter | ComponentGlobalLinkList | ComponentGlobalList | ComponentGlobalMedia | ComponentHomeCard | ComponentHomeEntries | ComponentHomeFacts | ComponentHomeHero | ComponentHomeIntro | ComponentHomeLife | ComponentHomeMarquee | ComponentHomeStats | ComponentHomeWork | ComponentProductDetail | ComponentProductOutro | ComponentProductSections | ComponentProductSmall | ComponentSharedAttr | ComponentSharedBanner | ComponentSharedButton | ComponentSharedImgList | ComponentSharedList | ComponentSharedLongText | ComponentSharedRichFaq | ComponentSharedRichImageText | ComponentSharedRichImgItem | ComponentSharedRichMultiImage | ComponentSharedRichRel | ComponentSharedRichSingleImage | ComponentSharedRichTable | ComponentSharedRichText | ComponentSharedSeo | ComponentSharedTextList | ComponentSharedTwo | Contact | ContactList | Dict | Global | Home | I18NLocale | Product | ProductCenter | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser;
 
 export type Global = {
   __typename?: 'Global';
-  company?: Maybe<ComponentGlobalCompany>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
   documentId: Scalars['ID']['output'];
   footer?: Maybe<ComponentGlobalFooter>;
@@ -2394,16 +1568,15 @@ export type Global = {
   localizations_connection?: Maybe<GlobalRelationResponseCollection>;
   logo?: Maybe<UploadFile>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  step?: Maybe<ComponentGlobalStep>;
+  site?: Maybe<ComponentGlobalCompany>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
 export type GlobalInput = {
-  company?: InputMaybe<ComponentGlobalCompanyInput>;
   footer?: InputMaybe<ComponentGlobalFooterInput>;
   logo?: InputMaybe<Scalars['ID']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  step?: InputMaybe<ComponentGlobalStepInput>;
+  site?: InputMaybe<ComponentGlobalCompanyInput>;
 };
 
 export type GlobalRelationResponseCollection = {
@@ -2413,29 +1586,36 @@ export type GlobalRelationResponseCollection = {
 
 export type Home = {
   __typename?: 'Home';
-  about?: Maybe<ComponentHomeAbout>;
-  banner?: Maybe<ComponentHomeBanner>;
-  case?: Maybe<ComponentHomeCase>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
-  deck?: Maybe<ComponentHomeDeck>;
   documentId: Scalars['ID']['output'];
+  hero?: Maybe<ComponentHomeHero>;
+  intro?: Maybe<ComponentHomeIntro>;
+  life?: Maybe<ComponentHomeLife>;
   locale?: Maybe<Scalars['String']['output']>;
   localizations: Array<Maybe<Home>>;
   localizations_connection?: Maybe<HomeRelationResponseCollection>;
-  products?: Maybe<ComponentHomeProducts>;
+  marquee?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
   seo?: Maybe<ComponentSharedSeo>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  work?: Maybe<ComponentHomeWork>;
+};
+
+
+export type HomeMarqueeArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
 
 export type HomeInput = {
-  about?: InputMaybe<ComponentHomeAboutInput>;
-  banner?: InputMaybe<ComponentHomeBannerInput>;
-  case?: InputMaybe<ComponentHomeCaseInput>;
-  deck?: InputMaybe<ComponentHomeDeckInput>;
-  products?: InputMaybe<ComponentHomeProductsInput>;
+  hero?: InputMaybe<ComponentHomeHeroInput>;
+  intro?: InputMaybe<ComponentHomeIntroInput>;
+  life?: InputMaybe<ComponentHomeLifeInput>;
+  marquee?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
   seo?: InputMaybe<ComponentSharedSeoInput>;
+  work?: InputMaybe<ComponentHomeWorkInput>;
 };
 
 export type HomeRelationResponseCollection = {
@@ -2550,13 +1730,9 @@ export type Mutation = {
   __typename?: 'Mutation';
   /** Change user password. Confirm with the current password. */
   changePassword?: Maybe<UsersPermissionsLoginPayload>;
-  createBlog?: Maybe<Blog>;
-  createBlogCategory?: Maybe<BlogCategory>;
-  createCase?: Maybe<Case>;
   createContactList?: Maybe<ContactList>;
   createDict?: Maybe<Dict>;
   createProduct?: Maybe<Product>;
-  createResource?: Maybe<Resource>;
   createReviewWorkflowsWorkflow?: Maybe<ReviewWorkflowsWorkflow>;
   createReviewWorkflowsWorkflowStage?: Maybe<ReviewWorkflowsWorkflowStage>;
   /** Create a new role */
@@ -2564,11 +1740,6 @@ export type Mutation = {
   /** Create a new user */
   createUsersPermissionsUser: UsersPermissionsUserEntityResponse;
   deleteAbout?: Maybe<DeleteMutationResponse>;
-  deleteBlog?: Maybe<DeleteMutationResponse>;
-  deleteBlogCategory?: Maybe<DeleteMutationResponse>;
-  deleteBlogCenter?: Maybe<DeleteMutationResponse>;
-  deleteCase?: Maybe<DeleteMutationResponse>;
-  deleteCaseCenter?: Maybe<DeleteMutationResponse>;
   deleteContact?: Maybe<DeleteMutationResponse>;
   deleteContactList?: Maybe<DeleteMutationResponse>;
   deleteDict?: Maybe<DeleteMutationResponse>;
@@ -2576,7 +1747,6 @@ export type Mutation = {
   deleteHome?: Maybe<DeleteMutationResponse>;
   deleteProduct?: Maybe<DeleteMutationResponse>;
   deleteProductCenter?: Maybe<DeleteMutationResponse>;
-  deleteResource?: Maybe<DeleteMutationResponse>;
   deleteReviewWorkflowsWorkflow?: Maybe<DeleteMutationResponse>;
   deleteReviewWorkflowsWorkflowStage?: Maybe<DeleteMutationResponse>;
   deleteUploadFile?: Maybe<UploadFile>;
@@ -2584,7 +1754,6 @@ export type Mutation = {
   deleteUsersPermissionsRole?: Maybe<UsersPermissionsDeleteRolePayload>;
   /** Delete an existing user */
   deleteUsersPermissionsUser: UsersPermissionsUserEntityResponse;
-  deleteVisualizer?: Maybe<DeleteMutationResponse>;
   /** Confirm an email users email address */
   emailConfirmation?: Maybe<UsersPermissionsLoginPayload>;
   /** Request a reset password token */
@@ -2595,11 +1764,6 @@ export type Mutation = {
   /** Reset user password. Confirm with a code (resetToken from forgotPassword) */
   resetPassword?: Maybe<UsersPermissionsLoginPayload>;
   updateAbout?: Maybe<About>;
-  updateBlog?: Maybe<Blog>;
-  updateBlogCategory?: Maybe<BlogCategory>;
-  updateBlogCenter?: Maybe<BlogCenter>;
-  updateCase?: Maybe<Case>;
-  updateCaseCenter?: Maybe<CaseCenter>;
   updateContact?: Maybe<Contact>;
   updateContactList?: Maybe<ContactList>;
   updateDict?: Maybe<Dict>;
@@ -2607,7 +1771,6 @@ export type Mutation = {
   updateHome?: Maybe<Home>;
   updateProduct?: Maybe<Product>;
   updateProductCenter?: Maybe<ProductCenter>;
-  updateResource?: Maybe<Resource>;
   updateReviewWorkflowsWorkflow?: Maybe<ReviewWorkflowsWorkflow>;
   updateReviewWorkflowsWorkflowStage?: Maybe<ReviewWorkflowsWorkflowStage>;
   updateUploadFile: UploadFile;
@@ -2615,7 +1778,6 @@ export type Mutation = {
   updateUsersPermissionsRole?: Maybe<UsersPermissionsUpdateRolePayload>;
   /** Update an existing user */
   updateUsersPermissionsUser: UsersPermissionsUserEntityResponse;
-  updateVisualizer?: Maybe<Visualizer>;
 };
 
 
@@ -2623,27 +1785,6 @@ export type MutationChangePasswordArgs = {
   currentPassword: Scalars['String']['input'];
   password: Scalars['String']['input'];
   passwordConfirmation: Scalars['String']['input'];
-};
-
-
-export type MutationCreateBlogArgs = {
-  data: BlogInput;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationCreateBlogCategoryArgs = {
-  data: BlogCategoryInput;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationCreateCaseArgs = {
-  data: CaseInput;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
 };
 
 
@@ -2663,13 +1804,6 @@ export type MutationCreateDictArgs = {
 
 export type MutationCreateProductArgs = {
   data: ProductInput;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationCreateResourceArgs = {
-  data: ResourceInput;
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
   status?: InputMaybe<PublicationStatus>;
 };
@@ -2698,34 +1832,6 @@ export type MutationCreateUsersPermissionsUserArgs = {
 
 
 export type MutationDeleteAboutArgs = {
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-};
-
-
-export type MutationDeleteBlogArgs = {
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-};
-
-
-export type MutationDeleteBlogCategoryArgs = {
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-};
-
-
-export type MutationDeleteBlogCenterArgs = {
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-};
-
-
-export type MutationDeleteCaseArgs = {
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-};
-
-
-export type MutationDeleteCaseCenterArgs = {
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
 };
 
@@ -2768,12 +1874,6 @@ export type MutationDeleteProductCenterArgs = {
 };
 
 
-export type MutationDeleteResourceArgs = {
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-};
-
-
 export type MutationDeleteReviewWorkflowsWorkflowArgs = {
   documentId: Scalars['ID']['input'];
 };
@@ -2796,11 +1896,6 @@ export type MutationDeleteUsersPermissionsRoleArgs = {
 
 export type MutationDeleteUsersPermissionsUserArgs = {
   id: Scalars['ID']['input'];
-};
-
-
-export type MutationDeleteVisualizerArgs = {
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
 };
 
 
@@ -2833,44 +1928,6 @@ export type MutationResetPasswordArgs = {
 
 export type MutationUpdateAboutArgs = {
   data: AboutInput;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationUpdateBlogArgs = {
-  data: BlogInput;
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationUpdateBlogCategoryArgs = {
-  data: BlogCategoryInput;
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationUpdateBlogCenterArgs = {
-  data: BlogCenterInput;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationUpdateCaseArgs = {
-  data: CaseInput;
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type MutationUpdateCaseCenterArgs = {
-  data: CaseCenterInput;
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
   status?: InputMaybe<PublicationStatus>;
 };
@@ -2928,14 +1985,6 @@ export type MutationUpdateProductCenterArgs = {
 };
 
 
-export type MutationUpdateResourceArgs = {
-  data: ResourceInput;
-  documentId: Scalars['ID']['input'];
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
 export type MutationUpdateReviewWorkflowsWorkflowArgs = {
   data: ReviewWorkflowsWorkflowInput;
   documentId: Scalars['ID']['input'];
@@ -2967,13 +2016,6 @@ export type MutationUpdateUsersPermissionsUserArgs = {
   id: Scalars['ID']['input'];
 };
 
-
-export type MutationUpdateVisualizerArgs = {
-  data: VisualizerInput;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
 export type Pagination = {
   __typename?: 'Pagination';
   page: Scalars['Int']['output'];
@@ -2991,88 +2033,33 @@ export type PaginationArg = {
 
 export type Product = {
   __typename?: 'Product';
-  banner?: Maybe<Array<Maybe<ComponentProductBanner>>>;
-  cases: Array<Maybe<Case>>;
-  cases_connection?: Maybe<CaseRelationResponseCollection>;
-  colorList?: Maybe<Array<Maybe<ComponentProductColorList>>>;
   cover?: Maybe<UploadFile>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
-  desc?: Maybe<Scalars['String']['output']>;
+  detail?: Maybe<ComponentProductDetail>;
   documentId: Scalars['ID']['output'];
-  highlight?: Maybe<Scalars['String']['output']>;
-  imgs: Array<Maybe<UploadFile>>;
-  imgs_connection?: Maybe<UploadFileRelationResponseCollection>;
-  install?: Maybe<ComponentProductInstall>;
-  intro?: Maybe<Array<Maybe<ComponentSharedImgList>>>;
-  list?: Maybe<Array<Maybe<ComponentSharedImgList>>>;
-  live?: Maybe<ComponentProductLive>;
+  facts?: Maybe<Array<Maybe<ComponentSharedList>>>;
+  kicker?: Maybe<Scalars['String']['output']>;
+  link?: Maybe<Scalars['String']['output']>;
   locale?: Maybe<Scalars['String']['output']>;
   localizations: Array<Maybe<Product>>;
   localizations_connection?: Maybe<ProductRelationResponseCollection>;
-  name?: Maybe<Scalars['String']['output']>;
-  price?: Maybe<Scalars['String']['output']>;
+  now?: Maybe<Scalars['String']['output']>;
+  period?: Maybe<Scalars['String']['output']>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  role?: Maybe<Scalars['String']['output']>;
   seo?: Maybe<ComponentSharedSeo>;
-  sku?: Maybe<Scalars['String']['output']>;
   slug?: Maybe<Scalars['String']['output']>;
-  subSku?: Maybe<Scalars['String']['output']>;
-  system?: Maybe<ComponentProductSystem>;
+  stack?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  summary?: Maybe<Scalars['String']['output']>;
   tags?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  title?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
+  year?: Maybe<Scalars['String']['output']>;
 };
 
 
-export type ProductBannerArgs = {
-  filters?: InputMaybe<ComponentProductBannerFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ProductCasesArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ProductCases_ConnectionArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ProductColorListArgs = {
-  filters?: InputMaybe<ComponentProductColorListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ProductImgsArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ProductImgs_ConnectionArgs = {
-  filters?: InputMaybe<UploadFileFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ProductIntroArgs = {
-  filters?: InputMaybe<ComponentSharedImgListFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ProductListArgs = {
-  filters?: InputMaybe<ComponentSharedImgListFiltersInput>;
+export type ProductFactsArgs = {
+  filters?: InputMaybe<ComponentSharedListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
 };
@@ -3092,6 +2079,13 @@ export type ProductLocalizations_ConnectionArgs = {
 };
 
 
+export type ProductStackArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
 export type ProductTagsArgs = {
   filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
   pagination?: InputMaybe<PaginationArg>;
@@ -3100,21 +2094,62 @@ export type ProductTagsArgs = {
 
 export type ProductCenter = {
   __typename?: 'ProductCenter';
-  banner?: Maybe<ComponentSharedBanner>;
   createdAt?: Maybe<Scalars['DateTime']['output']>;
+  detail?: Maybe<Scalars['String']['output']>;
   documentId: Scalars['ID']['output'];
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  featuredLabel?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  listLabel?: Maybe<Scalars['String']['output']>;
   locale?: Maybe<Scalars['String']['output']>;
   localizations: Array<Maybe<ProductCenter>>;
   localizations_connection?: Maybe<ProductCenterRelationResponseCollection>;
+  outro?: Maybe<ComponentProductOutro>;
   publishedAt?: Maybe<Scalars['DateTime']['output']>;
   seo?: Maybe<ComponentSharedSeo>;
+  small?: Maybe<Array<Maybe<ComponentProductSmall>>>;
+  smallDesc?: Maybe<Scalars['String']['output']>;
+  smallTitle?: Maybe<Scalars['String']['output']>;
+  stats?: Maybe<Array<Maybe<ComponentSharedList>>>;
+  title?: Maybe<Scalars['String']['output']>;
   updatedAt?: Maybe<Scalars['DateTime']['output']>;
 };
 
+
+export type ProductCenterLeadArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProductCenterSmallArgs = {
+  filters?: InputMaybe<ComponentProductSmallFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type ProductCenterStatsArgs = {
+  filters?: InputMaybe<ComponentSharedListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
 export type ProductCenterInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
+  detail?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  featuredLabel?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  listLabel?: InputMaybe<Scalars['String']['input']>;
+  outro?: InputMaybe<ComponentProductOutroInput>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
   seo?: InputMaybe<ComponentSharedSeoInput>;
+  small?: InputMaybe<Array<InputMaybe<ComponentProductSmallInput>>>;
+  smallDesc?: InputMaybe<Scalars['String']['input']>;
+  smallTitle?: InputMaybe<Scalars['String']['input']>;
+  stats?: InputMaybe<Array<InputMaybe<ComponentSharedListInput>>>;
+  title?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ProductCenterRelationResponseCollection = {
@@ -3130,54 +2165,47 @@ export type ProductEntityResponseCollection = {
 
 export type ProductFiltersInput = {
   and?: InputMaybe<Array<InputMaybe<ProductFiltersInput>>>;
-  banner?: InputMaybe<ComponentProductBannerFiltersInput>;
-  cases?: InputMaybe<CaseFiltersInput>;
-  colorList?: InputMaybe<ComponentProductColorListFiltersInput>;
   createdAt?: InputMaybe<DateTimeFilterInput>;
-  desc?: InputMaybe<StringFilterInput>;
+  detail?: InputMaybe<ComponentProductDetailFiltersInput>;
   documentId?: InputMaybe<IdFilterInput>;
-  highlight?: InputMaybe<StringFilterInput>;
-  install?: InputMaybe<ComponentProductInstallFiltersInput>;
-  intro?: InputMaybe<ComponentSharedImgListFiltersInput>;
-  list?: InputMaybe<ComponentSharedImgListFiltersInput>;
-  live?: InputMaybe<ComponentProductLiveFiltersInput>;
+  facts?: InputMaybe<ComponentSharedListFiltersInput>;
+  kicker?: InputMaybe<StringFilterInput>;
+  link?: InputMaybe<StringFilterInput>;
   locale?: InputMaybe<StringFilterInput>;
   localizations?: InputMaybe<ProductFiltersInput>;
-  name?: InputMaybe<StringFilterInput>;
   not?: InputMaybe<ProductFiltersInput>;
+  now?: InputMaybe<StringFilterInput>;
   or?: InputMaybe<Array<InputMaybe<ProductFiltersInput>>>;
-  price?: InputMaybe<StringFilterInput>;
+  period?: InputMaybe<StringFilterInput>;
   publishedAt?: InputMaybe<DateTimeFilterInput>;
+  role?: InputMaybe<StringFilterInput>;
   seo?: InputMaybe<ComponentSharedSeoFiltersInput>;
-  sku?: InputMaybe<StringFilterInput>;
   slug?: InputMaybe<StringFilterInput>;
-  subSku?: InputMaybe<StringFilterInput>;
-  system?: InputMaybe<ComponentProductSystemFiltersInput>;
+  stack?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  summary?: InputMaybe<StringFilterInput>;
   tags?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  title?: InputMaybe<StringFilterInput>;
   updatedAt?: InputMaybe<DateTimeFilterInput>;
+  year?: InputMaybe<StringFilterInput>;
 };
 
 export type ProductInput = {
-  banner?: InputMaybe<Array<InputMaybe<ComponentProductBannerInput>>>;
-  cases?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  colorList?: InputMaybe<Array<InputMaybe<ComponentProductColorListInput>>>;
   cover?: InputMaybe<Scalars['ID']['input']>;
-  desc?: InputMaybe<Scalars['String']['input']>;
-  highlight?: InputMaybe<Scalars['String']['input']>;
-  imgs?: InputMaybe<Array<InputMaybe<Scalars['ID']['input']>>>;
-  install?: InputMaybe<ComponentProductInstallInput>;
-  intro?: InputMaybe<Array<InputMaybe<ComponentSharedImgListInput>>>;
-  list?: InputMaybe<Array<InputMaybe<ComponentSharedImgListInput>>>;
-  live?: InputMaybe<ComponentProductLiveInput>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  price?: InputMaybe<Scalars['String']['input']>;
+  detail?: InputMaybe<ComponentProductDetailInput>;
+  facts?: InputMaybe<Array<InputMaybe<ComponentSharedListInput>>>;
+  kicker?: InputMaybe<Scalars['String']['input']>;
+  link?: InputMaybe<Scalars['String']['input']>;
+  now?: InputMaybe<Scalars['String']['input']>;
+  period?: InputMaybe<Scalars['String']['input']>;
   publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  role?: InputMaybe<Scalars['String']['input']>;
   seo?: InputMaybe<ComponentSharedSeoInput>;
-  sku?: InputMaybe<Scalars['String']['input']>;
   slug?: InputMaybe<Scalars['String']['input']>;
-  subSku?: InputMaybe<Scalars['String']['input']>;
-  system?: InputMaybe<ComponentProductSystemInput>;
+  stack?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  summary?: InputMaybe<Scalars['String']['input']>;
   tags?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  year?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ProductRelationResponseCollection = {
@@ -3204,17 +2232,6 @@ export enum PublicationStatus {
 export type Query = {
   __typename?: 'Query';
   about?: Maybe<About>;
-  blog?: Maybe<Blog>;
-  blogCategories: Array<Maybe<BlogCategory>>;
-  blogCategories_connection?: Maybe<BlogCategoryEntityResponseCollection>;
-  blogCategory?: Maybe<BlogCategory>;
-  blogCenter?: Maybe<BlogCenter>;
-  blogs: Array<Maybe<Blog>>;
-  blogs_connection?: Maybe<BlogEntityResponseCollection>;
-  case?: Maybe<Case>;
-  caseCenter?: Maybe<CaseCenter>;
-  cases: Array<Maybe<Case>>;
-  cases_connection?: Maybe<CaseEntityResponseCollection>;
   contact?: Maybe<Contact>;
   contactList?: Maybe<ContactList>;
   contactLists: Array<Maybe<ContactList>>;
@@ -3232,9 +2249,6 @@ export type Query = {
   productCenter?: Maybe<ProductCenter>;
   products: Array<Maybe<Product>>;
   products_connection?: Maybe<ProductEntityResponseCollection>;
-  resource?: Maybe<Resource>;
-  resources: Array<Maybe<Resource>>;
-  resources_connection?: Maybe<ResourceEntityResponseCollection>;
   reviewWorkflowsWorkflow?: Maybe<ReviewWorkflowsWorkflow>;
   reviewWorkflowsWorkflowStage?: Maybe<ReviewWorkflowsWorkflowStage>;
   reviewWorkflowsWorkflowStages: Array<Maybe<ReviewWorkflowsWorkflowStage>>;
@@ -3250,7 +2264,6 @@ export type Query = {
   usersPermissionsUser?: Maybe<UsersPermissionsUser>;
   usersPermissionsUsers: Array<Maybe<UsersPermissionsUser>>;
   usersPermissionsUsers_connection?: Maybe<UsersPermissionsUserEntityResponseCollection>;
-  visualizer?: Maybe<Visualizer>;
 };
 
 
@@ -3258,115 +2271,6 @@ export type QueryAboutArgs = {
   hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
   publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryBlogArgs = {
-  documentId: Scalars['ID']['input'];
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryBlogCategoriesArgs = {
-  filters?: InputMaybe<BlogCategoryFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryBlogCategories_ConnectionArgs = {
-  filters?: InputMaybe<BlogCategoryFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryBlogCategoryArgs = {
-  documentId: Scalars['ID']['input'];
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryBlogCenterArgs = {
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryBlogsArgs = {
-  filters?: InputMaybe<BlogFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryBlogs_ConnectionArgs = {
-  filters?: InputMaybe<BlogFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryCaseArgs = {
-  documentId: Scalars['ID']['input'];
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryCaseCenterArgs = {
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryCasesArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryCases_ConnectionArgs = {
-  filters?: InputMaybe<CaseFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   status?: InputMaybe<PublicationStatus>;
 };
 
@@ -3524,37 +2428,6 @@ export type QueryProducts_ConnectionArgs = {
 };
 
 
-export type QueryResourceArgs = {
-  documentId: Scalars['ID']['input'];
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryResourcesArgs = {
-  filters?: InputMaybe<ResourceFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryResources_ConnectionArgs = {
-  filters?: InputMaybe<ResourceFiltersInput>;
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  pagination?: InputMaybe<PaginationArg>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-
 export type QueryReviewWorkflowsWorkflowArgs = {
   documentId: Scalars['ID']['input'];
   hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
@@ -3692,82 +2565,6 @@ export type QueryUsersPermissionsUsers_ConnectionArgs = {
   publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
   status?: InputMaybe<PublicationStatus>;
-};
-
-
-export type QueryVisualizerArgs = {
-  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
-  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
-  publicationFilter?: InputMaybe<PublicationFilter>;
-  status?: InputMaybe<PublicationStatus>;
-};
-
-export type Resource = {
-  __typename?: 'Resource';
-  banner?: Maybe<ComponentSharedBanner>;
-  content?: Maybe<Array<Maybe<ResourceContentDynamicZone>>>;
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  documentId: Scalars['ID']['output'];
-  locale?: Maybe<Scalars['String']['output']>;
-  localizations: Array<Maybe<Resource>>;
-  localizations_connection?: Maybe<ResourceRelationResponseCollection>;
-  name?: Maybe<Scalars['String']['output']>;
-  publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  seo?: Maybe<ComponentSharedSeo>;
-  slug?: Maybe<Scalars['String']['output']>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
-};
-
-
-export type ResourceLocalizationsArgs = {
-  filters?: InputMaybe<ResourceFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-
-export type ResourceLocalizations_ConnectionArgs = {
-  filters?: InputMaybe<ResourceFiltersInput>;
-  pagination?: InputMaybe<PaginationArg>;
-  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
-};
-
-export type ResourceContentDynamicZone = ComponentSharedRichFaq | ComponentSharedRichImageText | ComponentSharedRichRel | ComponentSharedRichSingleImage | ComponentSharedRichTable | ComponentSharedRichText | Error;
-
-export type ResourceEntityResponseCollection = {
-  __typename?: 'ResourceEntityResponseCollection';
-  nodes: Array<Resource>;
-  pageInfo: Pagination;
-};
-
-export type ResourceFiltersInput = {
-  and?: InputMaybe<Array<InputMaybe<ResourceFiltersInput>>>;
-  banner?: InputMaybe<ComponentSharedBannerFiltersInput>;
-  createdAt?: InputMaybe<DateTimeFilterInput>;
-  documentId?: InputMaybe<IdFilterInput>;
-  locale?: InputMaybe<StringFilterInput>;
-  localizations?: InputMaybe<ResourceFiltersInput>;
-  name?: InputMaybe<StringFilterInput>;
-  not?: InputMaybe<ResourceFiltersInput>;
-  or?: InputMaybe<Array<InputMaybe<ResourceFiltersInput>>>;
-  publishedAt?: InputMaybe<DateTimeFilterInput>;
-  seo?: InputMaybe<ComponentSharedSeoFiltersInput>;
-  slug?: InputMaybe<StringFilterInput>;
-  updatedAt?: InputMaybe<DateTimeFilterInput>;
-};
-
-export type ResourceInput = {
-  banner?: InputMaybe<ComponentSharedBannerInput>;
-  content?: InputMaybe<Array<Scalars['ResourceContentDynamicZoneInput']['input']>>;
-  name?: InputMaybe<Scalars['String']['input']>;
-  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  seo?: InputMaybe<ComponentSharedSeoInput>;
-  slug?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type ResourceRelationResponseCollection = {
-  __typename?: 'ResourceRelationResponseCollection';
-  nodes: Array<Resource>;
 };
 
 export type ReviewWorkflowsWorkflow = {
@@ -3947,11 +2744,6 @@ export type UploadFileFiltersInput = {
   updatedAt?: InputMaybe<DateTimeFilterInput>;
   url?: InputMaybe<StringFilterInput>;
   width?: InputMaybe<IntFilterInput>;
-};
-
-export type UploadFileRelationResponseCollection = {
-  __typename?: 'UploadFileRelationResponseCollection';
-  nodes: Array<UploadFile>;
 };
 
 export type UsersPermissionsCreateRolePayload = {
@@ -4170,36 +2962,4 @@ export type UsersPermissionsUserInput = {
 export type UsersPermissionsUserRelationResponseCollection = {
   __typename?: 'UsersPermissionsUserRelationResponseCollection';
   nodes: Array<UsersPermissionsUser>;
-};
-
-export type Visualizer = {
-  __typename?: 'Visualizer';
-  createdAt?: Maybe<Scalars['DateTime']['output']>;
-  desc?: Maybe<Scalars['String']['output']>;
-  documentId: Scalars['ID']['output'];
-  life?: Maybe<ComponentVisualizerLife>;
-  locale?: Maybe<Scalars['String']['output']>;
-  localizations: Array<Maybe<Visualizer>>;
-  localizations_connection?: Maybe<VisualizerRelationResponseCollection>;
-  publishedAt?: Maybe<Scalars['DateTime']['output']>;
-  seo?: Maybe<ComponentSharedSeo>;
-  subDesc?: Maybe<Scalars['String']['output']>;
-  subtitle?: Maybe<Scalars['String']['output']>;
-  title?: Maybe<Scalars['String']['output']>;
-  updatedAt?: Maybe<Scalars['DateTime']['output']>;
-};
-
-export type VisualizerInput = {
-  desc?: InputMaybe<Scalars['String']['input']>;
-  life?: InputMaybe<ComponentVisualizerLifeInput>;
-  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
-  seo?: InputMaybe<ComponentSharedSeoInput>;
-  subDesc?: InputMaybe<Scalars['String']['input']>;
-  subtitle?: InputMaybe<Scalars['String']['input']>;
-  title?: InputMaybe<Scalars['String']['input']>;
-};
-
-export type VisualizerRelationResponseCollection = {
-  __typename?: 'VisualizerRelationResponseCollection';
-  nodes: Array<Visualizer>;
 };

@@ -17,7 +17,10 @@ HTML,
 body {
   overflow-x: hidden;
   scroll-behavior: smooth;
-  font-family: Manrope, serif;
+  font-family: var(--font-space-grotesk), "PingFang SC", "Noto Sans SC",
+    "Microsoft YaHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 html {
@@ -87,3 +90,134 @@ p {
     --font-3xl: 2.5rem; // 40px
   }
 }
+
+/* ── 个人站视觉令牌（夜色海面：深蓝底 + 月光白字 + 青蓝强调 + 一点暖光） ── */
+:root {
+  --paper: #061722;
+  --paper-2: #0a2230;
+  --paper-card: rgba(8, 26, 40, 0.42);
+  --ink: #eef8fc;
+  --ink-muted: rgba(238, 248, 252, 0.82);
+  --ink-faint: rgba(238, 248, 252, 0.62);
+  --line: rgba(238, 248, 252, 0.14);
+  --line-strong: rgba(238, 248, 252, 0.28);
+  --accent: #79d8ea;
+  --accent-soft: rgba(121, 216, 234, 0.16);
+  --sun: #f2a94e;
+  --sun-soft: rgba(255, 214, 152, 0.22);
+  --sand: #f1e3c8;
+  /* 玻璃面：卡片、名片、表单统一用这一组 */
+  --surface: rgba(8, 26, 40, 0.44);
+  --surface-2: rgba(8, 26, 40, 0.34);
+  --surface-strong: rgba(8, 26, 40, 0.62);
+  --shadow-soft: 0 1px 2px rgba(2, 10, 18, 0.3),
+    0 22px 56px rgba(2, 10, 18, 0.42);
+  --radius-lg: 20px;
+  --radius-md: 14px;
+  --section-y: 92px;
+
+  /* 兼容旧模块的命名 */
+  --bg-deep: var(--paper);
+  --bg-deep-2: var(--paper-2);
+  --bg-card: rgba(8, 26, 40, 0.5);
+
+  @include md {
+    --section-y: 124px;
+  }
+
+  @include xl {
+    --section-y: 148px;
+  }
+}
+
+::selection {
+  background: rgba(121, 216, 234, 0.24);
+  color: var(--ink);
+}
+
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(
+      120% 58% at 84% -14%,
+      rgba(255, 198, 128, 0.16) 0%,
+      rgba(255, 198, 128, 0) 62%
+    ),
+    linear-gradient(180deg, #071d29 0%, rgba(6, 23, 34, 0) 46%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--ink);
+}
+
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* 深色区块里统一的行内链接手感 */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+/* ── 文字入场：首屏文案逐行上浮（全站通用，配合内联 animationDelay 使用） ── */
+@keyframes riseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.rise {
+  animation: riseIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* 较小的位移版，用于次级文案 */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.riseSoft {
+  animation: fadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rise,
+  .riseSoft {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
+}
+

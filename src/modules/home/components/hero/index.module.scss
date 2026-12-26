@@ -1,0 +1,379 @@
+.hero {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  min-height: auto;
+  padding: 132px 18px 64px;
+
+  @include md {
+    align-items: center;
+    min-height: min(100svh, 880px);
+    padding: 128px 40px 104px;
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  gap: 56px;
+  align-items: center;
+
+  @include lg {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    gap: 72px;
+  }
+}
+
+/* ── 左侧文案 ── */
+.copy {
+  max-width: 620px;
+  /* 一层极淡的夜色光晕，让字从云与水面上浮出来 */
+  text-shadow: 0 1px 24px rgba(3, 12, 20, 0.62), 0 0 3px rgba(3, 12, 20, 0.4);
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.title {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 22px;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.06s both;
+}
+
+.greeting {
+  font-size: clamp(0.95rem, 2vw, 1.05rem);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.name {
+  font-size: clamp(3rem, 9.2vw, 5.6rem);
+  font-weight: 300;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  color: var(--ink);
+}
+
+.role {
+  margin-top: 24px;
+  font-size: 13px;
+  line-height: 1.9;
+  letter-spacing: 0.03em;
+  color: var(--ink-muted);
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+}
+
+.sep {
+  color: var(--line-strong);
+}
+
+.desc {
+  max-width: 42em;
+  margin-top: 22px;
+  font-size: 14px;
+  line-height: 2;
+  color: var(--ink-muted);
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.18s both;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 36px;
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.24s both;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  background: var(--ink);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+
+  svg {
+    transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+
+    svg {
+      transform: translate(2px, -2px);
+    }
+  }
+}
+
+.ghost {
+  display: inline-flex;
+  align-items: center;
+  height: 44px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  background: rgba(238, 248, 252, 0.08);
+  transition: border-color 0.35s ease, background 0.35s ease,
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--ink);
+    background: rgba(238, 248, 252, 0.16);
+  }
+}
+
+.stats {
+  display: flex;
+  gap: 34px;
+  margin-top: 46px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line);
+  animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
+
+  @include sm {
+    gap: 52px;
+  }
+
+  li {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+
+  b {
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+
+  span {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+}
+
+/* ── 右侧名片 ── */
+.stage {
+  position: relative;
+  display: none;
+
+  @include lg {
+    display: block;
+    perspective: 1200px;
+  }
+}
+
+.card {
+  position: relative;
+  max-width: 380px;
+  margin-left: auto;
+  padding: 26px 26px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface);
+  backdrop-filter: blur(14px) saturate(120%);
+  box-shadow: var(--shadow-soft);
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transform-style: preserve-3d;
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(255, 255, 255, 0.12),
+      transparent 60%
+    );
+    opacity: 0.7;
+    pointer-events: none;
+  }
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.mono {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  font-size: 13px;
+  color: var(--ink);
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+
+  i {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+}
+
+.cardName {
+  margin-top: 26px;
+  font-size: 22px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.cardNameEn {
+  margin-top: 2px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.cardRole {
+  margin-top: 16px;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--ink-muted);
+}
+
+.cardTags {
+  display: flex;
+  gap: 6px;
+  margin-top: 20px;
+
+  li {
+    padding: 4px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 10px;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+}
+
+.cardFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 26px;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  color: var(--ink-faint);
+}
+
+/* ── 滚动提示 ── */
+.scroll {
+  position: absolute;
+  left: 50%;
+  bottom: 26px;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  transform: translateX(-50%);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+
+  @include md {
+    display: flex;
+  }
+}
+
+.line {
+  width: 1px;
+  height: 42px;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--ink-faint) 45%,
+    transparent
+  );
+  animation: drop 2.6s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes drop {
+  0%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(-6px);
+  }
+  50% {
+    opacity: 0.9;
+    transform: translateY(4px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .title,
+  .role,
+  .desc,
+  .actions,
+  .stats,
+  .card,
+  .line {
+    animation: none;
+  }
+}
+

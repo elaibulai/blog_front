@@ -1,0 +1,165 @@
+.section {
+  position: relative;
+  padding: var(--section-y) 18px;
+
+  @include md {
+    padding: var(--section-y) 40px;
+  }
+}
+
+.inner {
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 44px;
+
+  @include lg {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+    gap: 72px;
+    align-items: start;
+  }
+}
+
+/* ── 左侧自述 ── */
+.leadWrap {
+  max-width: 620px;
+}
+
+.lead {
+  font-size: clamp(1.05rem, 2.4vw, 1.35rem);
+  font-weight: 400;
+  line-height: 1.9;
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  margin-top: 44px;
+  border-top: 1px solid var(--line);
+
+  @include sm {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  > div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--line);
+
+    @include sm {
+      border-bottom: 0;
+      padding: 18px 16px 0 0;
+    }
+  }
+
+  dt {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+
+  dd {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    color: var(--ink);
+  }
+}
+
+/* ── 右侧面板 ── */
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.panel,
+.skills {
+  padding: 26px 24px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  background: var(--surface-2);
+  backdrop-filter: blur(10px);
+}
+
+.panelTitle {
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.todo {
+  display: flex;
+  flex-direction: column;
+  margin-top: 18px;
+
+  li {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    padding: 12px 0;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--ink);
+
+    &:first-child {
+      border-top: 0;
+    }
+
+    span {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+    }
+  }
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+
+  li {
+    padding: 5px 11px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    color: var(--ink-muted);
+    transition: border-color 0.3s ease, color 0.3s ease;
+
+    &:hover {
+      border-color: var(--line-strong);
+      color: var(--ink);
+    }
+  }
+}
+
+.moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 22px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  transition: color 0.3s ease, gap 0.3s ease;
+
+  &:hover {
+    color: var(--ink);
+    gap: 11px;
+  }
+}

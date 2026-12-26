@@ -1,0 +1,40 @@
+query ProductCenter($locale: I18NLocaleCode) {
+  productCenter(locale: $locale) {
+    detail
+    eyebrow
+    featuredLabel
+    lead {
+      text
+    }
+    listLabel
+    outro {
+      title
+      secondary
+      primary
+      desc
+    }
+    title
+    smallTitle
+    smallDesc
+    stats {
+      value
+      label
+    }
+    small {
+      title
+      note
+      info
+      href
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

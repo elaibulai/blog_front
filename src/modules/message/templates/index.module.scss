@@ -1,0 +1,142 @@
+.page {
+  position: relative;
+  padding: 148px 18px 96px;
+  color: var(--ink);
+  text-shadow: 0 1px 22px rgba(3, 12, 20, 0.6), 0 0 3px rgba(3, 12, 20, 0.34);
+
+  @include md {
+    padding: 176px 32px 120px;
+  }
+}
+
+.inner {
+  display: grid;
+  gap: 44px;
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+
+  @include lg {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: start;
+    gap: 76px;
+  }
+}
+
+/* ── 左：说明与联系方式 ── */
+.intro {
+  max-width: 480px;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 10px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.title {
+  margin-top: 22px;
+  font-size: clamp(2rem, 5.2vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.18;
+  letter-spacing: -0.03em;
+}
+
+.desc {
+  max-width: 34em;
+  margin-top: 20px;
+  font-size: 14px;
+  line-height: 2.05;
+  color: var(--ink-muted);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  margin-top: 40px;
+  border-top: 1px solid var(--line);
+}
+
+.row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 1px solid var(--line);
+
+  dt {
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    white-space: nowrap;
+  }
+
+  dd {
+    font-size: 13px;
+    color: var(--ink);
+    text-align: right;
+  }
+
+  a {
+    border-bottom: 1px solid var(--line-strong);
+    padding-bottom: 2px;
+    transition: border-color 0.25s ease, color 0.25s ease;
+
+    &:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+  }
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 28px;
+
+  a {
+    display: inline-block;
+    padding: 8px 15px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    color: var(--ink-muted);
+    transition: color 0.25s ease, border-color 0.25s ease;
+
+    &:hover {
+      color: var(--ink);
+      border-color: var(--line-strong);
+    }
+  }
+}
+
+/* ── 右：表单卡片 ── */
+.panel {
+  position: relative;
+  padding: 30px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  backdrop-filter: blur(22px) saturate(0.88);
+  box-shadow: var(--shadow-soft);
+
+  @include md {
+    padding: 40px 38px;
+  }
+}
+
+

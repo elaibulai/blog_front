@@ -1,0 +1,18 @@
+query ProductList($locale: I18NLocaleCode, $filters: ProductFiltersInput, $pagination: PaginationArg) {
+  products(locale: $locale, filters: $filters, pagination: $pagination) {
+    cover {
+      alternativeText
+      name
+      url
+      width
+    }
+    slug
+    stack {
+      text
+    }
+    kicker
+    summary
+    publishedAt
+    title
+  }
+}

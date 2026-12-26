@@ -1,42 +1,65 @@
 query Home($locale: I18NLocaleCode) {
   home(locale: $locale) {
-    about {
-      title
-      desc
-            video {
-        alternativeText
+    hero {
+      card {
+        location
+        monogram
         name
-        url
-        width
+        nameEn
+        period
+        role
+        tags {
+          text
+        }
       }
-      back {
-        alternativeText
-        name
-        url
-        width
+      desc
+      eyebrow
+      greeting
+      name
+      primary
+      role
+      scroll
+      secondary
+      stats {
+        value
+        label
       }
     }
-    banner {
-      list {
-        desc
+    intro {
+      currently {
+        text
+      }
+      currentlyTitle
+      desc
+      facts {
+        value
+        label
+      }
+      index
+      label
+      lead
+      more
+      skills {
+        text
+      }
+      skillsTitle
+      title
+    }
+    life {
+      all
+      desc
+      entries {
         title
-        cover {
-          alternativeText
-          name
-          url
-          width
-        }
-        video {
-          alternativeText
-          name
-          url
-          width
-        }
+        icon
+        href
+        desc
       }
-    }
-    products {
+      index
+      label
       title
-      desc
+    }
+    marquee {
+      text
     }
     seo {
       title
@@ -48,37 +71,12 @@ query Home($locale: I18NLocaleCode) {
         width
       }
     }
-    deck {
+    work {
       title
-      tip
-      info
+      label
+      index
       desc
-      bottomInfo
-      bottomDesc
-      list {
-        title
-        desc
-      }
-      imgs {
-        alternativeText
-        name
-        url
-        width
-      }
-    }
-    case {
-      title
-      desc
-      cases {
-        afImg {
-          alternativeText
-          name
-          url
-          width
-        }
-        title
-        slug
-      }
+      all
     }
   }
 }

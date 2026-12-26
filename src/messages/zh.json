@@ -1,0 +1,22 @@
+{
+  "nav": {
+    "home": "首页",
+    "about": "关于",
+    "blog": "博客",
+    "projects": "作品",
+    "life": "生活",
+    "contact": "联系",
+    "products": "作品",
+    "visualizer": "生活",
+    "case": "作品",
+    "service": "服务",
+    "resume": "简历"
+  },
+  "common": {
+    "discover": "了解更多",
+    "readMore": "阅读全文",
+    "all": "全部",
+    "backToTop": "回到顶部",
+    "loading": "加载中"
+  }
+}

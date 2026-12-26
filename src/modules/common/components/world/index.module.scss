@@ -1,0 +1,1248 @@
+.world {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: var(--paper);
+  --shift: 0px;
+  --walker: 1;
+}
+
+/* 海面反光：左侧冷白呼吸 + 右上角一层阳光的暖晕 */
+.world::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+      56% 40% at 18% 12%,
+      rgba(196, 232, 255, 0.16),
+      rgba(196, 232, 255, 0) 70%
+    ),
+    radial-gradient(
+      52% 40% at 82% 4%,
+      rgba(255, 210, 152, 0.24),
+      rgba(255, 210, 152, 0) 72%
+    );
+  z-index: 0;
+  animation: none;
+  opacity: 0.3;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 0.7;
+  }
+}
+
+@keyframes seaLight {
+  from {
+    opacity: 0.5;
+  }
+  to {
+    opacity: 0.92;
+  }
+}
+
+.strip {
+  display: flex;
+  width: 500vw;
+  height: 100%;
+  transform: translate3d(calc(var(--index) * -100vw), 0, 0);
+  transition: transform 1150ms cubic-bezier(0.62, 0.02, 0.28, 1);
+  will-change: transform;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+  }
+}
+
+.scene {
+  position: relative;
+  flex: 0 0 100vw;
+  width: 100vw;
+  height: 100%;
+  overflow: hidden;
+}
+
+.photo {
+  position: absolute;
+  inset: -3% 0;
+  width: 100%;
+  height: 106%;
+  object-fit: cover;
+  transform: translate3d(0, calc(var(--shift) * -0.5), 0);
+  transition: transform 0.3s linear;
+  user-select: none;
+}
+
+/* 静态背景：不随滚动位移，画面固定 */
+.still {
+  transform: none;
+  transition: none;
+
+  @media (prefers-reduced-motion: reduce) {
+    transform: none;
+  }
+}
+
+/* 静态图也慢速横移：左右留 3% 余量，只平移不缩放，画面像镜头在缓慢移动 */
+.drift {
+  left: -3%;
+  width: 106%;
+  animation: photoDrift 42s ease-in-out infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    left: 0;
+    width: 100%;
+  }
+}
+
+@keyframes photoDrift {
+  from {
+    transform: translate3d(-1.5%, 0, 0);
+  }
+  to {
+    transform: translate3d(1.5%, 0, 0);
+  }
+}
+
+/* 前景装饰：右下角浮着的一片荷叶 */
+.accent {
+  position: absolute;
+  right: -2%;
+  bottom: -3%;
+  width: 38%;
+  height: auto;
+  z-index: 1;
+  filter: drop-shadow(0 16px 30px rgba(3, 22, 38, 0.45));
+  pointer-events: none;
+  animation: accentFloat 23s ease-in-out infinite alternate;
+
+  @media (max-width: 700px) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+  }
+}
+
+@keyframes accentFloat {
+  from {
+    transform: translate3d(0, 3px, 0) rotate(-0.7deg);
+  }
+  to {
+    transform: translate3d(-8px, -9px, 0) rotate(0.7deg);
+  }
+}
+
+/* 阅读侧压暗：整幅背景压暗一档，文字所在的一侧再压深一层，右侧保留画面 */
+.wash {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-color: rgba(4, 14, 24, var(--dim, 0.34));
+  background-image: linear-gradient(
+      100deg,
+      rgba(4, 14, 24, 0.55) 0%,
+      rgba(4, 14, 24, 0.4) 26%,
+      rgba(4, 14, 24, 0.2) 44%,
+      rgba(4, 14, 24, 0.05) 58%,
+      rgba(4, 14, 24, 0) 70%
+    ),
+    linear-gradient(
+      180deg,
+      rgba(4, 14, 24, 0.4) 0%,
+      rgba(4, 14, 24, 0) 18%
+    );
+}
+
+/* 底部雾化，让人物与页面下缘自然过渡 */
+.mist {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 30%;
+  z-index: 1;
+  background: linear-gradient(
+    180deg,
+    rgba(4, 12, 20, 0) 0%,
+    rgba(4, 12, 20, 0.24) 52%,
+    rgba(4, 12, 20, 0.58) 100%
+  );
+  pointer-events: none;
+}
+
+/* 滚动后把画面压成夜色，让正文回到安静的深底上 */
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 16, 26, 0.74) 0%,
+    rgba(4, 12, 20, 0.95) 100%
+  );
+  opacity: var(--scrim, 0);
+  pointer-events: none;
+}
+
+/* ── 左下角地名 ── */
+.caption {
+  position: absolute;
+  left: 24px;
+  bottom: 24px;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+
+  i {
+    width: 24px;
+    height: 1px;
+    background: var(--line-strong);
+  }
+
+  @include md {
+    display: flex;
+    left: 40px;
+    bottom: 30px;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .photo {
+    transform: none;
+  }
+
+  .glint,
+  .meteor,
+  .sunGlow,
+  .shoreGlint,
+  .motes i,
+  .tideHaze,
+  .tideSheen,
+  .tideSheenSoft,
+  .tideSky i,
+  .tideMotes i,
+  .deepRays i,
+  .deepGlow,
+  .deepMotes i,
+  .pondGlint,
+  .pondGlintSoft,
+  .pondMotes i,
+  .coastSun,
+  .coastMotes i {
+    animation: none !important;
+  }
+
+  .meteor,
+  .motes i,
+  .tideMotes i,
+  .deepMotes i,
+  .pondMotes i,
+  .coastMotes i {
+    opacity: 0;
+  }
+}
+
+.night {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* 水面上一层极淡的碎光，缓慢横向流动，像被夜风推着 */
+.glint {
+  position: absolute;
+  left: -20%;
+  right: -20%;
+  bottom: 0;
+  height: 26%;
+  background-image: linear-gradient(
+    100deg,
+    rgba(120, 178, 255, 0) 0%,
+    rgba(150, 200, 255, 0.16) 14%,
+    rgba(120, 178, 255, 0) 26%,
+    rgba(255, 214, 160, 0.14) 42%,
+    rgba(255, 226, 186, 0) 50%,
+    rgba(132, 186, 255, 0.13) 66%,
+    rgba(120, 178, 255, 0) 78%,
+    rgba(255, 214, 160, 0.1) 90%,
+    rgba(255, 226, 186, 0) 100%
+  );
+  background-size: 220% 100%;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.55) 26%,
+    #000 62%,
+    #000 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: glintDrift 34s linear infinite;
+}
+
+@keyframes glintDrift {
+  from {
+    background-position: 0% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
+/* 流星：细长一条，划过就消失，长时间等待 */
+.meteor {
+  position: absolute;
+  top: 9%;
+  left: 46%;
+  width: 132px;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(226, 240, 255, 0.75) 62%,
+    #fff 100%
+  );
+  opacity: 0;
+  transform: rotate(-21deg);
+  transform-origin: 100% 50%;
+  filter: drop-shadow(0 0 3px rgba(200, 226, 255, 0.75));
+  animation: meteorSweep 21s cubic-bezier(0.42, 0, 0.7, 1) infinite;
+}
+
+.meteorFar {
+  top: 5%;
+  left: 74%;
+  width: 96px;
+  animation-duration: 27s;
+  animation-delay: 9s;
+}
+
+.meteorLow {
+  top: 26%;
+  left: 62%;
+  width: 74px;
+  animation-duration: 33s;
+  animation-delay: 17s;
+}
+
+@keyframes meteorSweep {
+  0%,
+  86% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) rotate(-21deg) scaleX(0.5);
+  }
+  87% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-300px, 120px, 0) rotate(-21deg) scaleX(1.25);
+  }
+}
+
+/* ── 黄昏氛围：落日暖光呼吸 + 岸线碎金 + 浮起的光点 ── */
+.dusk {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sunGlow {
+  position: absolute;
+  left: 48%;
+  top: 62%;
+  width: 68vw;
+  height: 38vh;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(
+    closest-side,
+    rgba(255, 216, 156, 0.4),
+    rgba(255, 200, 140, 0) 72%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.3;
+  animation: sunPulse 21s ease-in-out infinite alternate;
+}
+
+@keyframes sunPulse {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 0.42;
+  }
+}
+
+.shoreGlint {
+  position: absolute;
+  left: -25%;
+  right: -25%;
+  bottom: 0;
+  height: 30%;
+  background-image: linear-gradient(
+    96deg,
+    rgba(255, 240, 205, 0) 0%,
+    rgba(255, 246, 218, 0.32) 11%,
+    rgba(255, 232, 190, 0) 21%,
+    rgba(255, 250, 236, 0.36) 37%,
+    rgba(255, 238, 202, 0) 49%,
+    rgba(255, 244, 216, 0.28) 66%,
+    rgba(255, 232, 190, 0) 78%,
+    rgba(255, 250, 236, 0.24) 90%,
+    rgba(255, 236, 200, 0) 100%
+  );
+  background-size: 240% 100%;
+  background-repeat: no-repeat;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.4) 34%,
+    #000 100%
+  );
+  mix-blend-mode: soft-light;
+  opacity: 0.75;
+  animation: glintDrift 44s linear infinite;
+}
+
+.motes {
+  position: absolute;
+  inset: 0;
+
+  i {
+    position: absolute;
+    bottom: 16%;
+    left: 16%;
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 250, 235, 0.98),
+      rgba(255, 240, 210, 0) 70%
+    );
+    box-shadow: 0 0 6px rgba(255, 240, 205, 0.5);
+    opacity: 0;
+    animation: moteRise 24s linear infinite;
+  }
+
+  i:nth-child(1) {
+    left: 13%;
+    bottom: 20%;
+    animation-duration: 26s;
+    animation-delay: 0s;
+  }
+
+  i:nth-child(2) {
+    left: 29%;
+    bottom: 12%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 31s;
+    animation-delay: 5s;
+  }
+
+  i:nth-child(3) {
+    left: 44%;
+    bottom: 24%;
+    animation-duration: 22s;
+    animation-delay: 11s;
+  }
+
+  i:nth-child(4) {
+    left: 61%;
+    bottom: 14%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 34s;
+    animation-delay: 3s;
+  }
+
+  i:nth-child(5) {
+    left: 76%;
+    bottom: 22%;
+    animation-duration: 28s;
+    animation-delay: 15s;
+  }
+
+  i:nth-child(6) {
+    left: 88%;
+    bottom: 10%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 30s;
+    animation-delay: 8s;
+  }
+}
+
+@keyframes moteRise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  16% {
+    opacity: 0.8;
+  }
+  70% {
+    opacity: 0.45;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(16px, -150px, 0) scale(1.15);
+  }
+}
+
+/* ── 潮汐氛围：海面碎光横向流过 + 地平线薄雾 + 缓慢上浮的冷白光点 ── */
+.tide {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 水面碎光：近水平的亮带缓慢向岸边推进 */
+.tideSheen {
+  position: absolute;
+  left: -30%;
+  right: -30%;
+  bottom: 0;
+  height: 46%;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(226, 242, 255, 0) 0px,
+    rgba(226, 242, 255, 0.2) 44px,
+    rgba(226, 242, 255, 0) 92px
+  );
+  background-repeat: repeat;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.5) 28%,
+    #000 92%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  animation: tideSheen 26s linear infinite;
+}
+
+@keyframes tideSheen {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 92px;
+  }
+}
+
+/* 第二层：更慢、更斜、更长，两层错开才不像同一层在平移 */
+.tideSheenSoft {
+  position: absolute;
+  left: -34%;
+  right: -34%;
+  bottom: 0;
+  height: 58%;
+  background-image: repeating-linear-gradient(
+    180deg,
+    rgba(238, 248, 255, 0) 0px,
+    rgba(238, 248, 255, 0.16) 78px,
+    rgba(238, 248, 255, 0) 168px
+  );
+  background-repeat: repeat;
+  mask-image: linear-gradient(
+    180deg,
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0.36) 34%,
+    #000 88%
+  );
+  mix-blend-mode: screen;
+  opacity: 0.55;
+  animation: tideSheenSoft 44s linear infinite;
+}
+
+@keyframes tideSheenSoft {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: 0 168px;
+  }
+}
+
+/* 云层薄雾：三层不同速度的柔光横移，让上半张图"活"起来 */
+.tideSky {
+  position: absolute;
+  inset: 0;
+
+  i {
+    position: absolute;
+    display: block;
+    border-radius: 50%;
+    background: radial-gradient(
+      closest-side,
+      rgba(234, 244, 255, 0.62),
+      rgba(226, 238, 252, 0) 78%
+    );
+    filter: blur(34px);
+    mix-blend-mode: screen;
+    will-change: transform;
+  }
+
+  i:nth-child(1) {
+    left: -12%;
+    top: 6%;
+    width: 74%;
+    height: 26%;
+    opacity: 0.18;
+    animation: skyDriftA 62s ease-in-out infinite alternate;
+  }
+
+  i:nth-child(2) {
+    left: 26%;
+    top: 20%;
+    width: 58%;
+    height: 20%;
+    opacity: 0.14;
+    animation: skyDriftB 84s ease-in-out infinite alternate;
+  }
+
+  i:nth-child(3) {
+    left: 4%;
+    top: 36%;
+    width: 68%;
+    height: 16%;
+    opacity: 0.11;
+    animation: skyDriftA 106s ease-in-out infinite alternate-reverse;
+  }
+}
+
+@keyframes skyDriftA {
+  from {
+    transform: translate3d(-4%, 0, 0);
+  }
+  to {
+    transform: translate3d(6%, 0, 0);
+  }
+}
+
+@keyframes skyDriftB {
+  from {
+    transform: translate3d(5%, 0, 0);
+  }
+  to {
+    transform: translate3d(-5%, 0, 0);
+  }
+}
+
+/* 地平线薄雾：极慢地左右各漂一点 */
+.tideHaze {
+  position: absolute;
+  left: -18%;
+  right: -18%;
+  top: 46%;
+  height: 18%;
+  background-image: linear-gradient(
+    90deg,
+    rgba(228, 240, 255, 0) 0%,
+    rgba(228, 240, 255, 0.3) 18%,
+    rgba(228, 240, 255, 0) 42%,
+    rgba(228, 240, 255, 0.24) 66%,
+    rgba(228, 240, 255, 0) 92%
+  );
+  filter: blur(22px);
+  mix-blend-mode: screen;
+  opacity: 0.26;
+  animation: tideHaze 68s ease-in-out infinite alternate;
+}
+
+@keyframes tideHaze {
+  from {
+    transform: translate3d(-5%, 0, 0);
+  }
+  to {
+    transform: translate3d(5%, 0, 0);
+  }
+}
+
+/* 冷白光点：比黄昏场景更慢、更淡 */
+.tideMotes {
+  position: absolute;
+  inset: 0;
+
+  i {
+    position: absolute;
+    bottom: 14%;
+    left: 20%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(238, 248, 255, 0.95),
+      rgba(214, 236, 255, 0) 72%
+    );
+    box-shadow: 0 0 5px rgba(212, 236, 255, 0.45);
+    opacity: 0;
+    animation: tideMote 34s linear infinite;
+  }
+
+  i:nth-child(1) {
+    left: 11%;
+    bottom: 18%;
+    animation-duration: 38s;
+    animation-delay: 0s;
+  }
+
+  i:nth-child(2) {
+    left: 26%;
+    bottom: 10%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 44s;
+    animation-delay: 7s;
+  }
+
+  i:nth-child(3) {
+    left: 41%;
+    bottom: 22%;
+    animation-duration: 33s;
+    animation-delay: 14s;
+  }
+
+  i:nth-child(4) {
+    left: 56%;
+    bottom: 13%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 47s;
+    animation-delay: 4s;
+  }
+
+  i:nth-child(5) {
+    left: 68%;
+    bottom: 20%;
+    animation-duration: 36s;
+    animation-delay: 21s;
+  }
+
+  i:nth-child(6) {
+    left: 81%;
+    bottom: 12%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 41s;
+    animation-delay: 11s;
+  }
+
+  i:nth-child(7) {
+    left: 92%;
+    bottom: 24%;
+    animation-duration: 52s;
+    animation-delay: 27s;
+  }
+}
+
+@keyframes tideMote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.7);
+  }
+  18% {
+    opacity: 0.55;
+  }
+  72% {
+    opacity: 0.28;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-14px, -190px, 0) scale(1.1);
+  }
+}
+
+/* 深海：水面漏下来的光柱缓慢横移、顶部天光轻轻呼吸、细小气泡向上飘 */
+.deep {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.deepRays {
+  position: absolute;
+  inset: -12% -24% 0;
+
+  i {
+    position: absolute;
+    top: -10%;
+    height: 118%;
+    background: linear-gradient(
+      180deg,
+      rgba(216, 247, 255, 0.3) 0%,
+      rgba(178, 232, 255, 0.14) 40%,
+      rgba(160, 220, 250, 0) 84%
+    );
+    filter: blur(28px);
+    opacity: 0.6;
+    transform: skewX(-7deg);
+    animation: deepRay 34s ease-in-out infinite alternate;
+  }
+
+  i:nth-child(1) {
+    left: 6%;
+    width: 19%;
+  }
+
+  i:nth-child(2) {
+    left: 42%;
+    width: 13%;
+    animation-delay: -11s;
+    animation-duration: 41s;
+  }
+
+  i:nth-child(3) {
+    left: 71%;
+    width: 21%;
+    animation-delay: -23s;
+    animation-duration: 37s;
+  }
+}
+
+@keyframes deepRay {
+  from {
+    transform: translate3d(-2.6%, 0, 0) skewX(-8deg);
+    opacity: 0.45;
+  }
+  to {
+    transform: translate3d(2.6%, 0, 0) skewX(-5deg);
+    opacity: 0.85;
+  }
+}
+
+.deepGlow {
+  position: absolute;
+  top: -18%;
+  left: 50%;
+  width: 74%;
+  height: 52%;
+  margin-left: -37%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(206, 244, 255, 0.24) 0%,
+    rgba(150, 218, 250, 0.1) 46%,
+    rgba(120, 200, 240, 0) 78%
+  );
+  filter: blur(34px);
+  animation: deepGlow 29s ease-in-out infinite alternate;
+}
+
+@keyframes deepGlow {
+  from {
+    transform: translate3d(-2%, 0, 0) scale(0.98);
+    opacity: 0.62;
+  }
+  to {
+    transform: translate3d(2%, 0, 0) scale(1.04);
+    opacity: 0.95;
+  }
+}
+
+.deepMotes {
+  position: absolute;
+  inset: 0;
+
+  i {
+    position: absolute;
+    bottom: 8%;
+    left: 20%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(232, 250, 255, 0.9),
+      rgba(190, 232, 255, 0) 74%
+    );
+    box-shadow: 0 0 6px rgba(198, 236, 255, 0.4);
+    opacity: 0;
+    animation: deepMote 38s linear infinite;
+  }
+
+  i:nth-child(1) {
+    left: 9%;
+    bottom: 12%;
+    animation-duration: 46s;
+  }
+
+  i:nth-child(2) {
+    left: 21%;
+    bottom: 6%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 39s;
+    animation-delay: 6s;
+  }
+
+  i:nth-child(3) {
+    left: 33%;
+    bottom: 16%;
+    animation-duration: 52s;
+    animation-delay: 15s;
+  }
+
+  i:nth-child(4) {
+    left: 45%;
+    bottom: 9%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 42s;
+    animation-delay: 2s;
+  }
+
+  i:nth-child(5) {
+    left: 57%;
+    bottom: 18%;
+    animation-duration: 48s;
+    animation-delay: 22s;
+  }
+
+  i:nth-child(6) {
+    left: 69%;
+    bottom: 7%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 36s;
+    animation-delay: 11s;
+  }
+
+  i:nth-child(7) {
+    left: 78%;
+    bottom: 15%;
+    animation-duration: 55s;
+    animation-delay: 31s;
+  }
+
+  i:nth-child(8) {
+    left: 88%;
+    bottom: 10%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 44s;
+    animation-delay: 18s;
+  }
+
+  i:nth-child(9) {
+    left: 95%;
+    bottom: 21%;
+    animation-duration: 49s;
+    animation-delay: 26s;
+  }
+}
+
+@keyframes deepMote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(0.6);
+  }
+  14% {
+    opacity: 0.5;
+  }
+  70% {
+    opacity: 0.26;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(10px, -240px, 0) scale(1.15);
+  }
+}
+
+/* 荷塘：水面上缓慢游走的两片柔光 + 偶尔亮起来的小水花 */
+.pond {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.pondGlint,
+.pondGlintSoft {
+  position: absolute;
+  inset: -6%;
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.pondGlint {
+  background: radial-gradient(
+      36% 24% at 32% 40%,
+      rgba(255, 255, 255, 0.2) 0%,
+      rgba(232, 250, 255, 0.08) 46%,
+      rgba(232, 250, 255, 0) 74%
+    ),
+    radial-gradient(
+      30% 20% at 70% 64%,
+      rgba(214, 245, 255, 0.16) 0%,
+      rgba(214, 245, 255, 0) 72%
+    );
+  filter: blur(20px);
+  animation: pondGlint 27s ease-in-out infinite alternate;
+}
+
+.pondGlintSoft {
+  background: radial-gradient(
+    42% 20% at 54% 26%,
+    rgba(255, 255, 255, 0.12) 0%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  filter: blur(26px);
+  animation: pondGlintSoft 44s ease-in-out infinite alternate;
+}
+
+@keyframes pondGlint {
+  from {
+    transform: translate3d(-2.2%, 1.2%, 0) scale(0.99);
+    opacity: 0.55;
+  }
+  to {
+    transform: translate3d(2.2%, -1.2%, 0) scale(1.02);
+    opacity: 0.9;
+  }
+}
+
+@keyframes pondGlintSoft {
+  from {
+    transform: translate3d(2%, -0.8%, 0);
+    opacity: 0.5;
+  }
+  to {
+    transform: translate3d(-2%, 0.8%, 0);
+    opacity: 0.85;
+  }
+}
+
+.pondMotes {
+  position: absolute;
+  inset: 0;
+
+  i {
+    position: absolute;
+    width: 4px;
+    height: 1.5px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.9);
+    filter: blur(0.5px);
+    opacity: 0;
+    animation: pondSpark 13s ease-in-out infinite;
+  }
+
+  i:nth-child(1) {
+    left: 26%;
+    top: 34%;
+    animation-delay: 0s;
+  }
+
+  i:nth-child(2) {
+    left: 62%;
+    top: 27%;
+    animation-duration: 17s;
+    animation-delay: 3.4s;
+  }
+
+  i:nth-child(3) {
+    left: 44%;
+    top: 62%;
+    animation-duration: 15s;
+    animation-delay: 6.8s;
+  }
+
+  i:nth-child(4) {
+    left: 78%;
+    top: 48%;
+    animation-duration: 19s;
+    animation-delay: 9.2s;
+  }
+
+  i:nth-child(5) {
+    left: 14%;
+    top: 70%;
+    animation-duration: 16s;
+    animation-delay: 11.6s;
+  }
+
+  i:nth-child(6) {
+    left: 55%;
+    top: 78%;
+    animation-duration: 21s;
+    animation-delay: 14.4s;
+  }
+}
+
+@keyframes pondSpark {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 2px, 0) scaleX(0.6);
+  }
+  22% {
+    opacity: 0.85;
+    transform: translate3d(3px, 0, 0) scaleX(1.1);
+  }
+  46% {
+    opacity: 0.2;
+    transform: translate3d(6px, -1px, 0) scaleX(0.9);
+  }
+  70% {
+    opacity: 0.6;
+    transform: translate3d(9px, -2px, 0) scaleX(1);
+  }
+}
+
+/* 晴天海岸：右上角薄薄一层日光 + 被风慢慢吹过的花粉 */
+.coast {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.coastSun {
+  position: absolute;
+  top: -22%;
+  right: -12%;
+  width: 62%;
+  height: 58%;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(255, 236, 196, 0.22) 0%,
+    rgba(255, 226, 176, 0.08) 48%,
+    rgba(255, 220, 168, 0) 76%
+  );
+  filter: blur(38px);
+  animation: coastSun 33s ease-in-out infinite alternate;
+}
+
+@keyframes coastSun {
+  from {
+    transform: translate3d(1.5%, -1%, 0) scale(0.99);
+    opacity: 0.6;
+  }
+  to {
+    transform: translate3d(-1.5%, 1%, 0) scale(1.03);
+    opacity: 0.92;
+  }
+}
+
+.coastMotes {
+  position: absolute;
+  inset: 0;
+
+  i {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: radial-gradient(
+      circle,
+      rgba(255, 250, 226, 0.95),
+      rgba(255, 244, 205, 0) 72%
+    );
+    opacity: 0;
+    animation: coastMote 26s linear infinite;
+  }
+
+  i:nth-child(1) {
+    left: 8%;
+    top: 26%;
+    animation-duration: 31s;
+  }
+
+  i:nth-child(2) {
+    left: 19%;
+    top: 52%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 27s;
+    animation-delay: 3s;
+  }
+
+  i:nth-child(3) {
+    left: 31%;
+    top: 38%;
+    animation-duration: 35s;
+    animation-delay: 7s;
+  }
+
+  i:nth-child(4) {
+    left: 43%;
+    top: 62%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 29s;
+    animation-delay: 11s;
+  }
+
+  i:nth-child(5) {
+    left: 57%;
+    top: 30%;
+    animation-duration: 33s;
+    animation-delay: 2s;
+  }
+
+  i:nth-child(6) {
+    left: 68%;
+    top: 48%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 25s;
+    animation-delay: 14s;
+  }
+
+  i:nth-child(7) {
+    left: 79%;
+    top: 22%;
+    animation-duration: 37s;
+    animation-delay: 18s;
+  }
+
+  i:nth-child(8) {
+    left: 90%;
+    top: 56%;
+    width: 2px;
+    height: 2px;
+    animation-duration: 30s;
+    animation-delay: 8s;
+  }
+}
+
+@keyframes coastMote {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  16% {
+    opacity: 0.5;
+  }
+  62% {
+    opacity: 0.3;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-210px, -34px, 0);
+  }
+}

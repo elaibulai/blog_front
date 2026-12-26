@@ -1,27 +1,62 @@
 query About($locale: I18NLocaleCode) {
   about(locale: $locale) {
-    banner {
-      background {
-        alternativeText
-        name
-        url
-        width
-      }
+    actions {
+      secondary
+      primary
     }
-    content {
+    character {
       title
+      label
+      index
       desc
-      list{
+      items {
         title
         desc
-              img {
-        alternativeText
-        name
-        url
-        width
       }
+    }
+    eyebrow
+    title
+    study {
+      title
+      label
+      items {
+        year
+        title
+        desc
       }
-
+      index
+      desc
+    }
+    stack {
+      title
+      label
+      index
+      groups {
+        title
+        level
+        desc
+        items {
+          text
+        }
+      }
+      desc
+    }
+    lead {
+      text
+    }
+    outro {
+      title
+      primary
+      desc
+    }
+    profile {
+      title
+      note
+      monogram
+      rows {
+        value
+        label
+      }
     }
     seo {
       title
