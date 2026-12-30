@@ -137,44 +137,6 @@
   color: var(--ink);
 }
 
-/* ── 数字 ── */
-.stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 18px;
-  margin-top: 48px;
-  padding: 26px 0;
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-
-.stat {
-  display: flex;
-  flex-direction: column;
-  gap: 7px;
-}
-
-.statValue {
-  font-size: clamp(1.5rem, 3.4vw, 2.1rem);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-
-  span {
-    margin-left: 5px;
-    font-size: 11px;
-    letter-spacing: 0.08em;
-    color: var(--ink-faint);
-  }
-}
-
-.statLabel {
-  font-size: 10px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
 /* ── 通用区块 ── */
 .block {
   margin-top: 56px;
@@ -237,66 +199,6 @@
   color: var(--ink-faint);
 }
 
-/* ── 卡片 ── */
-.cards {
-  display: grid;
-  gap: 14px;
-  margin-top: 56px;
-
-  @include sm {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-.cardsThree {
-  @include md {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
-.card {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  padding: 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  backdrop-filter: blur(14px);
-  transition: border-color 0.35s ease, transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-
-  &:hover {
-    border-color: var(--line-strong);
-    transform: translateY(-2px);
-  }
-
-  p {
-    font-size: 12px;
-    line-height: 1.95;
-    color: var(--ink-muted);
-  }
-}
-
-.cardHead {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 12px;
-
-  h3 {
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-  }
-}
-
-.cardMeta {
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
 /* ── 清单 ── */
 .shows {
   border: 1px solid var(--line);
@@ -339,62 +241,6 @@
     font-size: 13.5px;
     font-weight: 500;
     letter-spacing: -0.005em;
-  }
-}
-
-.showMeta {
-  font-size: 9.5px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ink-faint);
-}
-
-/* ── 跑量 ── */
-.bars {
-  display: grid;
-  gap: 18px;
-  padding: 24px 22px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  background: rgba(238, 248, 252, 0.07);
-  backdrop-filter: blur(16px);
-
-  @include sm {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px 40px;
-  }
-}
-
-.barHead {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  font-size: 11px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink-muted);
-}
-
-.barNote {
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  text-transform: none;
-  color: var(--ink-faint);
-}
-
-.track {
-  position: relative;
-  height: 3px;
-  margin-top: 10px;
-  border-radius: 999px;
-  background: var(--line);
-
-  span {
-    display: block;
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), rgba(43, 127, 150, 0.35));
   }
 }
 

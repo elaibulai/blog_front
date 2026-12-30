@@ -7,8 +7,8 @@ import { sceneIndexByPath, worldScenes } from "@/content/world";
 import styles from "./index.module.scss";
 
 /**
- * 全站的水景背景：横向并排 5 段水边视频，按路由平移。
- * 只有当前场景的视频在播放，其余暂停，避免同时解码五个视频。
+ * 全站的水景背景：横向并排若干段水边场景，按路由平移。
+ * 只有当前场景的视频在播放，其余暂停，避免同时解码多个视频。
  * 画面完整铺满，只在文字一侧留一层很淡的雾，保证正文可读。
  */
 export default function World() {
@@ -80,7 +80,10 @@ export default function World() {
     >
       <div
         className={styles.strip}
-        style={{ transform: `translate3d(${-index * 100}vw, 0, 0)` }}
+        style={{
+          width: `${worldScenes.length * 100}vw`,
+          transform: `translate3d(${-index * 100}vw, 0, 0)`,
+        }}
       >
         {worldScenes.map((item, i) => (
           <div className={styles.scene} key={item.key}>

@@ -1,14 +1,30 @@
-import type { Metadata } from "next";
 import Template from "@/modules/home/templates/index";
+import requestApi from "@/lib/utils/request";
+import { HomeDocument, Home } from "@/types/gpl/graphql";
+import { ResolvingMetadata, Metadata } from "next";
+type Props = {
+  params: {
+    locale: string
+  }
+}
+export async function generateMetadata({ params }: Props, parent: ResolvingMetadata): Promise<Metadata> {
+  const res = await requestApi({ query: HomeDocument })
+  const service = res?.data?.home as Home
+  return {
+    title: service?.seo?.title,
+    description: service?.seo?.description,
+    openGraph: {
+      images: [
+        {
+          url: service?.seo?.social?.url || ""
+        }
+      ]
+    }
+  }
+}
 
-export const metadata: Metadata = {
-  title: {
-    absolute: "林一舟 · 前端开发 / 个人博客",
-  },
-  description:
-    "林一舟的个人博客：数字媒体技术在读，关注前端、交互与 3D 视觉。这里有我的文章、作品和日常。",
-};
-
-export default function Home() {
-  return <Template />;
+export default async function HomePage() {
+  const res = await requestApi({ query: HomeDocument })
+  const home = res?.data?.home as Home
+  return <Template params={home} />;
 }

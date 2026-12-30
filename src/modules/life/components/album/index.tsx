@@ -3,40 +3,19 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import styles from "./index.module.scss";
-
-const copy = {
-  kicker: "相册",
-  open: "打开相册",
-  count: "张",
-  close: "关闭相册",
-  prev: "上一张",
-  next: "下一张",
+import { Maybe, ComponentLoveGallery } from "@/types/gpl/graphql";
+type Props = {
+  gallery: Maybe<ComponentLoveGallery>;
+  copy: Record<string, string>;
 };
-
-export type Photo = {
-  src: string;
-  alt: string;
-  place: string;
-  date: string;
-  note: string;
-};
-
-export type Gallery = {
-  title: string;
-  note?: string;
-  /** 相册封面卡上显示的年份区间 */
-  range?: string;
-  items: Photo[];
-};
-
-export default function Album({ gallery }: { gallery: Gallery }) {
+export default function Album({ gallery, copy }: Props) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const thumbList = useRef<HTMLUListElement>(null);
 
-  const photos = gallery.items;
-  const cover = photos[0];
-  const count = photos.length;
+  const photos = gallery?.items ?? [];
+  const cover = photos?.[0];
+  const count = photos?.length ?? 0;
 
   const close = useCallback(() => setOpen(false), []);
   const step = useCallback(
@@ -77,13 +56,13 @@ export default function Album({ gallery }: { gallery: Gallery }) {
 
   if (!cover) return null;
 
-  const current: Photo = photos[active] ?? cover;
+  const current = photos[active] ?? cover;
 
   return (
     <section className={styles.wrap}>
       <div className={styles.head}>
-        <h2>{gallery.title}</h2>
-        {gallery.note && <p>{gallery.note}</p>}
+        <h2>{gallery?.title}</h2>
+        {gallery?.note && <p>{gallery.note}</p>}
       </div>
 
       <button
@@ -93,22 +72,22 @@ export default function Album({ gallery }: { gallery: Gallery }) {
           setActive(0);
           setOpen(true);
         }}
-        aria-label={`${copy.open} · ${count} ${copy.count}`}
+        aria-label={`${copy?.open} · ${count} ${copy?.count}`}
       >
         <span className={styles.stack} aria-hidden>
           {photos.slice(1, 3).map((photo, index) => (
-            <span className={`${styles.sheet} ${styles[`sheet${index + 1}`]}`} key={photo.src}>
-              <img src={photo.src} alt="" loading="lazy" />
+            <span className={`${styles.sheet} ${styles[`sheet${index + 1}`]}`} key={photo?.img?.url}>
+              <img src={photo?.img?.url} loading="lazy" />
             </span>
           ))}
           <span className={styles.cover}>
-            <img src={cover.src} alt="" loading="lazy" />
+            <img src={cover?.img?.url} alt="" loading="lazy" />
           </span>
         </span>
 
         <span className={styles.body}>
           <span className={styles.kicker}>{copy.kicker}</span>
-          <span className={styles.name}>{gallery.range ?? cover.date}</span>
+          <span className={styles.name}>{gallery?.range}</span>
           <span className={styles.meta}>
             {count} {copy.count}
           </span>
@@ -142,7 +121,7 @@ export default function Album({ gallery }: { gallery: Gallery }) {
               </div>
 
               <div className={styles.stage}>
-                <img key={current.src} src={current.src} alt={current.alt} className={styles.photo} />
+                <img key={current?.img?.url} src={current?.img?.url} className={styles.photo} />
 
                 <button
                   type="button"
@@ -171,21 +150,21 @@ export default function Album({ gallery }: { gallery: Gallery }) {
                   <span className={styles.counter}>
                     {String(active + 1).padStart(2, "0")} / {String(count).padStart(2, "0")}
                   </span>
-                  <span className={styles.place}>{current.place}</span>
-                  <span className={styles.date}>{current.date}</span>
+                  {/* <span className={styles.place}>{current.place}</span>
+                  <span className={styles.date}>{current.date}</span> */}
                   <p>{current.note}</p>
                 </div>
 
                 <ul className={styles.thumbs} ref={thumbList}>
                   {photos.map((photo, index) => (
-                    <li key={photo.src}>
+                    <li key={photo?.img?.url}>
                       <button
                         type="button"
                         className={index === active ? styles.thumbActive : styles.thumb}
                         onClick={() => setActive(index)}
-                        aria-label={photo.place}
+                        aria-label={photo?.place || ''}
                       >
-                        <img src={photo.src} alt="" loading="lazy" />
+                        <img src={photo?.img?.url} alt="" loading="lazy" />
                       </button>
                     </li>
                   ))}

@@ -1,0 +1,66 @@
+query Anime($locale: I18NLocaleCode) {
+  anime(locale: $locale) {
+    back
+    eyebrow
+    footNote
+    index
+    entries {
+      title
+      note
+      index
+    }
+    featured {
+      title
+      play
+      pending
+      pause
+      nowPlaying
+      note
+      kicker
+      image {
+        alternativeText
+        name
+        url
+        width
+      }
+      tracks {
+        title
+        caption
+        song {
+          alternativeText
+          name
+          url
+          width
+        }
+      }
+    }
+    lead {
+      text
+    }
+    listNote
+    listTitle
+    title
+    pager {
+      next {
+        title
+        index
+        href
+      }
+      prev {
+        title
+        index
+        href
+      }
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+  }
+}

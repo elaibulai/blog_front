@@ -1,0 +1,41 @@
+query Cook($locale: I18NLocaleCode) {
+  cook(locale: $locale) {
+    back
+    footNote
+    eyebrow
+    entries {
+      title
+      note
+      info
+      index
+      image {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    index
+    lead {
+      text
+    }
+    listNote
+    listTitle
+    title
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    prev {
+      title
+      index
+      href
+    }
+  }
+}

@@ -1,0 +1,36 @@
+query Life($locale: I18NLocaleCode) {
+  life(locale: $locale) {
+    title
+    eyebrow
+    entriesTitle
+    entries {
+      title
+      tagline
+      label
+      key
+      index
+      chips {
+        text
+      }
+    }
+    lead {
+      text
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    outro {
+      title
+      secondary
+      primary
+      desc
+    }
+  }
+}

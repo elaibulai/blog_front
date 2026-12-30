@@ -1,0 +1,48 @@
+query Game($locale: I18NLocaleCode) {
+  game(locale: $locale) {
+    back
+    eyebrow
+    footNote
+    index
+    entries {
+      title
+      note
+      info
+      index
+      image {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    lead {
+      text
+    }
+    listNote
+    listTitle
+    title
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    pager {
+      next {
+        title
+        index
+        href
+      }
+      prev {
+        title
+        index
+        href
+      }
+    }
+  }
+}

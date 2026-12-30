@@ -1,0 +1,64 @@
+query Love($locale: I18NLocaleCode) {
+  love(locale: $locale) {
+    back
+    eyebrow
+    index
+    gallery {
+      title
+      note
+      range
+      items {
+        place
+        note
+        date
+        img {
+          alternativeText
+          name
+          url
+          width
+        }
+      }
+    }
+    lead {
+      text
+    }
+    next {
+      title
+      index
+      href
+    }
+    seo {
+      title
+      description
+      social {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    title
+    song {
+      title
+      kicker
+      author
+      cover {
+        alternativeText
+        name
+        url
+        width
+      }
+      song {
+        alternativeText
+        name
+        url
+        width
+      }
+    }
+    timeline {
+      year
+      title
+      desc
+    }
+  }
+}

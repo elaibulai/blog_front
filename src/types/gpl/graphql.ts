@@ -230,12 +230,33 @@ export type AboutQueryVariables = Exact<{
 
 export type AboutQuery = { about: { eyebrow: string | null, title: string | null, actions: { secondary: string | null, primary: string | null } | null, character: { title: string | null, label: string | null, index: string | null, desc: string | null, items: Array<{ title: string | null, desc: string | null } | null> | null } | null, study: { title: string | null, label: string | null, index: string | null, desc: string | null, items: Array<{ year: string | null, title: string | null, desc: string | null } | null> | null } | null, stack: { title: string | null, label: string | null, index: string | null, desc: string | null, groups: Array<{ title: string | null, level: string | null, desc: string | null, items: Array<{ text: string | null } | null> | null } | null> | null } | null, lead: Array<{ text: string | null } | null> | null, outro: { title: string | null, primary: string | null, desc: string | null } | null, profile: { title: string | null, note: string | null, monogram: string | null, rows: Array<{ value: string | null, label: string | null } | null> | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
 
+export type AnimeQueryVariables = Exact<{
+  locale?: unknown;
+}>;
+
+
+export type AnimeQuery = { anime: { back: string | null, eyebrow: string | null, footNote: string | null, index: string | null, listNote: string | null, listTitle: string | null, title: string | null, entries: Array<{ title: string | null, note: string | null, index: string | null } | null> | null, featured: { title: string | null, play: string | null, pending: string | null, pause: string | null, nowPlaying: string | null, note: string | null, kicker: string | null, image: { alternativeText: string | null, name: string, url: string, width: number | null } | null, tracks: Array<{ title: string | null, caption: string | null, song: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null, lead: Array<{ text: string | null } | null> | null, pager: { next: { title: string | null, index: string | null, href: string | null } | null, prev: { title: string | null, index: string | null, href: string | null } | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null } | null };
+
 export type ContactQueryVariables = Exact<{
   locale?: unknown;
 }>;
 
 
 export type ContactQuery = { contact: { desc: string | null, eyebrow: string | null, title: string | null, rows: Array<{ value: string | null, label: string | null } | null> | null, socials: Array<{ label: string | null, href: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, form: { again: string | null, doneDesc: string | null, doneMail: string | null, doneTitle: string | null, email: string | null, emailPlaceholder: string | null, errEmail: string | null, errMessage: string | null, errName: string | null, message: string | null, messagePlaceholder: string | null, name: string | null, namePlaceholder: string | null, note: string | null, sending: string | null, submit: string | null, topic: string | null, topics: Array<{ text: string | null } | null> | null } | null } | null };
+
+export type CookQueryVariables = Exact<{
+  locale?: unknown;
+}>;
+
+
+export type CookQuery = { cook: { back: string | null, footNote: string | null, eyebrow: string | null, index: string | null, listNote: string | null, listTitle: string | null, title: string | null, entries: Array<{ title: string | null, note: string | null, info: string | null, index: string | null, image: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, lead: Array<{ text: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, prev: { title: string | null, index: string | null, href: string | null } | null } | null };
+
+export type GameQueryVariables = Exact<{
+  locale?: unknown;
+}>;
+
+
+export type GameQuery = { game: { back: string | null, eyebrow: string | null, footNote: string | null, index: string | null, listNote: string | null, listTitle: string | null, title: string | null, entries: Array<{ title: string | null, note: string | null, info: string | null, index: string | null, image: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null, lead: Array<{ text: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, pager: { next: { title: string | null, index: string | null, href: string | null } | null, prev: { title: string | null, index: string | null, href: string | null } | null } | null } | null };
 
 export type GlobalQueryVariables = Exact<{
   locale?: unknown;
@@ -251,6 +272,20 @@ export type HomeQueryVariables = Exact<{
 
 export type HomeQuery = { home: { hero: { desc: string | null, eyebrow: string | null, greeting: string | null, name: string | null, primary: string | null, role: string | null, scroll: string | null, secondary: string | null, card: { location: string | null, monogram: string | null, name: string | null, nameEn: string | null, period: string | null, role: string | null, tags: Array<{ text: string | null } | null> | null } | null, stats: Array<{ value: string | null, label: string | null } | null> | null } | null, intro: { currentlyTitle: string | null, desc: string | null, index: string | null, label: string | null, lead: string | null, more: string | null, skillsTitle: string | null, title: string | null, currently: Array<{ text: string | null } | null> | null, facts: Array<{ value: string | null, label: string | null } | null> | null, skills: Array<{ text: string | null } | null> | null } | null, life: { all: string | null, desc: string | null, index: string | null, label: string | null, title: string | null, entries: Array<{ title: string | null, icon: string | null, href: string | null, desc: string | null } | null> | null } | null, marquee: Array<{ text: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, work: { title: string | null, label: string | null, index: string | null, desc: string | null, all: string | null } | null } | null };
 
+export type LifeQueryVariables = Exact<{
+  locale?: unknown;
+}>;
+
+
+export type LifeQuery = { life: { title: string | null, eyebrow: string | null, entriesTitle: string | null, entries: Array<{ title: string | null, tagline: string | null, label: string | null, key: string | null, index: string | null, chips: Array<{ text: string | null } | null> | null } | null> | null, lead: Array<{ text: string | null } | null> | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, outro: { title: string | null, secondary: string | null, primary: string | null, desc: string | null } | null } | null };
+
+export type LoveQueryVariables = Exact<{
+  locale?: unknown;
+}>;
+
+
+export type LoveQuery = { love: { back: string | null, eyebrow: string | null, index: string | null, title: string | null, gallery: { title: string | null, note: string | null, range: string | null, items: Array<{ place: string | null, note: string | null, date: string | null, img: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null> | null } | null, lead: Array<{ text: string | null } | null> | null, next: { title: string | null, index: string | null, href: string | null } | null, seo: { title: string | null, description: string | null, social: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, song: { title: string | null, kicker: string | null, author: string | null, cover: { alternativeText: string | null, name: string, url: string, width: number | null } | null, song: { alternativeText: string | null, name: string, url: string, width: number | null } | null } | null, timeline: Array<{ year: string | null, title: string | null, desc: string | null } | null> | null } | null };
+
 export type ProductCenterQueryVariables = Exact<{
   locale?: unknown;
 }>;
@@ -264,9 +299,14 @@ export const DictListDocument = {"kind":"Document","definitions":[{"kind":"Opera
 export const ProductDetailDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ProductDetail"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ProductFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"products"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"detail"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"stats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"sections"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"body"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"}}]}},{"kind":"Field","name":{"kind":"Name","value":"facts"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"kicker"}},{"kind":"Field","name":{"kind":"Name","value":"link"}},{"kind":"Field","name":{"kind":"Name","value":"now"}},{"kind":"Field","name":{"kind":"Name","value":"period"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"publishedAt"}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"stack"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"year"}},{"kind":"Field","name":{"kind":"Name","value":"tags"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}}]} as unknown as DocumentNode<ProductDetailQuery, ProductDetailQueryVariables>;
 export const ProductListDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ProductList"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"filters"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"ProductFiltersInput"}}},{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"PaginationArg"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"products"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}},{"kind":"Argument","name":{"kind":"Name","value":"filters"},"value":{"kind":"Variable","name":{"kind":"Name","value":"filters"}}},{"kind":"Argument","name":{"kind":"Name","value":"pagination"},"value":{"kind":"Variable","name":{"kind":"Name","value":"pagination"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"slug"}},{"kind":"Field","name":{"kind":"Name","value":"stack"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"kicker"}},{"kind":"Field","name":{"kind":"Name","value":"summary"}},{"kind":"Field","name":{"kind":"Name","value":"publishedAt"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}}]}}]} as unknown as DocumentNode<ProductListQuery, ProductListQueryVariables>;
 export const AboutDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"About"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"about"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"actions"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"secondary"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}}]}},{"kind":"Field","name":{"kind":"Name","value":"character"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"study"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"year"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"stack"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"groups"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"level"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"outro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"profile"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"monogram"}},{"kind":"Field","name":{"kind":"Name","value":"rows"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<AboutQuery, AboutQueryVariables>;
+export const AnimeDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Anime"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"anime"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"back"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"footNote"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"entries"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"index"}}]}},{"kind":"Field","name":{"kind":"Name","value":"featured"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"play"}},{"kind":"Field","name":{"kind":"Name","value":"pending"}},{"kind":"Field","name":{"kind":"Name","value":"pause"}},{"kind":"Field","name":{"kind":"Name","value":"nowPlaying"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"kicker"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"tracks"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"caption"}},{"kind":"Field","name":{"kind":"Name","value":"song"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"listNote"}},{"kind":"Field","name":{"kind":"Name","value":"listTitle"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"pager"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"next"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"prev"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<AnimeQuery, AnimeQueryVariables>;
 export const ContactDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Contact"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"contact"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"rows"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"socials"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"form"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"again"}},{"kind":"Field","name":{"kind":"Name","value":"doneDesc"}},{"kind":"Field","name":{"kind":"Name","value":"doneMail"}},{"kind":"Field","name":{"kind":"Name","value":"doneTitle"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"emailPlaceholder"}},{"kind":"Field","name":{"kind":"Name","value":"errEmail"}},{"kind":"Field","name":{"kind":"Name","value":"errMessage"}},{"kind":"Field","name":{"kind":"Name","value":"errName"}},{"kind":"Field","name":{"kind":"Name","value":"message"}},{"kind":"Field","name":{"kind":"Name","value":"messagePlaceholder"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"namePlaceholder"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"sending"}},{"kind":"Field","name":{"kind":"Name","value":"submit"}},{"kind":"Field","name":{"kind":"Name","value":"topic"}},{"kind":"Field","name":{"kind":"Name","value":"topics"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ContactQuery, ContactQueryVariables>;
+export const CookDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Cook"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"cook"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"back"}},{"kind":"Field","name":{"kind":"Name","value":"footNote"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"entries"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"info"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"listNote"}},{"kind":"Field","name":{"kind":"Name","value":"listTitle"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"prev"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}}]}}]}}]} as unknown as DocumentNode<CookQuery, CookQueryVariables>;
+export const GameDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Game"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"game"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"back"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"footNote"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"entries"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"info"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"image"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"listNote"}},{"kind":"Field","name":{"kind":"Name","value":"listTitle"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"pager"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"next"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"prev"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}}]}}]}}]}}]} as unknown as DocumentNode<GameQuery, GameQueryVariables>;
 export const GlobalDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Global"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"global"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"site"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"phone"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"monogram"}},{"kind":"Field","name":{"kind":"Name","value":"email"}},{"kind":"Field","name":{"kind":"Name","value":"address"}}]}},{"kind":"Field","name":{"kind":"Name","value":"footer"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"built"}},{"kind":"Field","name":{"kind":"Name","value":"cta"}},{"kind":"Field","name":{"kind":"Name","value":"ctaDesc"}},{"kind":"Field","name":{"kind":"Name","value":"ctaEyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"rights"}},{"kind":"Field","name":{"kind":"Name","value":"socials"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"href"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"links"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}}]}}]}}]}}]}}]} as unknown as DocumentNode<GlobalQuery, GlobalQueryVariables>;
 export const HomeDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Home"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"home"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"hero"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"card"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"location"}},{"kind":"Field","name":{"kind":"Name","value":"monogram"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"nameEn"}},{"kind":"Field","name":{"kind":"Name","value":"period"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"tags"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"greeting"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}},{"kind":"Field","name":{"kind":"Name","value":"role"}},{"kind":"Field","name":{"kind":"Name","value":"scroll"}},{"kind":"Field","name":{"kind":"Name","value":"secondary"}},{"kind":"Field","name":{"kind":"Name","value":"stats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"intro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"currently"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"currentlyTitle"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"facts"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"lead"}},{"kind":"Field","name":{"kind":"Name","value":"more"}},{"kind":"Field","name":{"kind":"Name","value":"skills"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"skillsTitle"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"life"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"all"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"entries"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"icon"}},{"kind":"Field","name":{"kind":"Name","value":"href"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"title"}}]}},{"kind":"Field","name":{"kind":"Name","value":"marquee"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"work"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}},{"kind":"Field","name":{"kind":"Name","value":"all"}}]}}]}}]}}]} as unknown as DocumentNode<HomeQuery, HomeQueryVariables>;
+export const LifeDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Life"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"life"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"entriesTitle"}},{"kind":"Field","name":{"kind":"Name","value":"entries"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"tagline"}},{"kind":"Field","name":{"kind":"Name","value":"label"}},{"kind":"Field","name":{"kind":"Name","value":"key"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"chips"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"outro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"secondary"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}}]}}]}}]} as unknown as DocumentNode<LifeQuery, LifeQueryVariables>;
+export const LoveDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"Love"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"love"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"back"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"gallery"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"range"}},{"kind":"Field","name":{"kind":"Name","value":"items"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"place"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"date"}},{"kind":"Field","name":{"kind":"Name","value":"img"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"next"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"index"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"song"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"kicker"}},{"kind":"Field","name":{"kind":"Name","value":"author"}},{"kind":"Field","name":{"kind":"Name","value":"cover"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}},{"kind":"Field","name":{"kind":"Name","value":"song"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}},{"kind":"Field","name":{"kind":"Name","value":"timeline"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"year"}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}}]}}]}}]} as unknown as DocumentNode<LoveQuery, LoveQueryVariables>;
 export const ProductCenterDocument = {"kind":"Document","definitions":[{"kind":"OperationDefinition","operation":"query","name":{"kind":"Name","value":"ProductCenter"},"variableDefinitions":[{"kind":"VariableDefinition","variable":{"kind":"Variable","name":{"kind":"Name","value":"locale"}},"type":{"kind":"NamedType","name":{"kind":"Name","value":"I18NLocaleCode"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"productCenter"},"arguments":[{"kind":"Argument","name":{"kind":"Name","value":"locale"},"value":{"kind":"Variable","name":{"kind":"Name","value":"locale"}}}],"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"detail"}},{"kind":"Field","name":{"kind":"Name","value":"eyebrow"}},{"kind":"Field","name":{"kind":"Name","value":"featuredLabel"}},{"kind":"Field","name":{"kind":"Name","value":"lead"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"text"}}]}},{"kind":"Field","name":{"kind":"Name","value":"listLabel"}},{"kind":"Field","name":{"kind":"Name","value":"outro"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"secondary"}},{"kind":"Field","name":{"kind":"Name","value":"primary"}},{"kind":"Field","name":{"kind":"Name","value":"desc"}}]}},{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"smallTitle"}},{"kind":"Field","name":{"kind":"Name","value":"smallDesc"}},{"kind":"Field","name":{"kind":"Name","value":"stats"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"value"}},{"kind":"Field","name":{"kind":"Name","value":"label"}}]}},{"kind":"Field","name":{"kind":"Name","value":"small"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"note"}},{"kind":"Field","name":{"kind":"Name","value":"info"}},{"kind":"Field","name":{"kind":"Name","value":"href"}}]}},{"kind":"Field","name":{"kind":"Name","value":"seo"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"title"}},{"kind":"Field","name":{"kind":"Name","value":"description"}},{"kind":"Field","name":{"kind":"Name","value":"social"},"selectionSet":{"kind":"SelectionSet","selections":[{"kind":"Field","name":{"kind":"Name","value":"alternativeText"}},{"kind":"Field","name":{"kind":"Name","value":"name"}},{"kind":"Field","name":{"kind":"Name","value":"url"}},{"kind":"Field","name":{"kind":"Name","value":"width"}}]}}]}}]}}]}}]} as unknown as DocumentNode<ProductCenterQuery, ProductCenterQueryVariables>;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
@@ -328,6 +368,64 @@ export type AboutInput = {
 export type AboutRelationResponseCollection = {
   __typename?: 'AboutRelationResponseCollection';
   nodes: Array<About>;
+};
+
+export type Anime = {
+  __typename?: 'Anime';
+  back?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  documentId: Scalars['ID']['output'];
+  entries?: Maybe<Array<Maybe<ComponentAnimeEntries>>>;
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  featured?: Maybe<ComponentAnimeFeatured>;
+  footNote?: Maybe<Scalars['String']['output']>;
+  index?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  listNote?: Maybe<Scalars['String']['output']>;
+  listTitle?: Maybe<Scalars['String']['output']>;
+  locale?: Maybe<Scalars['String']['output']>;
+  localizations: Array<Maybe<Anime>>;
+  localizations_connection?: Maybe<AnimeRelationResponseCollection>;
+  pager?: Maybe<ComponentSharedPager>;
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  seo?: Maybe<ComponentSharedSeo>;
+  title?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type AnimeEntriesArgs = {
+  filters?: InputMaybe<ComponentAnimeEntriesFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type AnimeLeadArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type AnimeInput = {
+  back?: InputMaybe<Scalars['String']['input']>;
+  entries?: InputMaybe<Array<InputMaybe<ComponentAnimeEntriesInput>>>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  featured?: InputMaybe<ComponentAnimeFeaturedInput>;
+  footNote?: InputMaybe<Scalars['String']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  listNote?: InputMaybe<Scalars['String']['input']>;
+  listTitle?: InputMaybe<Scalars['String']['input']>;
+  pager?: InputMaybe<ComponentSharedPagerInput>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  seo?: InputMaybe<ComponentSharedSeoInput>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type AnimeRelationResponseCollection = {
+  __typename?: 'AnimeRelationResponseCollection';
+  nodes: Array<Anime>;
 };
 
 export type BooleanFilterInput = {
@@ -564,6 +662,87 @@ export type ComponentAboutStudyListInput = {
   year?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type ComponentAnimeEntries = {
+  __typename?: 'ComponentAnimeEntries';
+  id: Scalars['ID']['output'];
+  index?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentAnimeEntriesFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentAnimeEntriesFiltersInput>>>;
+  index?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentAnimeEntriesFiltersInput>;
+  note?: InputMaybe<StringFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentAnimeEntriesFiltersInput>>>;
+  title?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentAnimeEntriesInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentAnimeFeatured = {
+  __typename?: 'ComponentAnimeFeatured';
+  id: Scalars['ID']['output'];
+  image?: Maybe<UploadFile>;
+  kicker?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  nowPlaying?: Maybe<Scalars['String']['output']>;
+  pause?: Maybe<Scalars['String']['output']>;
+  pending?: Maybe<Scalars['String']['output']>;
+  play?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+  tracks?: Maybe<Array<Maybe<ComponentAnimeTracks>>>;
+};
+
+
+export type ComponentAnimeFeaturedTracksArgs = {
+  filters?: InputMaybe<ComponentAnimeTracksFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentAnimeFeaturedInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  image?: InputMaybe<Scalars['ID']['input']>;
+  kicker?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  nowPlaying?: InputMaybe<Scalars['String']['input']>;
+  pause?: InputMaybe<Scalars['String']['input']>;
+  pending?: InputMaybe<Scalars['String']['input']>;
+  play?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  tracks?: InputMaybe<Array<InputMaybe<ComponentAnimeTracksInput>>>;
+};
+
+export type ComponentAnimeTracks = {
+  __typename?: 'ComponentAnimeTracks';
+  caption?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  song?: Maybe<UploadFile>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentAnimeTracksFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentAnimeTracksFiltersInput>>>;
+  caption?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentAnimeTracksFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentAnimeTracksFiltersInput>>>;
+  title?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentAnimeTracksInput = {
+  caption?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  song?: InputMaybe<Scalars['ID']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ComponentContactForm = {
   __typename?: 'ComponentContactForm';
   again?: Maybe<Scalars['String']['output']>;
@@ -642,6 +821,35 @@ export type ComponentContactSocialsInput = {
   href?: InputMaybe<Scalars['String']['input']>;
   id?: InputMaybe<Scalars['ID']['input']>;
   label?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentGameEntries = {
+  __typename?: 'ComponentGameEntries';
+  id: Scalars['ID']['output'];
+  image?: Maybe<UploadFile>;
+  index?: Maybe<Scalars['String']['output']>;
+  info?: Maybe<Scalars['String']['output']>;
+  note?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentGameEntriesFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentGameEntriesFiltersInput>>>;
+  index?: InputMaybe<StringFilterInput>;
+  info?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentGameEntriesFiltersInput>;
+  note?: InputMaybe<StringFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentGameEntriesFiltersInput>>>;
+  title?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentGameEntriesInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  image?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  info?: InputMaybe<Scalars['String']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
 };
 
 export type ComponentGlobalCompany = {
@@ -1011,6 +1219,154 @@ export type ComponentHomeWorkInput = {
   title?: InputMaybe<Scalars['String']['input']>;
 };
 
+export type ComponentLifeEntries = {
+  __typename?: 'ComponentLifeEntries';
+  chips?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  id: Scalars['ID']['output'];
+  index?: Maybe<Scalars['String']['output']>;
+  key?: Maybe<Scalars['String']['output']>;
+  label?: Maybe<Scalars['String']['output']>;
+  tagline?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type ComponentLifeEntriesChipsArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentLifeEntriesFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentLifeEntriesFiltersInput>>>;
+  chips?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  index?: InputMaybe<StringFilterInput>;
+  key?: InputMaybe<StringFilterInput>;
+  label?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentLifeEntriesFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentLifeEntriesFiltersInput>>>;
+  tagline?: InputMaybe<StringFilterInput>;
+  title?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentLifeEntriesInput = {
+  chips?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  key?: InputMaybe<Scalars['String']['input']>;
+  label?: InputMaybe<Scalars['String']['input']>;
+  tagline?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentLoveGallery = {
+  __typename?: 'ComponentLoveGallery';
+  id: Scalars['ID']['output'];
+  items?: Maybe<Array<Maybe<ComponentLoveItems>>>;
+  note?: Maybe<Scalars['String']['output']>;
+  range?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+
+export type ComponentLoveGalleryItemsArgs = {
+  filters?: InputMaybe<ComponentLoveItemsFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type ComponentLoveGalleryInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  items?: InputMaybe<Array<InputMaybe<ComponentLoveItemsInput>>>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  range?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentLoveItems = {
+  __typename?: 'ComponentLoveItems';
+  date?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  img?: Maybe<UploadFile>;
+  note?: Maybe<Scalars['String']['output']>;
+  place?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentLoveItemsFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentLoveItemsFiltersInput>>>;
+  date?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentLoveItemsFiltersInput>;
+  note?: InputMaybe<StringFilterInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentLoveItemsFiltersInput>>>;
+  place?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentLoveItemsInput = {
+  date?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  img?: InputMaybe<Scalars['ID']['input']>;
+  note?: InputMaybe<Scalars['String']['input']>;
+  place?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentLoveNext = {
+  __typename?: 'ComponentLoveNext';
+  href?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  index?: Maybe<Scalars['String']['output']>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentLoveNextInput = {
+  href?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentLoveSong = {
+  __typename?: 'ComponentLoveSong';
+  author?: Maybe<Scalars['String']['output']>;
+  cover?: Maybe<UploadFile>;
+  id: Scalars['ID']['output'];
+  kicker?: Maybe<Scalars['String']['output']>;
+  song?: Maybe<UploadFile>;
+  title?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentLoveSongInput = {
+  author?: InputMaybe<Scalars['String']['input']>;
+  cover?: InputMaybe<Scalars['ID']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  kicker?: InputMaybe<Scalars['String']['input']>;
+  song?: InputMaybe<Scalars['ID']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type ComponentLoveTimeline = {
+  __typename?: 'ComponentLoveTimeline';
+  desc?: Maybe<Scalars['String']['output']>;
+  id: Scalars['ID']['output'];
+  title?: Maybe<Scalars['String']['output']>;
+  year?: Maybe<Scalars['String']['output']>;
+};
+
+export type ComponentLoveTimelineFiltersInput = {
+  and?: InputMaybe<Array<InputMaybe<ComponentLoveTimelineFiltersInput>>>;
+  desc?: InputMaybe<StringFilterInput>;
+  not?: InputMaybe<ComponentLoveTimelineFiltersInput>;
+  or?: InputMaybe<Array<InputMaybe<ComponentLoveTimelineFiltersInput>>>;
+  title?: InputMaybe<StringFilterInput>;
+  year?: InputMaybe<StringFilterInput>;
+};
+
+export type ComponentLoveTimelineInput = {
+  desc?: InputMaybe<Scalars['String']['input']>;
+  id?: InputMaybe<Scalars['ID']['input']>;
+  title?: InputMaybe<Scalars['String']['input']>;
+  year?: InputMaybe<Scalars['String']['input']>;
+};
+
 export type ComponentProductDetail = {
   __typename?: 'ComponentProductDetail';
   id: Scalars['ID']['output'];
@@ -1173,6 +1529,19 @@ export type ComponentSharedListInput = {
 export type ComponentSharedLongText = {
   __typename?: 'ComponentSharedLongText';
   id: Scalars['ID']['output'];
+};
+
+export type ComponentSharedPager = {
+  __typename?: 'ComponentSharedPager';
+  id: Scalars['ID']['output'];
+  next?: Maybe<ComponentLoveNext>;
+  prev?: Maybe<ComponentLoveNext>;
+};
+
+export type ComponentSharedPagerInput = {
+  id?: InputMaybe<Scalars['ID']['input']>;
+  next?: InputMaybe<ComponentLoveNextInput>;
+  prev?: InputMaybe<ComponentLoveNextInput>;
 };
 
 export type ComponentSharedRichFaq = {
@@ -1413,6 +1782,62 @@ export type ContactRelationResponseCollection = {
   nodes: Array<Contact>;
 };
 
+export type Cook = {
+  __typename?: 'Cook';
+  back?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  documentId: Scalars['ID']['output'];
+  entries?: Maybe<Array<Maybe<ComponentGameEntries>>>;
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  footNote?: Maybe<Scalars['String']['output']>;
+  index?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  listNote?: Maybe<Scalars['String']['output']>;
+  listTitle?: Maybe<Scalars['String']['output']>;
+  locale?: Maybe<Scalars['String']['output']>;
+  localizations: Array<Maybe<Cook>>;
+  localizations_connection?: Maybe<CookRelationResponseCollection>;
+  prev?: Maybe<ComponentLoveNext>;
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  seo?: Maybe<ComponentSharedSeo>;
+  title?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type CookEntriesArgs = {
+  filters?: InputMaybe<ComponentGameEntriesFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type CookLeadArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type CookInput = {
+  back?: InputMaybe<Scalars['String']['input']>;
+  entries?: InputMaybe<Array<InputMaybe<ComponentGameEntriesInput>>>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  footNote?: InputMaybe<Scalars['String']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  listNote?: InputMaybe<Scalars['String']['input']>;
+  listTitle?: InputMaybe<Scalars['String']['input']>;
+  prev?: InputMaybe<ComponentLoveNextInput>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  seo?: InputMaybe<ComponentSharedSeoInput>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type CookRelationResponseCollection = {
+  __typename?: 'CookRelationResponseCollection';
+  nodes: Array<Cook>;
+};
+
 export type DateTimeFilterInput = {
   and?: InputMaybe<Array<InputMaybe<Scalars['DateTime']['input']>>>;
   between?: InputMaybe<Array<InputMaybe<Scalars['DateTime']['input']>>>;
@@ -1556,7 +1981,63 @@ export type FloatFilterInput = {
   startsWith?: InputMaybe<Scalars['Float']['input']>;
 };
 
-export type GenericMorph = About | ComponentAboutActions | ComponentAboutChList | ComponentAboutCharacter | ComponentAboutOutro | ComponentAboutProfile | ComponentAboutStack | ComponentAboutStackList | ComponentAboutStudy | ComponentAboutStudyList | ComponentContactForm | ComponentContactMedia | ComponentContactSocials | ComponentGlobalCompany | ComponentGlobalFooter | ComponentGlobalLinkList | ComponentGlobalList | ComponentGlobalMedia | ComponentHomeCard | ComponentHomeEntries | ComponentHomeFacts | ComponentHomeHero | ComponentHomeIntro | ComponentHomeLife | ComponentHomeMarquee | ComponentHomeStats | ComponentHomeWork | ComponentProductDetail | ComponentProductOutro | ComponentProductSections | ComponentProductSmall | ComponentSharedAttr | ComponentSharedBanner | ComponentSharedButton | ComponentSharedImgList | ComponentSharedList | ComponentSharedLongText | ComponentSharedRichFaq | ComponentSharedRichImageText | ComponentSharedRichImgItem | ComponentSharedRichMultiImage | ComponentSharedRichRel | ComponentSharedRichSingleImage | ComponentSharedRichTable | ComponentSharedRichText | ComponentSharedSeo | ComponentSharedTextList | ComponentSharedTwo | Contact | ContactList | Dict | Global | Home | I18NLocale | Product | ProductCenter | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser;
+export type Game = {
+  __typename?: 'Game';
+  back?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  documentId: Scalars['ID']['output'];
+  entries?: Maybe<Array<Maybe<ComponentGameEntries>>>;
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  footNote?: Maybe<Scalars['String']['output']>;
+  index?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  listNote?: Maybe<Scalars['String']['output']>;
+  listTitle?: Maybe<Scalars['String']['output']>;
+  locale?: Maybe<Scalars['String']['output']>;
+  localizations: Array<Maybe<Game>>;
+  localizations_connection?: Maybe<GameRelationResponseCollection>;
+  pager?: Maybe<ComponentSharedPager>;
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  seo?: Maybe<ComponentSharedSeo>;
+  title?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type GameEntriesArgs = {
+  filters?: InputMaybe<ComponentGameEntriesFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type GameLeadArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type GameInput = {
+  back?: InputMaybe<Scalars['String']['input']>;
+  entries?: InputMaybe<Array<InputMaybe<ComponentGameEntriesInput>>>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  footNote?: InputMaybe<Scalars['String']['input']>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  listNote?: InputMaybe<Scalars['String']['input']>;
+  listTitle?: InputMaybe<Scalars['String']['input']>;
+  pager?: InputMaybe<ComponentSharedPagerInput>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  seo?: InputMaybe<ComponentSharedSeoInput>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type GameRelationResponseCollection = {
+  __typename?: 'GameRelationResponseCollection';
+  nodes: Array<Game>;
+};
+
+export type GenericMorph = About | Anime | ComponentAboutActions | ComponentAboutChList | ComponentAboutCharacter | ComponentAboutOutro | ComponentAboutProfile | ComponentAboutStack | ComponentAboutStackList | ComponentAboutStudy | ComponentAboutStudyList | ComponentAnimeEntries | ComponentAnimeFeatured | ComponentAnimeTracks | ComponentContactForm | ComponentContactMedia | ComponentContactSocials | ComponentGameEntries | ComponentGlobalCompany | ComponentGlobalFooter | ComponentGlobalLinkList | ComponentGlobalList | ComponentGlobalMedia | ComponentHomeCard | ComponentHomeEntries | ComponentHomeFacts | ComponentHomeHero | ComponentHomeIntro | ComponentHomeLife | ComponentHomeMarquee | ComponentHomeStats | ComponentHomeWork | ComponentLifeEntries | ComponentLoveGallery | ComponentLoveItems | ComponentLoveNext | ComponentLoveSong | ComponentLoveTimeline | ComponentProductDetail | ComponentProductOutro | ComponentProductSections | ComponentProductSmall | ComponentSharedAttr | ComponentSharedBanner | ComponentSharedButton | ComponentSharedImgList | ComponentSharedList | ComponentSharedLongText | ComponentSharedPager | ComponentSharedRichFaq | ComponentSharedRichImageText | ComponentSharedRichImgItem | ComponentSharedRichMultiImage | ComponentSharedRichRel | ComponentSharedRichSingleImage | ComponentSharedRichTable | ComponentSharedRichText | ComponentSharedSeo | ComponentSharedTextList | ComponentSharedTwo | Contact | ContactList | Cook | Dict | Game | Global | Home | I18NLocale | Life | Love | Product | ProductCenter | ReviewWorkflowsWorkflow | ReviewWorkflowsWorkflowStage | UploadFile | UsersPermissionsPermission | UsersPermissionsRole | UsersPermissionsUser;
 
 export type Global = {
   __typename?: 'Global';
@@ -1726,6 +2207,108 @@ export type JsonFilterInput = {
   startsWith?: InputMaybe<Scalars['JSON']['input']>;
 };
 
+export type Life = {
+  __typename?: 'Life';
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  documentId: Scalars['ID']['output'];
+  entries?: Maybe<Array<Maybe<ComponentLifeEntries>>>;
+  entriesTitle?: Maybe<Scalars['String']['output']>;
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  locale?: Maybe<Scalars['String']['output']>;
+  localizations: Array<Maybe<Life>>;
+  localizations_connection?: Maybe<LifeRelationResponseCollection>;
+  outro?: Maybe<ComponentProductOutro>;
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  seo?: Maybe<ComponentSharedSeo>;
+  title?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type LifeEntriesArgs = {
+  filters?: InputMaybe<ComponentLifeEntriesFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type LifeLeadArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type LifeInput = {
+  entries?: InputMaybe<Array<InputMaybe<ComponentLifeEntriesInput>>>;
+  entriesTitle?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  outro?: InputMaybe<ComponentProductOutroInput>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  seo?: InputMaybe<ComponentSharedSeoInput>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type LifeRelationResponseCollection = {
+  __typename?: 'LifeRelationResponseCollection';
+  nodes: Array<Life>;
+};
+
+export type Love = {
+  __typename?: 'Love';
+  back?: Maybe<Scalars['String']['output']>;
+  createdAt?: Maybe<Scalars['DateTime']['output']>;
+  documentId: Scalars['ID']['output'];
+  eyebrow?: Maybe<Scalars['String']['output']>;
+  gallery?: Maybe<ComponentLoveGallery>;
+  index?: Maybe<Scalars['String']['output']>;
+  lead?: Maybe<Array<Maybe<ComponentSharedTextList>>>;
+  locale?: Maybe<Scalars['String']['output']>;
+  localizations: Array<Maybe<Love>>;
+  localizations_connection?: Maybe<LoveRelationResponseCollection>;
+  next?: Maybe<ComponentLoveNext>;
+  publishedAt?: Maybe<Scalars['DateTime']['output']>;
+  seo?: Maybe<ComponentSharedSeo>;
+  song?: Maybe<ComponentLoveSong>;
+  timeline?: Maybe<Array<Maybe<ComponentLoveTimeline>>>;
+  title?: Maybe<Scalars['String']['output']>;
+  updatedAt?: Maybe<Scalars['DateTime']['output']>;
+};
+
+
+export type LoveLeadArgs = {
+  filters?: InputMaybe<ComponentSharedTextListFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+
+export type LoveTimelineArgs = {
+  filters?: InputMaybe<ComponentLoveTimelineFiltersInput>;
+  pagination?: InputMaybe<PaginationArg>;
+  sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+};
+
+export type LoveInput = {
+  back?: InputMaybe<Scalars['String']['input']>;
+  eyebrow?: InputMaybe<Scalars['String']['input']>;
+  gallery?: InputMaybe<ComponentLoveGalleryInput>;
+  index?: InputMaybe<Scalars['String']['input']>;
+  lead?: InputMaybe<Array<InputMaybe<ComponentSharedTextListInput>>>;
+  next?: InputMaybe<ComponentLoveNextInput>;
+  publishedAt?: InputMaybe<Scalars['DateTime']['input']>;
+  seo?: InputMaybe<ComponentSharedSeoInput>;
+  song?: InputMaybe<ComponentLoveSongInput>;
+  timeline?: InputMaybe<Array<InputMaybe<ComponentLoveTimelineInput>>>;
+  title?: InputMaybe<Scalars['String']['input']>;
+};
+
+export type LoveRelationResponseCollection = {
+  __typename?: 'LoveRelationResponseCollection';
+  nodes: Array<Love>;
+};
+
 export type Mutation = {
   __typename?: 'Mutation';
   /** Change user password. Confirm with the current password. */
@@ -1740,11 +2323,16 @@ export type Mutation = {
   /** Create a new user */
   createUsersPermissionsUser: UsersPermissionsUserEntityResponse;
   deleteAbout?: Maybe<DeleteMutationResponse>;
+  deleteAnime?: Maybe<DeleteMutationResponse>;
   deleteContact?: Maybe<DeleteMutationResponse>;
   deleteContactList?: Maybe<DeleteMutationResponse>;
+  deleteCook?: Maybe<DeleteMutationResponse>;
   deleteDict?: Maybe<DeleteMutationResponse>;
+  deleteGame?: Maybe<DeleteMutationResponse>;
   deleteGlobal?: Maybe<DeleteMutationResponse>;
   deleteHome?: Maybe<DeleteMutationResponse>;
+  deleteLife?: Maybe<DeleteMutationResponse>;
+  deleteLove?: Maybe<DeleteMutationResponse>;
   deleteProduct?: Maybe<DeleteMutationResponse>;
   deleteProductCenter?: Maybe<DeleteMutationResponse>;
   deleteReviewWorkflowsWorkflow?: Maybe<DeleteMutationResponse>;
@@ -1764,11 +2352,16 @@ export type Mutation = {
   /** Reset user password. Confirm with a code (resetToken from forgotPassword) */
   resetPassword?: Maybe<UsersPermissionsLoginPayload>;
   updateAbout?: Maybe<About>;
+  updateAnime?: Maybe<Anime>;
   updateContact?: Maybe<Contact>;
   updateContactList?: Maybe<ContactList>;
+  updateCook?: Maybe<Cook>;
   updateDict?: Maybe<Dict>;
+  updateGame?: Maybe<Game>;
   updateGlobal?: Maybe<Global>;
   updateHome?: Maybe<Home>;
+  updateLife?: Maybe<Life>;
+  updateLove?: Maybe<Love>;
   updateProduct?: Maybe<Product>;
   updateProductCenter?: Maybe<ProductCenter>;
   updateReviewWorkflowsWorkflow?: Maybe<ReviewWorkflowsWorkflow>;
@@ -1836,6 +2429,11 @@ export type MutationDeleteAboutArgs = {
 };
 
 
+export type MutationDeleteAnimeArgs = {
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+};
+
+
 export type MutationDeleteContactArgs = {
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
 };
@@ -1847,8 +2445,18 @@ export type MutationDeleteContactListArgs = {
 };
 
 
+export type MutationDeleteCookArgs = {
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+};
+
+
 export type MutationDeleteDictArgs = {
   documentId: Scalars['ID']['input'];
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+};
+
+
+export type MutationDeleteGameArgs = {
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
 };
 
@@ -1859,6 +2467,16 @@ export type MutationDeleteGlobalArgs = {
 
 
 export type MutationDeleteHomeArgs = {
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+};
+
+
+export type MutationDeleteLifeArgs = {
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+};
+
+
+export type MutationDeleteLoveArgs = {
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
 };
 
@@ -1933,6 +2551,13 @@ export type MutationUpdateAboutArgs = {
 };
 
 
+export type MutationUpdateAnimeArgs = {
+  data: AnimeInput;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
 export type MutationUpdateContactArgs = {
   data: ContactInput;
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
@@ -1948,9 +2573,23 @@ export type MutationUpdateContactListArgs = {
 };
 
 
+export type MutationUpdateCookArgs = {
+  data: CookInput;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
 export type MutationUpdateDictArgs = {
   data: DictInput;
   documentId: Scalars['ID']['input'];
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type MutationUpdateGameArgs = {
+  data: GameInput;
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
   status?: InputMaybe<PublicationStatus>;
 };
@@ -1965,6 +2604,20 @@ export type MutationUpdateGlobalArgs = {
 
 export type MutationUpdateHomeArgs = {
   data: HomeInput;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type MutationUpdateLifeArgs = {
+  data: LifeInput;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type MutationUpdateLoveArgs = {
+  data: LoveInput;
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
   status?: InputMaybe<PublicationStatus>;
 };
@@ -2232,18 +2885,23 @@ export enum PublicationStatus {
 export type Query = {
   __typename?: 'Query';
   about?: Maybe<About>;
+  anime?: Maybe<Anime>;
   contact?: Maybe<Contact>;
   contactList?: Maybe<ContactList>;
   contactLists: Array<Maybe<ContactList>>;
   contactLists_connection?: Maybe<ContactListEntityResponseCollection>;
+  cook?: Maybe<Cook>;
   dict?: Maybe<Dict>;
   dicts: Array<Maybe<Dict>>;
   dicts_connection?: Maybe<DictEntityResponseCollection>;
+  game?: Maybe<Game>;
   global?: Maybe<Global>;
   home?: Maybe<Home>;
   i18NLocale?: Maybe<I18NLocale>;
   i18NLocales: Array<Maybe<I18NLocale>>;
   i18NLocales_connection?: Maybe<I18NLocaleEntityResponseCollection>;
+  life?: Maybe<Life>;
+  love?: Maybe<Love>;
   me?: Maybe<UsersPermissionsMe>;
   product?: Maybe<Product>;
   productCenter?: Maybe<ProductCenter>;
@@ -2268,6 +2926,14 @@ export type Query = {
 
 
 export type QueryAboutArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryAnimeArgs = {
   hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
   locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
   publicationFilter?: InputMaybe<PublicationFilter>;
@@ -2314,6 +2980,14 @@ export type QueryContactLists_ConnectionArgs = {
 };
 
 
+export type QueryCookArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
 export type QueryDictArgs = {
   documentId: Scalars['ID']['input'];
   hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
@@ -2341,6 +3015,14 @@ export type QueryDicts_ConnectionArgs = {
   pagination?: InputMaybe<PaginationArg>;
   publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryGameArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   status?: InputMaybe<PublicationStatus>;
 };
 
@@ -2385,6 +3067,22 @@ export type QueryI18NLocales_ConnectionArgs = {
   pagination?: InputMaybe<PaginationArg>;
   publicationFilter?: InputMaybe<PublicationFilter>;
   sort?: InputMaybe<Array<InputMaybe<Scalars['String']['input']>>>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryLifeArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
+  status?: InputMaybe<PublicationStatus>;
+};
+
+
+export type QueryLoveArgs = {
+  hasPublishedVersion?: InputMaybe<Scalars['Boolean']['input']>;
+  locale?: InputMaybe<Scalars['I18NLocaleCode']['input']>;
+  publicationFilter?: InputMaybe<PublicationFilter>;
   status?: InputMaybe<PublicationStatus>;
 };
 
